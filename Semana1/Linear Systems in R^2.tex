@@ -1,0 +1,223 @@
+\documentclass[10pt, spanish]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{booktabs}
+
+% Tema y color
+\usetheme{Madrid}
+\usecolortheme{default}
+
+% Datos de la presentación
+\title[Cálculo I - Sistemas Lineales en R²]{Cálculo I \\ Sistemas Lineales en $\mathbb{R}^2$}
+\author[Matihus A. Molina Larios]{Matihus Alberth Molina Larios}
+\institute[UNMSM]{
+	Universidad Nacional Mayor de San Marcos \\
+	Facultad de Ciencias Matemáticas \\
+	\texttt{matihus.molina@unmsm.edu.pe}
+}
+\date{\today}
+
+% Redefinir entornos
+\newtheorem{definicion}{Definición}
+\newtheorem{teorema}{Teorema}
+\newtheorem{corolario}{Corolario}
+\newtheorem{ejemplo}{Ejemplo}
+\newtheorem{nota}{Nota}
+\newtheorem{ejercicio}{Ejercicio}
+
+\setbeamertemplate{theorem}[ams style]
+
+\begin{document}
+	
+	\begin{frame}
+		\titlepage
+	\end{frame}
+	
+	\begin{frame}{Contenido}
+		\tableofcontents
+	\end{frame}
+	
+	\section{Introducción}
+	\begin{frame}{Sistemas lineales en $\mathbb{R}^2$}
+		Consideramos el sistema lineal
+		\[
+		\dot{\mathbf{x}} = A\mathbf{x}, \qquad \mathbf{x}\in\mathbb{R}^2,
+		\]
+		donde $A$ es una matriz $2\times2$. El objetivo es clasificar el comportamiento de las soluciones cerca del origen según los valores propios de $A$.
+	\end{frame}
+	
+	\section{Clasificación de puntos críticos}
+	\subsection{Casos canónicos}
+	\begin{frame}{Casos canónicos}
+		Si $A$ es diagonalizable o tiene forma de Jordan, se obtienen cuatro tipos básicos:
+		\begin{enumerate}
+			\item \textbf{Silla} ($\lambda_1<0<\lambda_2$): Figura~1.
+			\item \textbf{Nodo} ($\lambda_1,\lambda_2<0$ o ambos $>0$): Figura~2.
+			\item \textbf{Foco} ($\lambda = a\pm ib$, $a\neq0$): Figura~3.
+			\item \textbf{Centro} ($\lambda = \pm ib$): Figura~4.
+		\end{enumerate}
+	\end{frame}
+	
+	\begin{frame}{Silla}
+		\begin{ejemplo}
+			$A = \begin{pmatrix} -1 & 0 \\ 0 & 2 \end{pmatrix}$.
+			Las trayectorias se acercan al origen a lo largo del eje $x_1$ ($t\to\infty$) y se alejan a lo largo del eje $x_2$ ($t\to\infty$).
+		\end{ejemplo}
+	\end{frame}
+	
+	\begin{frame}{Nodo}
+		\begin{ejemplo}
+			$A = \begin{pmatrix} -1 & 0 \\ 0 & -2 \end{pmatrix}$ (nodo propio estable).
+			Todas las trayectorias tienden al origen con una dirección tangente definida.
+		\end{ejemplo}
+	\end{frame}
+	
+	\begin{frame}{Foco y centro}
+		\begin{ejemplo}
+			Foco: $A = \begin{pmatrix} -1 & -2 \\ 2 & -1 \end{pmatrix}$ (valores propios $-1\pm2i$).\\
+			Centro: $A = \begin{pmatrix} 0 & -2 \\ 2 & 0 \end{pmatrix}$ (valores propios $\pm2i$).
+		\end{ejemplo}
+	\end{frame}
+	
+	\subsection{Teorema de clasificación}
+	\begin{frame}{Teorema de clasificación}
+		\begin{teorema}
+			Sea $\delta = \det A$, $\tau = \operatorname{tr} A$. Entonces:
+			\begin{itemize}
+				\item Si $\delta < 0$: silla.
+				\item Si $\delta > 0$ y $\tau^2 - 4\delta \ge 0$: nodo (estable si $\tau<0$, inestable si $\tau>0$).
+				\item Si $\delta > 0$, $\tau^2 - 4\delta < 0$ y $\tau \neq 0$: foco (estable si $\tau<0$, inestable si $\tau>0$).
+				\item Si $\delta > 0$ y $\tau = 0$: centro.
+			\end{itemize}
+		\end{teorema}
+		\begin{proof}[Demostración (esquema)]
+			Los valores propios son $\lambda = \frac{\tau \pm \sqrt{\tau^2-4\delta}}{2}$. El signo de $\delta$ y $\tau$ determina la naturaleza de las raíces y el tipo de punto crítico.
+		\end{proof}
+	\end{frame}
+	
+	\section{Ejemplos resueltos}
+	\begin{frame}{Ejemplo 1: Silla}
+		\begin{ejemplo}
+			Clasificar el origen para $A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$.
+		\end{ejemplo}
+		\begin{proof}[Solución]
+			$\tau = 1+4 = 5$, $\delta = 1\cdot4 - 2\cdot3 = 4-6 = -2$. Como $\delta<0$, es una silla.
+		\end{proof}
+	\end{frame}
+	
+	\begin{frame}{Ejemplo 2: Foco estable}
+		\begin{ejemplo}
+			Clasificar $A = \begin{pmatrix} -1 & -2 \\ 2 & -1 \end{pmatrix}$.
+		\end{ejemplo}
+		\begin{proof}[Solución]
+			$\tau = -2$, $\delta = (-1)(-1) - (-2)(2) = 1 + 4 = 5$. $\tau^2 - 4\delta = 4 - 20 = -16 < 0$. Por tanto, foco estable ($\tau<0$).
+		\end{proof}
+	\end{frame}
+	
+	\begin{frame}{Ejemplo 3: Centro}
+		\begin{ejemplo}
+			Clasificar $A = \begin{pmatrix} 0 & -4 \\ 1 & 0 \end{pmatrix}$.
+		\end{ejemplo}
+		\begin{proof}[Solución]
+			$\tau = 0$, $\delta = 0\cdot0 - (-4)\cdot1 = 4 > 0$. Por tanto, centro.
+		\end{proof}
+	\end{frame}
+	
+	\section{Problemas resueltos}
+	\subsection{Ejercicio 1}
+	\begin{frame}{Problema 1(a) - Silla}
+		\begin{ejercicio}
+			Determinar si el sistema $\dot{\mathbf{x}} = A\mathbf{x}$ con $A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$ tiene silla, nodo, foco o centro en el origen.
+		\end{ejercicio}
+		\begin{proof}[Solución]
+			$\tau = 5$, $\delta = -2$. $\delta < 0$ $\Longrightarrow$ silla.
+		\end{proof}
+	\end{frame}
+	
+	\begin{frame}{Problema 1(b) - Nodo inestable}
+		\begin{ejercicio}
+			$A = \begin{pmatrix} 1 & -1 \\ 2 & 3 \end{pmatrix}$.
+		\end{ejercicio}
+		\begin{proof}[Solución]
+			$\tau = 4$, $\delta = 1\cdot3 - (-1)\cdot2 = 3 + 2 = 5$. $\tau^2 - 4\delta = 16 - 20 = -4 < 0$ $\Longrightarrow$ foco inestable (pues $\tau>0$).
+		\end{proof}
+	\end{frame}
+	
+	\begin{frame}{Problema 1(c) - Foco inestable}
+		\begin{ejercicio}
+			$A = \begin{pmatrix} -2 & 1 \\ -1 & -2 \end{pmatrix}$.
+		\end{ejercicio}
+		\begin{proof}[Solución]
+			$\tau = -4$, $\delta = (-2)(-2) - (1)(-1) = 4 + 1 = 5$. $\tau^2 - 4\delta = 16 - 20 = -4 < 0$ $\Longrightarrow$ foco estable (pues $\tau<0$).
+		\end{proof}
+	\end{frame}
+	
+	\subsection{Ejercicio 2}
+	\begin{frame}{Problema 2 - Resolver y dibujar}
+		\begin{ejercicio}
+			Resolver $\dot{x}_1 = -x_1$, $\dot{x}_2 = -2x_2$ y dibujar el retrato de fase.
+		\end{ejercicio}
+		\begin{proof}[Solución]
+			La solución es $x_1(t)=c_1 e^{-t}$, $x_2(t)=c_2 e^{-2t}$. Eliminando $t$: $x_2 = c_2 (x_1/c_1)^2$, que son parábolas. El origen es un nodo propio estable.
+		\end{proof}
+	\end{frame}
+	
+	\subsection{Ejercicio 3}
+	\begin{frame}{Problema 3 - Parámetros para un sumidero}
+		\begin{ejercicio}
+			¿Para qué valores de $a,b$ el sistema $\dot{x}=ax+by$, $\dot{y}=-bx+ay$ tiene un sumidero en el origen?
+		\end{ejercicio}
+		\begin{proof}[Solución]
+			La matriz es $A = \begin{pmatrix} a & b \\ -b & a \end{pmatrix}$. $\tau = 2a$, $\delta = a^2 + b^2 > 0$ si $(a,b)\neq(0,0)$. Para que sea sumidero (nodo o foco estable) necesitamos $\tau<0$, es decir $a<0$. Además, si $b\neq0$ es foco estable, si $b=0$ es nodo estable. Por tanto, $a<0$ y cualquier $b$.
+		\end{proof}
+	\end{frame}
+	
+	\subsection{Ejercicio 5}
+	\begin{frame}{Problema 5 - Ecuación de segundo orden}
+		\begin{ejercicio}
+			Escribir $\ddot{x} + a\dot{x} + bx = 0$ como sistema en $\mathbb{R}^2$ y determinar la naturaleza del origen.
+		\end{ejercicio}
+		\begin{proof}[Solución]
+			Sea $x_1 = x$, $x_2 = \dot{x}$. Entonces:
+			\[
+			\dot{x}_1 = x_2,\qquad \dot{x}_2 = -bx_1 - a x_2.
+			\]
+			La matriz es $A = \begin{pmatrix} 0 & 1 \\ -b & -a \end{pmatrix}$. $\tau = -a$, $\delta = b$. Según el teorema:
+			\begin{itemize}
+				\item $\delta<0$ $\Longrightarrow$ silla.
+				\item $\delta>0$: si $\tau^2-4\delta \ge 0$ $\Longrightarrow$ nodo, si $<0$ $\Longrightarrow$ foco; estable si $\tau<0$, inestable si $\tau>0$.
+			\end{itemize}
+			Esto coincide con la teoría de ecuaciones de segundo orden.
+		\end{proof}
+	\end{frame}
+	
+	\subsection{Ejercicio 9}
+	\begin{frame}{Problema 9 - Coordenadas polares}
+		\begin{ejercicio}
+			Para el sistema $\dot{x}_1 = a x_1 - b x_2$, $\dot{x}_2 = b x_1 + a x_2$, usar coordenadas polares para mostrar que $\dot{r}=a r$, $\dot{\theta}=b$, y resolver.
+		\end{ejercicio}
+		\begin{proof}[Solución]
+			Con $r^2 = x_1^2 + x_2^2$, $\theta = \arctan(x_2/x_1)$:
+			\[
+			r\dot{r} = x_1\dot{x}_1 + x_2\dot{x}_2 = a(x_1^2+x_2^2) = a r^2,
+			\]
+			\[
+			r^2\dot{\theta} = x_1\dot{x}_2 - x_2\dot{x}_1 = b(x_1^2+x_2^2) = b r^2.
+			\]
+			Luego $\dot{r}=a r$, $\dot{\theta}=b$. Integrando: $r(t)=r_0 e^{at}$, $\theta(t)=\theta_0 + bt$. Así, las trayectorias son espirales si $a\neq0$ (foco) o círculos si $a=0$ (centro).
+		\end{proof}
+	\end{frame}
+	
+	\section{Bibliografía}
+	\begin{frame}{Referencias}
+		\begin{thebibliography}{9}
+			\bibitem{perko} Lawrence Perko, \textit{Differential Equations and Dynamical Systems}, 3rd ed., Springer, 2001.
+			\bibitem{hirsch} M.W. Hirsch, S. Smale, \textit{Differential Equations, Dynamical Systems and Linear Algebra}, Academic Press, 1974.
+			\bibitem{arnold} V.I. Arnold, \textit{Ordinary Differential Equations}, MIT Press, 1973.
+		\end{thebibliography}
+	\end{frame}
+	
+\end{document}

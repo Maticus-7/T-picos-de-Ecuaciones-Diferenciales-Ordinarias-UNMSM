@@ -5,14 +5,15 @@
 \usepackage{graphicx}
 \usepackage{hyperref}
 \usepackage{booktabs}
-\usepackage{tikz}
+\usepackage{tikz} % Añadido para dibujar los retratos de fase
 
 % Tema y color
 \usetheme{Madrid}
 \usecolortheme{default}
 
 % Datos de la presentación
-\title[TEDO Semana 1]{Top. Ecuaciones Diferenciales Ordinarias \\ Sistemas Lineales en $\mathbb{R}^2$}
+% Uso de texorpdfstring para evitar el warning del PDF string con R^2
+\title[TEDO Semana 1]{Top. Ecuaciones Diferenciales Ordinarias \\ Sistemas Lineales en \texorpdfstring{$\mathbb{R}^2$}{R2}}
 \author[Matihus A. Molina Larios]{Matihus Alberth Molina Larios}
 \institute[UNMSM]{
 	Universidad Nacional Mayor de San Marcos \\
@@ -50,216 +51,483 @@
 		donde $A$ es una matriz $2\times2$. El objetivo es clasificar el comportamiento de las soluciones cerca del origen según los valores propios de $A$.
 	\end{frame}
 	
-	\section{Clasificación de puntos críticos}
-	\subsection{Casos canónicos}
-	\begin{frame}{Casos canónicos: Visualización}
+		\begin{frame}{Descomposición}
+		Podemos descomponer la matriz $A$ en 3 formas canónicas posibles:\vspace{0.4cm}
 		\begin{columns}
-			\begin{column}{0.5\textwidth}
-				\centering
-				\textbf{1. Silla} ($\lambda_1 < 0 < \lambda_2$)\\[0.2cm]
-				\begin{tikzpicture}[scale=0.6]
-					\draw[gray, ->] (-2,0) -- (2,0);
-					\draw[gray, ->] (0,-2) -- (0,2);
-					\draw[blue, thick, ->] (-2, -1.8) .. controls (-0.3, -0.3) .. (-0.3, -2);
-					\draw[blue, thick, ->] (2, -1.8) .. controls (0.3, -0.3) .. (0.3, -2);
-					\draw[blue, thick, ->] (-2, 1.8) .. controls (-0.3, 0.3) .. (-0.3, 2);
-					\draw[blue, thick, ->] (2, 1.8) .. controls (0.3, 0.3) .. (0.3, 2);
-					\draw[red, thick, ->] (-2,0) -- (-0.8,0); 
-					\draw[red, thick, ->] (2,0) -- (0.8,0); 
-					\draw[red, thick, ->] (0,0) -- (0,1); 
-					\draw[red, thick, ->] (0,0) -- (0,-1); 
-				\end{tikzpicture}
+			\begin{column}{0.33\textwidth}
+				(a) $B = \begin{bmatrix} \lambda & 0 \\ 0 & \mu \end{bmatrix}$ \\[0.2cm]
 			\end{column}
-			\begin{column}{0.5\textwidth}
-				\centering
-				\textbf{2. Nodo Estable} ($\lambda_2 < \lambda_1 < 0$)\\[0.2cm]
-				\begin{tikzpicture}[scale=0.6]
-					\draw[gray, ->] (-2,0) -- (2,0);
-					\draw[gray, ->] (0,-2) -- (0,2);
-					\draw[blue, thick, <-] (0.1, 0.1) .. controls (1, 0.2) .. (2, 1.5);
-					\draw[blue, thick, <-] (-0.1, 0.1) .. controls (-1, 0.2) .. (-2, 1.5);
-					\draw[blue, thick, <-] (0.1, -0.1) .. controls (1, -0.2) .. (2, -1.5);
-					\draw[blue, thick, <-] (-0.1, -0.1) .. controls (-1, -0.2) .. (-2, -1.5);
-					\draw[red, thick, <-] (0.2,0) -- (2,0); 
-					\draw[red, thick, <-] (-0.2,0) -- (-2,0); 
-				\end{tikzpicture}
+			
+			\begin{column}{0.33\textwidth}
+				(b) $B = \begin{bmatrix} \lambda & 1 \\ 0 & \lambda \end{bmatrix}$ \\[0.2cm]
+			\end{column}
+			
+			\begin{column}{0.33\textwidth}
+				(e) $B = \begin{bmatrix} a & -b \\ b & a  \end{bmatrix}$ \\[0.2cm]
 			\end{column}
 		\end{columns}
-		\vspace{0.3cm}
+		Donde existe un $P$ matriz invertible $2\times 2$ tal que: $B=P^{-1}AP$.
+		Donde las soluciones son: 
 		\begin{columns}
-			\begin{column}{0.5\textwidth}
-				\centering
-				\textbf{3. Foco Estable} ($\alpha < 0$)\\[0.2cm]
-				\begin{tikzpicture}[scale=0.5]
-					\draw[gray, ->] (-2.2,0) -- (2.2,0);
-					\draw[gray, ->] (0,-2.2) -- (0,2.2);
-					\draw[blue, thick, <-, domain=0:12.56, variable=\t, samples=150]
-					plot ({deg(\t)}:{2*exp(-0.2*\t)});
-				\end{tikzpicture}
+			\begin{column}{0.28 \textwidth}
+				$x(t)=\begin{bmatrix}
+					e^{\lambda t} & 0 \\ 0 & e^{\mu t}
+				\end{bmatrix} x_0$
 			\end{column}
-			\begin{column}{0.5\textwidth}
+			\begin{column}{0.28 \textwidth}
+				$x(t)=\begin{bmatrix}
+					e^{\lambda t} & e^{\lambda t}t \\ 0 & e^{\lambda t}
+				\end{bmatrix} x_0$
+			\end{column}
+			\begin{column}{0.40 \textwidth}
+				$x(t)=e^{at}\begin{bmatrix}
+					\cos{bt} & -\sin{bt} \\ \sin{bt}  & \cos{bt}
+				\end{bmatrix} x_0$
+			\end{column}
+		\end{columns}
+		
+	\end{frame}
+	
+	\section{Clasificación de puntos críticos}
+	\subsection{Casos canónicos}
+	
+	% ==========================================
+	% FRAME 1: Silla (Diagonal con signos opuestos)
+	% ==========================================
+	\begin{frame}{Retratos de Fase: Punto de Silla}
+		\textbf{Sistema Diagonal:} $x(t)=\begin{bmatrix} e^{\lambda t} & 0 \\ 0 & e^{\mu t} \end{bmatrix} x_0$
+		
+		\vspace{0.2cm}
+		\begin{columns}[T]
+			% Columna Izquierda: \lambda < 0 < \mu
+			\begin{column}{0.48\textwidth}
 				\centering
-				\textbf{4. Centro} ($\alpha = 0$)\\[0.2cm]
+				\textbf{Caso:} $\lambda < 0 < \mu$ \\
+				\vspace{0.2cm}
 				\begin{tikzpicture}[scale=0.6]
-					\draw[gray, ->] (-2,0) -- (2,0);
-					\draw[gray, ->] (0,-2) -- (0,2);
-					\draw[blue, thick] (0,0) circle (0.8);
-					\draw[blue, thick] (0,0) circle (1.5);
-					\draw[blue, thick, ->] (0.8,0.01) -- (0.8,0);
-					\draw[blue, thick, ->] (1.5,0.01) -- (1.5,0);
+					% Ejes invariantes (rojo)
+					\draw[red, thick] (-2,0) -- (2,0);
+					\draw[red, thick] (0,-2) -- (0,2);
+					% Flechas en ejes (Entra por X, sale por Y)
+					\draw[red, thick, ->] (-2,0) -- (-1,0); \draw[red, thick, ->] (2,0) -- (1,0);
+					\draw[red, thick, ->] (0,0) -- (0,1); \draw[red, thick, ->] (0,0) -- (0,-1);
+					
+					% Curvas hiperbólicas (azul)
+					\draw[blue, thick, ->] (-1.8, 0.4) .. controls (-0.6, 0.6) .. (-0.4, 1.8);
+					\draw[blue, thick, ->] (1.8, 0.4) .. controls (0.6, 0.6) .. (0.4, 1.8);
+					\draw[blue, thick, ->] (-1.8, -0.4) .. controls (-0.6, -0.6) .. (-0.4, -1.8);
+					\draw[blue, thick, ->] (1.8, -0.4) .. controls (0.6, -0.6) .. (0.4, -1.8);
 				\end{tikzpicture}
+				
+				\begin{block}{Análisis del comportamiento}
+					% Espacio para tu descripción
+					\small [Escribe aquí tu análisis sobre la variedad estable ($x_1$) e inestable ($x_2$)]
+				\end{block}
+			\end{column}
+			
+			% Columna Derecha: \lambda > 0 > \mu
+			\begin{column}{0.48\textwidth}
+				\centering
+				\textbf{Caso:} $\lambda > 0 > \mu$ \\
+				\vspace{0.2cm}
+				\begin{tikzpicture}[scale=0.6]
+					% Ejes invariantes (rojo)
+					\draw[red, thick] (-2,0) -- (2,0);
+					\draw[red, thick] (0,-2) -- (0,2);
+					% Flechas en ejes (Entra por Y, sale por X)
+					\draw[red, thick, ->] (0,2) -- (0,1); \draw[red, thick, ->] (0,-2) -- (0,-1);
+					\draw[red, thick, ->] (0,0) -- (1,0); \draw[red, thick, ->] (0,0) -- (-1,0);
+					
+					% Curvas hiperbólicas (azul) invertidas
+					\draw[blue, thick, <-] (-1.8, 0.4) .. controls (-0.6, 0.6) .. (-0.4, 1.8);
+					\draw[blue, thick, <-] (1.8, 0.4) .. controls (0.6, 0.6) .. (0.4, 1.8);
+					\draw[blue, thick, <-] (-1.8, -0.4) .. controls (-0.6, -0.6) .. (-0.4, -1.8);
+					\draw[blue, thick, <-] (1.8, -0.4) .. controls (0.6, -0.6) .. (0.4, -1.8);
+				\end{tikzpicture}
+				
+				\begin{block}{Análisis del comportamiento}
+					% Espacio para tu descripción
+					\small [Escribe aquí tu análisis: Ahora la dinámica se invierte respecto a los ejes]
+				\end{block}
+			\end{column}
+		\end{columns}
+	\end{frame}
+	
+	% ==========================================
+	% FRAME 2: Nodos Estables (Diagonal)
+	% ==========================================
+	\begin{frame}{Retratos de Fase: Nodos Estables (Diagonal)}
+		\textbf{Sistema Diagonal:} $x(t)=\begin{bmatrix} e^{\lambda t} & 0 \\ 0 & e^{\mu t} \end{bmatrix} x_0$
+		
+		\vspace{0.2cm}
+		\begin{columns}[T]
+			% Columna Izquierda: \lambda = \mu < 0
+			\begin{column}{0.48\textwidth}
+				\centering
+				\textbf{Caso:} $\lambda = \mu < 0$ (Nodo Estrella) \\
+				\vspace{0.2cm}
+				\begin{tikzpicture}[scale=0.6]
+					% Ejes (rojo)
+					\draw[red, thick] (-2,0) -- (2,0); \draw[red, thick] (0,-2) -- (0,2);
+					\draw[red, thick, <-] (-1,0) -- (-2,0); \draw[red, thick, <-] (1,0) -- (2,0);
+					\draw[red, thick, <-] (0,1) -- (0,2); \draw[red, thick, <-] (0,-1) -- (0,-2);
+					
+					% Líneas radiales (azul)
+					\draw[blue, thick, <-] (0.7,0.7) -- (1.6,1.6);
+					\draw[blue, thick, <-] (-0.7,0.7) -- (-1.6,1.6);
+					\draw[blue, thick, <-] (0.7,-0.7) -- (1.6,-1.6);
+					\draw[blue, thick, <-] (-0.7,-0.7) -- (-1.6,-1.6);
+				\end{tikzpicture}
+				
+				\begin{block}{Análisis del comportamiento}
+					% Espacio para tu descripción
+					\small [Descripción: Autovalores idénticos. Todas las direcciones son invariantes]
+				\end{block}
+			\end{column}
+			
+			% Columna Derecha: \lambda < \mu < 0
+			\begin{column}{0.48\textwidth}
+				\centering
+				\textbf{Caso:} $\lambda < \mu < 0$ (Nodo Estable) \\
+				\vspace{0.2cm}
+				\begin{tikzpicture}[scale=0.6]
+					% Ejes (rojo)
+					\draw[red, thick] (-2,0) -- (2,0); \draw[red, thick] (0,-2) -- (0,2);
+					\draw[red, thick, <-] (-1,0) -- (-2,0); \draw[red, thick, <-] (1,0) -- (2,0);
+					\draw[red, thick, <-] (0,1) -- (0,2); \draw[red, thick, <-] (0,-1) -- (0,-2);
+					
+					% Curvas parabólicas (tangentes a x_2) (azul)
+					\draw[blue, thick, <-] (0.2, 0.4) .. controls (1.5, 0.6) .. (1.8, 1.8);
+					\draw[blue, thick, <-] (-0.2, 0.4) .. controls (-1.5, 0.6) .. (-1.8, 1.8);
+					\draw[blue, thick, <-] (0.2, -0.4) .. controls (1.5, -0.6) .. (1.8, -1.8);
+					\draw[blue, thick, <-] (-0.2, -0.4) .. controls (-1.5, -0.6) .. (-1.8, -1.8);
+				\end{tikzpicture}
+				
+				\begin{block}{Análisis del comportamiento}
+					% Espacio para tu descripción
+					\small [Descripción: Las trayectorias entran tangentes al eje asociado a $\mu$ (más lento)]
+				\end{block}
+			\end{column}
+		\end{columns}
+	\end{frame}
+	
+	% ==========================================
+	% FRAME 3: Nodos Impropios (Defectuosos)
+	% ==========================================
+	\begin{frame}{Retratos de Fase: Nodos Impropios}
+		\textbf{Sistema de Jordan:} $x(t)=\begin{bmatrix} e^{\lambda t} & t e^{\lambda t} \\ 0 & e^{\lambda t} \end{bmatrix} x_0$
+		
+		\vspace{0.2cm}
+		\begin{columns}[T]
+			% Columna Izquierda: \lambda < 0
+			\begin{column}{0.48\textwidth}
+				\centering
+				\textbf{Caso:} $\lambda < 0$ (Estable) \\
+				\vspace{0.2cm}
+				\begin{tikzpicture}[scale=0.6]
+					% Eje invariante único (rojo)
+					\draw[red, thick] (-2,0) -- (2,0); 
+					\draw[gray, thin] (0,-2) -- (0,2); % El eje Y no es invariante
+					\draw[red, thick, <-] (-1,0) -- (-2,0); \draw[red, thick, <-] (1,0) -- (2,0);
+					
+					% Curvas con término 't' (azul)
+					\draw[blue, thick, <-] (0.1, 0.1) .. controls (1.5, 0.5) and (1.2, 1.5) .. (-0.5, 1.8);
+					\draw[blue, thick, <-] (-0.1, -0.1) .. controls (-1.5, -0.5) and (-1.2, -1.5) .. (0.5, -1.8);
+					\draw[blue, thick, <-] (0.1, -0.1) .. controls (1.5, -0.5) and (1.5, -1.5) .. (0.5, -1.8);
+					\draw[blue, thick, <-] (-0.1, 0.1) .. controls (-1.5, 0.5) and (-1.5, 1.5) .. (-0.5, 1.8);
+				\end{tikzpicture}
+				
+				\begin{block}{Análisis del comportamiento}
+					% Espacio para tu descripción
+					\small [Descripción: Un solo autovector independiente. Curvas tangentes al eje $x_1$]
+				\end{block}
+			\end{column}
+			
+			% Columna Derecha: \lambda > 0
+			\begin{column}{0.48\textwidth}
+				\centering
+				\textbf{Caso:} $\lambda > 0$ (Inestable) \\
+				\vspace{0.2cm}
+				\begin{tikzpicture}[scale=0.6]
+					% Eje invariante único (rojo)
+					\draw[red, thick] (-2,0) -- (2,0); 
+					\draw[gray, thin] (0,-2) -- (0,2); % El eje Y no es invariante
+					\draw[red, thick, ->] (-1,0) -- (-2,0); \draw[red, thick, ->] (1,0) -- (2,0);
+					
+					% Curvas con término 't' (azul) INVERTIDAS
+					\draw[blue, thick, ->] (0.1, 0.1) .. controls (1.5, 0.5) and (1.2, 1.5) .. (-0.5, 1.8);
+					\draw[blue, thick, ->] (-0.1, -0.1) .. controls (-1.5, -0.5) and (-1.2, -1.5) .. (0.5, -1.8);
+					\draw[blue, thick, ->] (0.1, -0.1) .. controls (1.5, -0.5) and (1.5, -1.5) .. (0.5, -1.8);
+					\draw[blue, thick, ->] (-0.1, 0.1) .. controls (-1.5, 0.5) and (-1.5, 1.5) .. (-0.5, 1.8);
+				\end{tikzpicture}
+				
+				\begin{block}{Análisis del comportamiento}
+					% Espacio para tu descripción
+					\small [Descripción: Inversión temporal. El origen actúa como una fuente impropia]
+				\end{block}
 			\end{column}
 		\end{columns}
 	\end{frame}
 	
 	\subsection{Teorema de clasificación}
-	\begin{frame}{Profundización del Teorema de Clasificación}
+	
+	\begin{frame}{Teorema de Clasificación}
 		\begin{teorema}
-			Sea $\tau = \operatorname{tr}(A)$ y $\delta = \operatorname{det}(A)$. La estabilidad y topología del origen dependen del signo de las partes reales de los autovalores $\lambda = \frac{\tau \pm \sqrt{\tau^2-4\delta}}{2}$.
+			Sea $\dot{\mathbf{x}} = A\mathbf{x}$ con $A \in \mathbb{R}^{2\times 2}$. Sean $\tau = \operatorname{tr}(A)$, $\delta = \det(A)$ y $\Delta = \tau^2 - 4\delta$. El comportamiento topológico alrededor del origen se clasifica unívocamente por estos tres invariantes matriciales.
 		\end{teorema}
-		\textbf{Esquema de Demostración Rigurosa:}
+		\textbf{Idea de la demostración:} \\
+		\vspace{0.2cm}
+		Toda matriz $A$ es semejante a su Forma Canónica Real $J = P^{-1}A P$. Bajo el cambio de coordenadas lineales $\mathbf{x} = P\mathbf{y}$, el sistema original se desacopla en la forma $\dot{\mathbf{y}} = J\mathbf{y}$, cuya solución fundamental es $\mathbf{y}(t) = e^{Jt}\mathbf{y}(0)$. 
+		\vspace{0.2cm}
+		
+		Dado que la matriz $P$ actúa como un homeomorfismo lineal en $\mathbb{R}^2$, las propiedades cualitativas (como la estabilidad y el tipo de punto crítico) se preservan. Por tanto, basta con analizar la dinámica generada por el exponencial de la matriz de Jordan $e^{Jt}$.
+	\end{frame}
+	
+	\begin{frame}{Demostración: Análisis de Raíces Reales ($\Delta \ge 0$)}
+		\small % Tamaño reducido para que no desborde
+		Si $\Delta > 0$, los autovalores $\lambda_1 \neq \lambda_2$ son reales. La forma canónica es diagonal $J = \text{diag}(\lambda_1, \lambda_2)$. La dinámica se rige por crecimientos exponenciales puros: $y_1(t) = y_1(0)e^{\lambda_1 t}$, $y_2(t) = y_2(0)e^{\lambda_2 t}$.
 		\begin{itemize}
-			\item \textbf{Desacoplamiento Lineal:} Mediante $A = PJP^{-1}$, el sistema se transforma en $\dot{\mathbf{y}} = J\mathbf{y}$. La solución fundamental es $e^{At} = Pe^{Jt}P^{-1}$.
-			\item \textbf{Criterio de Hiperbolicidad:} Si $\operatorname{Re}(\lambda_i) \neq 0$, el comportamiento cualitativo es robusto bajo perturbaciones lineales (Teorema de Hartman-Grobman en el caso no lineal).
-			\item \textbf{Dinámica Compleja ($\Delta < 0$):} El término $e^{\alpha t}$ (donde $\alpha = \tau/2$) actúa como un factor de escala radial, mientras que $e^{i\beta t}$ genera una rotación pura en la Forma Canónica Real.
+			\item \textbf{Caso $\delta < 0$:} $\lambda_1$ y $\lambda_2$ poseen signos opuestos. Existirá una variedad estable (eje atractor) y una inestable (eje repulsor). Las trayectorias forman hipérbolas topológicas $\implies$ \textbf{Punto de Silla}.
+			\item \textbf{Caso $\delta > 0$:} $\lambda_1$ y $\lambda_2$ tienen el mismo signo. Todas las soluciones tienden al origen (o divergen de él) siendo asintóticas al autovector dominante $\implies$ \textbf{Nodo}. Será estable (Sumidero) si $\tau = \lambda_1 + \lambda_2 < 0$.
+		\end{itemize}
+		\vspace{0.2cm}
+		Si $\Delta = 0$, tenemos una raíz repetida. Salvo que $A = \lambda I$, el bloque de Jordan es $J = \begin{pmatrix} \lambda & 1 \\ 0 & \lambda \end{pmatrix}$. El término secular $t e^{\lambda t}$ interviene, generando una única dirección asintótica $\implies$ \textbf{Nodo Impropio}.
+	\end{frame}
+	
+	\begin{frame}{Demostración: Análisis de Raíces Complejas ($\Delta < 0$)}
+		\small % Tamaño reducido
+		Si $\Delta < 0$, tenemos autovalores complejos conjugados $\lambda = \alpha \pm i\beta$, donde la parte real es $\alpha = \tau/2$ y la parte imaginaria es $\beta = \sqrt{-\Delta}/2$. La forma canónica es $J = \begin{pmatrix} \alpha & -\beta \\ \beta & \alpha \end{pmatrix}$. 
+		
+		\vspace{0.2cm}
+		La matriz fundamental para este bloque asume la forma:
+		\[
+		e^{Jt} = e^{\alpha t} \begin{pmatrix} \cos(\beta t) & -\sin(\beta t) \\ \sin(\beta t) & \cos(\beta t) \end{pmatrix}
+		\]
+		\begin{itemize}
+			\item El operador se compone de una \textbf{rotación estricta} a velocidad angular $\beta$ y una \textbf{homotecia radial} gobernada por el factor $e^{\alpha t}$.
+			\item \textbf{Caso $\tau \neq 0$ ($\alpha \neq 0$):} La homotecia altera el radio continuamente. El resultado geométrico es una espiral logarítmica $\implies$ \textbf{Foco}. Atrae si $\tau < 0$, repele si $\tau > 0$.
+			\item \textbf{Caso $\tau = 0$ ($\alpha = 0$):} El factor exponencial es $1$. La dinámica es una rotación pura que conserva las distancias orbitales en el espacio transformado, originando trayectorias cerradas $\implies$ \textbf{Centro}.
 		\end{itemize}
 	\end{frame}
 	
-	\section{Ejemplos de Clase}
-	\begin{frame}{Ejemplos: Silla, Foco y Centro}
-		\begin{itemize}
-			\item \textbf{Silla:} $A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix} \implies \delta = -2 < 0$.
-			\item \textbf{Foco Estable:} $A = \begin{pmatrix} -1 & -2 \\ 2 & -1 \end{pmatrix} \implies \tau = -2, \delta = 5, \Delta = -16$.
-			\item \textbf{Centro:} $A = \begin{pmatrix} 0 & -4 \\ 1 & 0 \end{pmatrix} \implies \tau = 0, \delta = 4$.
-		\end{itemize}
-	\end{frame}
-	
-	\section{Solución de Ejercicios Propuestos}
+	\section{Problemas resueltos}
 	\subsection{Ejercicio 1}
-	\begin{frame}{Ejercicio 1: Clasificación Rápida}
-		Determinar el tipo de punto crítico y estabilidad para:
+	% --- Diapositiva del Primer problema ---
+	\begin{frame}{Ejercicios Propuestos}
+		\textbf{PROBLEM SET 5}
+		\vspace{0.3cm}
+		
+		1. Use the theorem in this section to determine if the linear system $\dot{x} = Ax$ has a saddle, node, focus or center at the origin and determine the stability of each node or focus:
+		
+		\vspace{0.4cm}
 		\begin{columns}
-			\begin{column}{0.5\textwidth}
-				\begin{itemize}
-					\item (a) $A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$: \textbf{Silla} ($\delta = -2$).
-					\item (b) $A = \begin{bmatrix} 3 & 1 \\ 1 & 3 \end{bmatrix}$: \textbf{Nodo Inestable} ($\delta=8, \tau=6, \Delta=4$).
-					\item (c) $A = \begin{bmatrix} 0 & -1 \\ 2 & 0 \end{bmatrix}$: \textbf{Centro} ($\delta=2, \tau=0$).
-				\end{itemize}
+			\begin{column}{0.33\textwidth}
+				(a) $A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$ \\[0.4cm]
+				(b) $A = \begin{bmatrix} 3 & 1 \\ 1 & 3 \end{bmatrix}$
 			\end{column}
-			\begin{column}{0.5\textwidth}
-				\begin{itemize}
-					\item (d) $A = \begin{bmatrix} 1 & -1 \\ 2 & 3 \end{bmatrix}$: \textbf{Foco Inestable} ($\delta=5, \tau=4, \Delta=-4$).
-					\item (e) $\lambda$ en diagonal: \textbf{Foco/Centro} según $\lambda$.
-					\item (f) $\lambda$ en diagonal: \textbf{Silla/Nodo} según $\lambda^2-2$.
-				\end{itemize}
+			
+			\begin{column}{0.33\textwidth}
+				(c) $A = \begin{bmatrix} 0 & -1 \\ 2 & 0 \end{bmatrix}$ \\[0.4cm]
+				(d) $A = \begin{bmatrix} 1 & -1 \\ 2 & 3 \end{bmatrix}$
+			\end{column}
+			
+			\begin{column}{0.33\textwidth}
+				(e) $A = \begin{bmatrix} \lambda & -2 \\ 1 & \lambda \end{bmatrix}$ \\[0.4cm]
+				(f) $A = \begin{bmatrix} \lambda & 2 \\ 1 & \lambda \end{bmatrix}$
 			\end{column}
 		\end{columns}
 	\end{frame}
 	
-	\subsection{Ejercicio 2}
-	\begin{frame}{Ejercicio 2: Retrato de Fase Parabólico}
-		\begin{ejercicio}
-			Resolver $\dot{x}_1 = -x_1, \dot{x}_2 = -2x_2$ y dibujar el retrato de fase.
-		\end{ejercicio}
-		\textbf{Solución:}
-		Las soluciones son $x_1(t) = c_1 e^{-t}$ y $x_2(t) = c_2 e^{-2t}$.
-		Para encontrar las trayectorias $x_2(x_1)$:
-		\[ e^{-t} = \frac{x_1}{c_1} \implies x_2 = c_2 \left( e^{-t} \right)^2 = c_2 \left( \frac{x_1}{c_1} \right)^2 = k x_1^2 \]
-		Las trayectorias son \textbf{parábolas}. Como $\lambda_2 < \lambda_1 < 0$, el origen es un \textbf{Nodo Estable} donde todas las curvas (excepto las del eje $x_2$) entran tangentes al eje $x_1$ (dirección lenta).
-	\end{frame}
-	
-	\subsection{Ejercicio 4}
-	\begin{frame}{Ejercicio 4: Estabilidad Asintótica}
-		\begin{ejercicio}
-			Mostrar que si $\operatorname{tr}(A) < 0$ y $\operatorname{det}(A) > 0$, el origen es asintóticamente estable.
-		\end{ejercicio}
-		\textbf{Demostración:}
-		Los autovalores son $\lambda = \frac{\tau \pm \sqrt{\tau^2-4\delta}}{2}$.
-		\begin{enumerate}
-			\item Si $\Delta \ge 0$: Las raíces son reales. Como $\delta > 0$, tienen el mismo signo. Como $\tau < 0$, ambas deben ser negativas ($\lambda_1, \lambda_2 < 0$).
-			\item Si $\Delta < 0$: Las raíces son complejas conjugadas $\alpha \pm i\beta$. La parte real es $\alpha = \tau/2$. Como $\tau < 0$, entonces $\alpha < 0$.
-		\end{enumerate}
-		En ambos casos, $\operatorname{Re}(\lambda_i) < 0$, lo que garantiza que $\|\mathbf{x}(t)\| \to 0$ cuando $t \to \infty$.
-	\end{frame}
-	
-	\subsection{Ejercicio 5}
-	\begin{frame}{Ejercicio 5: Ecuación de Segundo Orden}
-		\begin{ejercicio}
-			Clasificar el origen para $\ddot{x} + a\dot{x} + bx = 0$.
-		\end{ejercicio}
-		\textbf{Solución:}
-		Definiendo $x_1 = x, x_2 = \dot{x}$, el sistema es $\dot{\mathbf{x}} = \begin{pmatrix} 0 & 1 \\ -b & -a \end{pmatrix} \mathbf{x}$.
-		\begin{itemize}
-			\item $\tau = -a$, $\delta = b$.
-			\item Si $b < 0$: \textbf{Silla} (independientemente de $a$).
-			\item Si $b > 0$: 
+	% --- Diapositiva Soluciones (a) y (b) ---
+	\begin{frame}{Soluciones: Casos (a) y (b)}
+		\begin{block}{(a) $A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$}
 			\begin{itemize}
-				\item $a^2 > 4b$: \textbf{Nodo}.
-				\item $a^2 < 4b$: \textbf{Foco}.
-				\item $a > 0 \implies$ Estable, $a < 0 \implies$ Inestable.
+				\item $\det(A) = (1)(4) - (2)(3) = -2$
+				\item $\operatorname{tr}(A) = 1 + 4 = 5$
 			\end{itemize}
-			\item Si $b > 0, a = 0$: \textbf{Centro}.
-		\end{itemize}
+			Como $\det(A) < 0$, el origen es un \textbf{Saddle (Punto de silla)}.
+		\end{block}
+		
+		\vfill
+		
+		\begin{block}{(b) $A = \begin{bmatrix} 3 & 1 \\ 1 & 3 \end{bmatrix}$}
+			\begin{itemize}
+				\item $\det(A) = 9 - 1 = 8 > 0$
+				\item $\operatorname{tr}(A) = 3 + 3 = 6 > 0$
+				\item $\Delta = (\operatorname{tr}(A))^2 - 4\det(A) = 36 - 32 = 4 > 0$
+			\end{itemize}
+			Como $\det > 0$, $\Delta > 0$ y $\operatorname{tr} > 0$, el origen es un \textbf{Unstable Node (Nodo inestable)}.
+		\end{block}
 	\end{frame}
 	
-	\subsection{Ejercicio 6}
-	\begin{frame}{Ejercicio 6: Nodo Impropio}
-		\begin{ejercicio}
-			Clasificar $A = \begin{pmatrix} a & b \\ 0 & a \end{pmatrix}$ con $b \neq 0$.
-		\end{ejercicio}
-		\textbf{Solución:}
-		\begin{itemize}
-			\item $\tau = 2a$, $\delta = a^2 \implies \Delta = (2a)^2 - 4a^2 = 0$.
-			\item El autovalor es $\lambda = a$ (repetido).
-			\item Como $b \neq 0$, la matriz no es diagonalizable (falta un autovector independiente).
-			\item La solución general involucra términos $t e^{at}$.
-			\item Clasificación: \textbf{Nodo impropio}. Es estable si $a < 0$ e inestable si $a > 0$.
-		\end{itemize}
+	% --- Diapositiva Soluciones (c) y (d) ---
+	\begin{frame}{Soluciones: Casos (c) y (d)}
+		\begin{block}{(c) $A = \begin{bmatrix} 0 & -1 \\ 2 & 0 \end{bmatrix}$}
+			\begin{itemize}
+				\item $\det(A) = 0 - (-2) = 2 > 0$
+				\item $\operatorname{tr}(A) = 0 + 0 = 0$
+			\end{itemize}
+			Como $\det(A) > 0$ y $\operatorname{tr}(A) = 0$, el origen es un \textbf{Center (Centro)}.
+		\end{block}
+		
+		\vfill
+		
+		\begin{block}{(d) $A = \begin{bmatrix} 1 & -1 \\ 2 & 3 \end{bmatrix}$}
+			\begin{itemize}
+				\item $\det(A) = 3 - (-2) = 5 > 0$
+				\item $\operatorname{tr}(A) = 1 + 3 = 4 > 0$
+				\item $\Delta = 16 - 20 = -4 < 0$
+			\end{itemize}
+			Como $\det > 0$, $\Delta < 0$ y $\operatorname{tr} > 0$, el origen es un \textbf{Unstable Focus (Foco inestable)}.
+		\end{block}
 	\end{frame}
 	
-	\subsection{Ejercicio 7}
-	\begin{frame}{Ejercicio 7: Sistema con Autovalor Doble}
-		\begin{ejercicio}
-			Clasificar $\dot{x} = x, \dot{y} = x + y$.
-		\end{ejercicio}
-		\textbf{Solución:}
-		La matriz es $A = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}$.
-		\begin{itemize}
-			\item $\tau = 2, \delta = 1 \implies \Delta = 0$.
-			\item Autovalor $\lambda = 1$ (positivo y repetido).
-			\item No es diagonalizable (forma de Jordan).
-			\item Clasificación: \textbf{Nodo impropio inestable} (Fuente).
-		\end{itemize}
+	% --- Diapositiva Solución (e) ---
+	\begin{frame}{Soluciones: Caso (e)}
+		\begin{block}{(e) $A = \begin{bmatrix} \lambda & -2 \\ 1 & \lambda \end{bmatrix}$}
+			\begin{itemize}
+				\item $\det(A) = \lambda^2 - (-2) = \lambda^2 + 2 > 0$
+				\item $\operatorname{tr}(A) = 2\lambda$
+			\end{itemize}
+			Evaluamos el discriminante:
+			$$\Delta = (2\lambda)^2 - 4(\lambda^2 + 2) = 4\lambda^2 - 4\lambda^2 - 8 = -8 < 0$$
+			Al ser $\det(A) > 0$ y $\Delta < 0$, siempre será un foco o centro. Analizamos según $\lambda$:
+			\begin{itemize}
+				\item Si $\lambda > 0 \implies \operatorname{tr}(A) > 0$: \textbf{Unstable focus}
+				\item Si $\lambda < 0 \implies \operatorname{tr}(A) < 0$: \textbf{Stable focus}
+				\item Si $\lambda = 0 \implies \operatorname{tr}(A) = 0$: \textbf{Center}
+			\end{itemize}
+		\end{block}
 	\end{frame}
 	
-	\subsection{Ejercicio 8}
-	\begin{frame}{Ejercicio 8: Foco Estable}
-		\begin{ejercicio}
-			Clasificar $\dot{x} = y, \dot{y} = -x - y$.
-		\end{ejercicio}
-		\textbf{Solución:}
-		La matriz es $A = \begin{pmatrix} 0 & 1 \\ -1 & -1 \end{pmatrix}$.
-		\begin{itemize}
-			\item $\tau = -1$ (traza negativa).
-			\item $\delta = 1$ (determinante positivo).
-			\item $\Delta = (-1)^2 - 4(1) = -3 < 0$.
-			\item Clasificación: \textbf{Foco Estable} (Sumidero espiral).
-		\end{itemize}
+	% --- Diapositiva Solución (f) ---
+	\begin{frame}{Soluciones: Caso (f)}
+		\begin{block}{(f) $A = \begin{bmatrix} \lambda & 2 \\ 1 & \lambda \end{bmatrix}$}
+			\begin{itemize}
+				\item $\det(A) = \lambda^2 - 2$
+				\item $\operatorname{tr}(A) = 2\lambda$
+			\end{itemize}
+			Evaluamos el discriminante:
+			$$\Delta = (2\lambda)^2 - 4(\lambda^2 - 2) = 4\lambda^2 - 4\lambda^2 + 8 = 8 > 0$$
+			Analizamos los casos según el determinante:
+			\begin{itemize}
+				\item Si $\det(A) < 0 \iff \lambda^2 < 2$: \textbf{Saddle (Punto de silla)}
+				\item Si $\det(A) > 0 \iff \lambda^2 > 2$: Será un nodo ($\Delta>0$).
+				\begin{itemize}
+					\item Si $\lambda < 0 \implies \operatorname{tr}(A) < 0$: \textbf{Stable node}
+					\item Si $\lambda > 0 \implies \operatorname{tr}(A) > 0$: \textbf{Unstable node}
+				\end{itemize}
+			\end{itemize}
+		\end{block}
 	\end{frame}
 	
-	\subsection{Ejercicio 9}
-	\begin{frame}{Ejercicio 9: Análisis en Polares}
+	\subsection{Ejercicio 2}
+	\begin{frame}{Ejercicio 2: Sistemas Lineales (Parte I)}
 		\begin{ejercicio}
-			Mostrar que para $\dot{x}_1 = a x_1 - b x_2, \dot{x}_2 = b x_1 + a x_2$, se cumple $\dot{r}=ar, \dot{\theta}=b$.
+			Resolver $\dot{\mathbf{x}} = A\mathbf{x}$ y dibujar el retrato de fase.
 		\end{ejercicio}
-		\textbf{Demostración:}
-		\begin{itemize}
-			\item $r^2 = x_1^2 + x_2^2 \implies 2r\dot{r} = 2x_1\dot{x}_1 + 2x_2\dot{x}_2$
-			\item $r\dot{r} = x_1(ax_1 - bx_2) + x_2(bx_1 + ax_2) = a(x_1^2+x_2^2) = ar^2 \implies \dot{r} = ar$.
-			\item $\theta = \arctan(x_2/x_1) \implies \dot{\theta} = \frac{\dot{x}_2x_1 - x_2\dot{x}_1}{x_1^2+x_2^2}$
-			\item $\dot{\theta} = \frac{(bx_1 + ax_2)x_1 - x_2(ax_1 - bx_2)}{r^2} = \frac{bx_1^2 + bx_2^2}{r^2} = b$.
-		\end{itemize}
-		Las soluciones son $r(t)=r_0 e^{at}, \theta(t)=\theta_0 + bt$. Representan espirales logarítmicas ($a \neq 0$) o círculos ($a = 0$).
+		
+		\vspace{-0.2cm}
+		\begin{columns}
+			\begin{column}{0.65\textwidth}
+				\begin{block}{(a) $A = \begin{bmatrix} 3 & 0 \\ 0 & 3 \end{bmatrix}$}
+					\small % Fuente reducida
+					\textbf{Solución:} $\dot{x}_1=3x_1, \; \dot{x}_2=3x_2$. \\
+					$x_1(t) = c_1 e^{3t}, \quad x_2(t) = c_2 e^{3t}$.\\
+					\textbf{Curvas:} $x_2 = k x_1$.\\
+					\textbf{Clasificación:} Nodo estrella inestable. 
+				\end{block}
+			\end{column}
+			\begin{column}{0.35\textwidth}
+				\centering
+				\begin{tikzpicture}[scale=0.45] % Escala reducida
+					\draw[gray, ->] (-2,0) -- (2,0) node[right] {$x_1$}; 
+					\draw[gray, ->] (0,-2) -- (0,2) node[above] {$x_2$}; % CORREGIDO 'top' por 'above'
+					\foreach \a in {0,45,90,135,180,225,270,315}
+					\draw[blue, thick, ->] (0,0) -- (\a:1.6);
+				\end{tikzpicture}
+			\end{column}
+		\end{columns}
+		
+		\vfill % Espaciado flexible
+		
+		\begin{columns}
+			\begin{column}{0.65\textwidth}
+				\begin{block}{(b) $A = \begin{bmatrix} 3 & 0 \\ 0 & 1 \end{bmatrix}$}
+					\small % Fuente reducida
+					\textbf{Solución:} $\dot{x}_1=3x_1, \; \dot{x}_2=x_2$. \\
+					$x_1(t) = c_1 e^{3t}, \quad x_2(t) = c_2 e^{t}$.\\
+					\textbf{Curvas:} $x_1 = k x_2^3$.\\
+					\textbf{Clasificación:} Nodo inestable.
+				\end{block}
+			\end{column}
+			\begin{column}{0.35\textwidth}
+				\centering
+				\begin{tikzpicture}[scale=0.45] % Escala reducida
+					\draw[gray, ->] (-2,0) -- (2,0); 
+					\draw[gray, ->] (0,-2) -- (0,2);
+					\draw[blue, thick, ->, domain=0:1.1, samples=40] plot ({\x*\x*\x}, \x);
+					\draw[blue, thick, ->, domain=0:1.1, samples=40] plot ({-\x*\x*\x}, \x);
+					\draw[blue, thick, ->, domain=0:1.1, samples=40] plot ({\x*\x*\x}, {-\x});
+					\draw[blue, thick, ->, domain=0:1.1, samples=40] plot ({-\x*\x*\x}, {-\x});
+					\draw[red, thick, ->] (0,0) -- (0,1.6);
+					\draw[red, thick, ->] (0,0) -- (0,-1.6);
+				\end{tikzpicture}
+			\end{column}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{Ejercicio 2: Sistemas Lineales (Parte II)}
+		\begin{columns}
+			\begin{column}{0.65\textwidth}
+				\begin{block}{(c) $A = \begin{bmatrix} 1 & 0 \\ 0 & 3 \end{bmatrix}$}
+					\small
+					\textbf{Solución:} $\dot{x}_1=x_1, \; \dot{x}_2=3x_2$. \\
+					$x_1(t) = c_1 e^{t}, \quad x_2(t) = c_2 e^{3t}$.\\
+					\textbf{Curvas:} $x_2 = k x_1^3$.\\
+					\textbf{Clasificación:} Nodo inestable.
+				\end{block}
+			\end{column}
+			\begin{column}{0.35\textwidth}
+				\centering
+				\begin{tikzpicture}[scale=0.45] % Escala reducida
+					\draw[gray, ->] (-2,0) -- (2,0); 
+					\draw[gray, ->] (0,-2) -- (0,2);
+					\draw[blue, thick, ->, domain=0:1.1, samples=40] plot (\x, {\x*\x*\x});
+					\draw[blue, thick, ->, domain=0:1.1, samples=40] plot ({-\x}, {\x*\x*\x});
+					\draw[blue, thick, ->, domain=0:1.1, samples=40] plot (\x, {-\x*\x*\x});
+					\draw[blue, thick, ->, domain=0:1.1, samples=40] plot ({-\x}, {-\x*\x*\x});
+					\draw[red, thick, ->] (0,0) -- (1.6,0);
+					\draw[red, thick, ->] (0,0) -- (-1.6,0);
+				\end{tikzpicture}
+			\end{column}
+		\end{columns}
+		
+		\vfill
+		
+		\begin{columns}
+			\begin{column}{0.65\textwidth}
+				\begin{block}{(d) $A = \begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}$}
+					\small
+					\textbf{Solución:} $\dot{x}_2 = x_2 \implies x_2(t) = c_2 e^{t}$.\\
+					$\dot{x}_1 = x_1 + c_2 e^t \implies x_1(t) = (c_1 + c_2 t)e^t$.\\
+					\textbf{Clasificación:} Nodo impropio inestable.
+				\end{block}
+			\end{column}
+			\begin{column}{0.35\textwidth}
+				\centering
+				\begin{tikzpicture}[scale=0.45] % Escala reducida
+					\draw[gray, ->] (-2,0) -- (2,0); 
+					\draw[gray, ->] (0,-2) -- (0,2);
+					\draw[blue, thick, ->] (0,0) .. controls (1.5,0.2) and (1.5,1.5) .. (1.6,1.6);
+					\draw[blue, thick, ->] (0,0) .. controls (-1.5,-0.2) and (-1.5,-1.5) .. (-1.6,-1.6);
+					\draw[blue, thick, ->] (0,0) .. controls (1.5,-0.2) and (1.5,-1.5) .. (1.6,-1.6);
+					\draw[blue, thick, ->] (0,0) .. controls (-1.5,0.2) and (-1.5,1.5) .. (-1.6,1.6);
+					\draw[red, thick, ->] (0,0) -- (1.6,0);
+					\draw[red, thick, ->] (0,0) -- (-1.6,0);
+				\end{tikzpicture}
+			\end{column}
+		\end{columns}
 	\end{frame}
 	
 	\section{Bibliografía}
@@ -267,6 +535,7 @@
 		\begin{thebibliography}{9}
 			\bibitem{perko} Lawrence Perko, \textit{Differential Equations and Dynamical Systems}, 3rd ed., Springer, 2001.
 			\bibitem{hirsch} M.W. Hirsch, S. Smale, \textit{Differential Equations, Dynamical Systems and Linear Algebra}, Academic Press, 1974.
+			\bibitem{arnold} V.I. Arnold, \textit{Ordinary Differential Equations}, MIT Press, 1973.
 		\end{thebibliography}
 	\end{frame}
 	

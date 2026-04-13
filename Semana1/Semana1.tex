@@ -1,0 +1,612 @@
+\begin{frame}
+	\titlepage
+\end{frame}
+
+\begin{frame}{Contenido}
+	\tableofcontents
+\end{frame}
+
+\section{Introducción}
+\begin{frame}{Sistemas lineales en $\mathbb{R}^2$}
+	Consideramos el sistema lineal
+	\[
+	\dot{\mathbf{x}} = A\mathbf{x}, \qquad \mathbf{x}\in\mathbb{R}^2,
+	\]
+	donde $A$ es una matriz $2\times2$. El objetivo es clasificar el comportamiento de las soluciones cerca del origen según los valores propios de $A$.
+\end{frame}
+
+\begin{frame}{Descomposición}
+	Podemos descomponer la matriz $A$ en 3 formas canónicas posibles:\vspace{0.4cm}
+	\begin{columns}
+		\begin{column}{0.33\textwidth}
+			(a) $B = \begin{bmatrix} \lambda & 0 \\ 0 & \mu \end{bmatrix}$ \\[0.2cm]
+		\end{column}
+		
+		\begin{column}{0.33\textwidth}
+			(b) $B = \begin{bmatrix} \lambda & 1 \\ 0 & \lambda \end{bmatrix}$ \\[0.2cm]
+		\end{column}
+		
+		\begin{column}{0.33\textwidth}
+			(e) $B = \begin{bmatrix} a & -b \\ b & a  \end{bmatrix}$ \\[0.2cm]
+		\end{column}
+	\end{columns}
+	Donde existe un $P$ matriz invertible $2\times 2$ tal que: $B=P^{-1}AP$.
+	Donde las soluciones son: 
+	\begin{columns}
+		\begin{column}{0.28 \textwidth}
+			$x(t)=\begin{bmatrix}
+				e^{\lambda t} & 0 \\ 0 & e^{\mu t}
+			\end{bmatrix} x_0$
+		\end{column}
+		\begin{column}{0.28 \textwidth}
+			$x(t)=\begin{bmatrix}
+				e^{\lambda t} & e^{\lambda t}t \\ 0 & e^{\lambda t}
+			\end{bmatrix} x_0$
+		\end{column}
+		\begin{column}{0.40 \textwidth}
+			$x(t)=e^{at}\begin{bmatrix}
+				\cos{bt} & -\sin{bt} \\ \sin{bt}  & \cos{bt}
+			\end{bmatrix} x_0$
+		\end{column}
+	\end{columns}
+	
+\end{frame}
+
+\section{Clasificación de puntos críticos}
+\subsection{Casos canónicos}
+
+% ==========================================
+% FRAME 1: Silla (Diagonal con signos opuestos)
+% ==========================================
+\begin{frame}{Retratos de Fase: Punto de Silla}
+	\textbf{Sistema Diagonal:} $x(t)=\begin{bmatrix} e^{\lambda t} & 0 \\ 0 & e^{\mu t} \end{bmatrix} x_0$
+	
+	\vspace{0.2cm}
+	\begin{columns}[T]
+		% Columna Izquierda: \lambda < 0 < \mu
+		\begin{column}{0.48\textwidth}
+			\centering
+			\textbf{Caso:} $\lambda < 0 < \mu$ \\
+			\vspace{0.2cm}
+			\begin{tikzpicture}[scale=0.6]
+				% Ejes invariantes (rojo)
+				\draw[red, thick] (-2,0) -- (2,0);
+				\draw[red, thick] (0,-2) -- (0,2);
+				% Flechas en ejes (Entra por X, sale por Y)
+				\draw[red, thick, ->] (-2,0) -- (-1,0); \draw[red, thick, ->] (2,0) -- (1,0);
+				\draw[red, thick, ->] (0,0) -- (0,1); \draw[red, thick, ->] (0,0) -- (0,-1);
+				
+				% Curvas hiperbólicas (azul)
+				\draw[blue, thick, ->] (-1.8, 0.4) .. controls (-0.6, 0.6) .. (-0.4, 1.8);
+				\draw[blue, thick, ->] (1.8, 0.4) .. controls (0.6, 0.6) .. (0.4, 1.8);
+				\draw[blue, thick, ->] (-1.8, -0.4) .. controls (-0.6, -0.6) .. (-0.4, -1.8);
+				\draw[blue, thick, ->] (1.8, -0.4) .. controls (0.6, -0.6) .. (0.4, -1.8);
+			\end{tikzpicture}
+			
+			\begin{block}{Análisis del comportamiento}
+				% Espacio para tu descripción
+				\small $x_2(t) \to \infty (t \to \infty) , x_2(t) \to 0 (t \to  -\infty)$ \\
+				$x_1(t) \to 0 (t \to \infty) , x_1(t) \to \infty (t \to  -\infty)$  
+			\end{block}
+		\end{column}
+		
+		% Columna Derecha: \lambda > 0 > \mu
+		\begin{column}{0.48\textwidth}
+			\centering
+			\textbf{Caso:} $\lambda > 0 > \mu$ \\
+			\vspace{0.2cm}
+			\begin{tikzpicture}[scale=0.6]
+				% Ejes invariantes (rojo)
+				\draw[red, thick] (-2,0) -- (2,0);
+				\draw[red, thick] (0,-2) -- (0,2);
+				% Flechas en ejes (Entra por Y, sale por X)
+				\draw[red, thick, ->] (0,2) -- (0,1); \draw[red, thick, ->] (0,-2) -- (0,-1);
+				\draw[red, thick, ->] (0,0) -- (1,0); \draw[red, thick, ->] (0,0) -- (-1,0);
+				
+				% Curvas hiperbólicas (azul) invertidas
+				\draw[blue, thick, <-] (-1.8, 0.4) .. controls (-0.6, 0.6) .. (-0.4, 1.8);
+				\draw[blue, thick, <-] (1.8, 0.4) .. controls (0.6, 0.6) .. (0.4, 1.8);
+				\draw[blue, thick, <-] (-1.8, -0.4) .. controls (-0.6, -0.6) .. (-0.4, -1.8);
+				\draw[blue, thick, <-] (1.8, -0.4) .. controls (0.6, -0.6) .. (0.4, -1.8);
+			\end{tikzpicture}
+			
+			\begin{block}{Análisis del comportamiento}
+				% Espacio para tu descripción
+				\small $x_2(t) \to 0 (t \to \infty) , x_2(t) \to \infty (t \to  -\infty)$ \\
+				$x_1(t) \to \infty (t \to \infty) , x_1(t) \to 0 (t \to  -\infty)$  
+			\end{block}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+% ==========================================
+% FRAME 2: Nodos Estables (Diagonal)
+% ==========================================
+\begin{frame}{Retratos de Fase: Nodos Estables (Diagonal)}
+	\textbf{Sistema Diagonal:} $x(t)=\begin{bmatrix} e^{\lambda t} & 0 \\ 0 & e^{\mu t} \end{bmatrix} x_0$
+	
+	\vspace{0.2cm}
+	\begin{columns}[T]
+		% Columna Izquierda: \lambda = \mu < 0
+		\begin{column}{0.48\textwidth}
+			\centering
+			\textbf{Caso:} $\lambda = \mu < 0$ (Nodo Estrella) \\
+			\vspace{0.2cm}
+			\begin{tikzpicture}[scale=0.6]
+				% Ejes (rojo)
+				\draw[red, thick] (-2,0) -- (2,0); \draw[red, thick] (0,-2) -- (0,2);
+				\draw[red, thick, <-] (-1,0) -- (-2,0); \draw[red, thick, <-] (1,0) -- (2,0);
+				\draw[red, thick, <-] (0,1) -- (0,2); \draw[red, thick, <-] (0,-1) -- (0,-2);
+				
+				% Líneas radiales (azul)
+				\draw[blue, thick, <-] (0.7,0.7) -- (1.6,1.6);
+				\draw[blue, thick, <-] (-0.7,0.7) -- (-1.6,1.6);
+				\draw[blue, thick, <-] (0.7,-0.7) -- (1.6,-1.6);
+				\draw[blue, thick, <-] (-0.7,-0.7) -- (-1.6,-1.6);
+			\end{tikzpicture}
+			
+			\begin{block}{Análisis del comportamiento}
+				% Espacio para tu descripción
+				\small $x_2(t) \to 0 (t \to \infty) , x_2(t) \to \infty (t \to  -\infty)$ \\
+				$x_1(t) \to 0 (t \to \infty) , x_1(t) \to \infty (t \to  -\infty)$ \\
+				$\frac{x_2(t)}{x_1(t)}=\frac{x_0^2}{x_0^1}$
+			\end{block}
+		\end{column}
+		
+		% Columna Derecha: \lambda < \mu < 0
+		\begin{column}{0.48\textwidth}
+			\centering
+			\textbf{Caso:} $\lambda < \mu < 0$ (Nodo Estable) \\
+			\vspace{0.2cm}
+			\begin{tikzpicture}[scale=0.6]
+				% Ejes (rojo)
+				\draw[red, thick] (-2,0) -- (2,0); \draw[red, thick] (0,-2) -- (0,2);
+				\draw[red, thick, <-] (-1,0) -- (-2,0); \draw[red, thick, <-] (1,0) -- (2,0);
+				\draw[red, thick, <-] (0,1) -- (0,2); \draw[red, thick, <-] (0,-1) -- (0,-2);
+				
+				% Curvas parabólicas (tangentes a x_2) (azul)
+				\draw[blue, thick, <-] (0.2, 0.4) .. controls (1.5, 0.6) .. (1.8, 1.8);
+				\draw[blue, thick, <-] (-0.2, 0.4) .. controls (-1.5, 0.6) .. (-1.8, 1.8);
+				\draw[blue, thick, <-] (0.2, -0.4) .. controls (1.5, -0.6) .. (1.8, -1.8);
+				\draw[blue, thick, <-] (-0.2, -0.4) .. controls (-1.5, -0.6) .. (-1.8, -1.8);
+			\end{tikzpicture}
+			
+			\begin{block}{Análisis del comportamiento}
+				% Espacio para tu descripción
+				\small $x_2(t) \to 0 (t \to \infty) , x_2(t) \to \infty (t \to  -\infty)$ \\
+				$x_1(t) \to 0 (t \to \infty) , x_1(t) \to \infty (t \to  -\infty)$ \\
+				$\frac{x_2(t)}{x_1(t)}=\frac{x_0^2}{x_0^1}e^{(\mu -\lambda)t}$, donde $\mu -\lambda<0$			
+			\end{block}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+% ==========================================
+% FRAME 3: Nodos Impropios (Defectuosos)
+% ==========================================
+\begin{frame}{Retratos de Fase: Nodos Impropios}
+	\textbf{Sistema de Jordan:} $x(t)=\begin{bmatrix} e^{\lambda t} & t e^{\lambda t} \\ 0 & e^{\lambda t} \end{bmatrix} x_0$
+	
+	\vspace{0.2cm}
+	\begin{columns}[T]
+		% Columna Izquierda: \lambda < 0
+		\begin{column}{0.48\textwidth}
+			\centering
+			\textbf{Caso:} $\lambda < 0$ (Estable) \\
+			\vspace{0.2cm}
+			\begin{tikzpicture}[scale=0.6]
+				% Eje invariante único (rojo)
+				\draw[red, thick] (-2,0) -- (2,0); 
+				\draw[gray, thin] (0,-2) -- (0,2); % El eje Y no es invariante
+				\draw[red, thick, <-] (-1,0) -- (-2,0); \draw[red, thick, <-] (1,0) -- (2,0);
+				
+				% Curvas con término 't' (azul)
+				\draw[blue, thick, <-] (0.1, 0.1) .. controls (1.5, 0.5) and (1.2, 1.5) .. (-0.5, 1.8);
+				\draw[blue, thick, <-] (-0.1, -0.1) .. controls (-1.5, -0.5) and (-1.2, -1.5) .. (0.5, -1.8);
+				\draw[blue, thick, <-] (0.1, -0.1) .. controls (1.5, -0.5) and (1.5, -1.5) .. (0.5, -1.8);
+				\draw[blue, thick, <-] (-0.1, 0.1) .. controls (-1.5, 0.5) and (-1.5, 1.5) .. (-0.5, 1.8);
+			\end{tikzpicture}
+			
+			\begin{block}{Análisis del comportamiento}
+				\small $x_2(t) \to 0 \, (t \to \infty) , \; x_2(t) \to \pm\infty \, (t \to  -\infty)$ \\
+				$x_1(t) \to 0 \, (t \to \infty) , \; x_1(t) \to \mp\infty \, (t \to  -\infty)$ \\
+				pues: $\displaystyle e^{\lambda t}t=\frac{t}{e^{-\lambda t}} \to 0$ (L'Hôpital)\\
+				$\displaystyle \lim_{t \to \infty} \frac{x_2(t)}{x_1(t)} = \lim_{t \to \infty} \frac{x_0^2}{x_0^1 + t x_0^2} = 0$ (Tangentes al eje $x_1$)
+			\end{block}
+		\end{column}
+		
+		% Columna Derecha: \lambda > 0
+		\begin{column}{0.48\textwidth}
+			\centering
+			\textbf{Caso:} $\lambda > 0$ (Inestable) \\
+			\vspace{0.2cm}
+			\begin{tikzpicture}[scale=0.6]
+				% Eje invariante único (rojo)
+				\draw[red, thick] (-2,0) -- (2,0); 
+				\draw[gray, thin] (0,-2) -- (0,2); % El eje Y no es invariante
+				\draw[red, thick, ->] (-1,0) -- (-2,0); \draw[red, thick, ->] (1,0) -- (2,0);
+				
+				% Curvas con término 't' (azul) INVERTIDAS
+				\draw[blue, thick, ->] (0.1, 0.1) .. controls (1.5, 0.5) and (1.2, 1.5) .. (-0.5, 1.8);
+				\draw[blue, thick, ->] (-0.1, -0.1) .. controls (-1.5, -0.5) and (-1.2, -1.5) .. (0.5, -1.8);
+				\draw[blue, thick, ->] (0.1, -0.1) .. controls (1.5, -0.5) and (1.5, -1.5) .. (0.5, -1.8);
+				\draw[blue, thick, ->] (-0.1, 0.1) .. controls (-1.5, 0.5) and (-1.5, 1.5) .. (-0.5, 1.8);
+			\end{tikzpicture}
+			
+			\begin{block}{Análisis del comportamiento}
+				\small $x_2(t) \to \pm\infty \, (t \to \infty) , \; x_2(t) \to 0 \, (t \to  -\infty)$ \\
+				$x_1(t) \to \pm\infty \, (t \to \infty) , \; x_1(t) \to 0 \, (t \to  -\infty)$ \\
+				Crecimiento dominado por el término secular $t e^{\lambda t}$.\\
+				$\displaystyle \lim_{t \to -\infty} \frac{x_2(t)}{x_1(t)} = 0$ (Salen tangentes al eje $x_1$)
+			\end{block}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+% ==========================================
+% FRAME 4: Caso Degenerado (\lambda = 0)
+% ==========================================
+\begin{frame}{Retratos de Fase: Caso Degenerado (Flujo de Cizalla)}
+	\textbf{Sistema de Jordan:} $x(t)=\begin{bmatrix} 1 & t \\ 0 & 1 \end{bmatrix} x_0 \implies \begin{cases} x_1(t) = x_0^1 + t x_0^2 \\ x_2(t) = x_0^2 \end{cases}$
+	
+	\vspace{0.4cm}
+	\begin{columns}[c]
+		% Columna Izquierda: Gráfico
+		\begin{column}{0.45\textwidth}
+			\centering
+			\textbf{Caso:} $\lambda = 0$ \\
+			\vspace{0.2cm}
+			\begin{tikzpicture}[scale=0.8]
+				% Ejes (gris)
+				\draw[gray, thin, ->] (-2.5,0) -- (2.5,0) node[right] {$x_1$};
+				\draw[gray, thin, ->] (0,-2) -- (0,2) node[above] {$x_2$};
+				
+				% El eje x_1 es todo de puntos de equilibrio (rojo)
+				\draw[red, very thick] (-2.5,0) -- (2.5,0);
+				\foreach \x in {-2, -1, 0, 1, 2}
+				\filldraw[red] (\x,0) circle (2pt);
+				
+				% Líneas horizontales de flujo (azul)
+				% Y > 0: movimiento a la derecha
+				\draw[blue, thick, ->] (-2.5, 1.5) -- (2.5, 1.5);
+				\draw[blue, thick, ->] (-2.5, 0.75) -- (2.5, 0.75);
+				% Y < 0: movimiento a la izquierda
+				\draw[blue, thick, <-] (-2.5, -1.5) -- (2.5, -1.5);
+				\draw[blue, thick, <-] (-2.5, -0.75) -- (2.5, -0.75);
+			\end{tikzpicture}
+		\end{column}
+		
+		% Columna Derecha: Análisis
+		\begin{column}{0.5\textwidth}
+			\begin{block}{Análisis del comportamiento}
+				\small
+				\begin{itemize}
+					\item Como $\lambda=0$, el término exponencial es $e^{0} = 1$.
+					\item La segunda ecuación es $\dot{x}_2 = 0 \implies x_2(t) = x_0^2$ (constante). Las trayectorias son **líneas horizontales**.
+					\item Si $x_0^2 > 0$, entonces $\dot{x}_1 > 0$, el flujo avanza hacia la derecha ($+\infty$).
+					\item Si $x_0^2 < 0$, entonces $\dot{x}_1 < 0$, el flujo avanza hacia la izquierda ($-\infty$).
+					\item Si $x_0^2 = 0$, $\dot{x}_1 = 0$. Todo el eje $x_1$ es una **recta de puntos de equilibrio**.
+				\end{itemize}
+			\end{block}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+
+
+
+\subsection{Teorema de clasificación}
+
+\begin{frame}{Teorema de Clasificación}
+	\begin{teorema}
+		Sea $\delta = \det A$ y $\tau = \operatorname{tr} A$ y considere el sistema lineal
+		\begin{equation}
+			\dot{\mathbf{x}} = A\mathbf{x}. \tag{1}
+		\end{equation}
+		\vspace{-0.2cm}
+		\begin{itemize}
+			\item[(a)] Si $\delta < 0$ entonces (1) tiene una silla en el origen.
+			\vspace{0.2cm}
+			\item[(b)] Si $\delta > 0$ y $\tau^2 - 4\delta \ge 0$ entonces (1) tiene un nodo en el origen; es estable si $\tau < 0$ e inestable si $\tau > 0$.
+			\vspace{0.2cm}
+			\item[(c)] Si $\delta > 0$, $\tau^2 - 4\delta < 0$, y $\tau \neq 0$ entonces (1) tiene un foco en el origen; es estable si $\tau < 0$ e inestable si $\tau > 0$.
+			\vspace{0.2cm}
+			\item[(d)] Si $\delta > 0$ y $\tau = 0$ entonces (1) tiene un centro en el origen.
+		\end{itemize}
+	\end{teorema}
+	
+	\vspace{0.2cm}
+	Note que en el caso (b), $\tau^2 \ge 4|\delta| > 0$; es decir, $\tau \neq 0$.
+\end{frame}
+
+% ==========================================
+% FRAME 1: Demostración (Inicio y Parte a)
+% ==========================================
+\begin{frame}{Demostración del Teorema de Clasificación (Parte I)}
+	\textcolor{red}{\large \textbf{Demostración:}}
+	\vspace{0.3cm}
+	
+	Sea $A = \begin{bmatrix} a & c \\ b & d \end{bmatrix} \implies A - \lambda I = \begin{bmatrix} a-\lambda & c \\ b & d-\lambda \end{bmatrix}$ 
+	$\implies p_c(\lambda) = \lambda^2 - (a+d)\lambda + (ad-bc)$
+	\vspace{0.2cm}
+	
+	$\implies p_c = \lambda^2 - \tau(A)\lambda + \det(A)$, donde $\tau(A) = a+d$ y $\det(A) = ad-bc$
+	\vspace{0.2cm}
+	
+	Luego: $\lambda = \frac{\tau \pm \sqrt{\Delta}}{2}$, donde: $\Delta = \tau^2 - 4\delta$.
+	\vspace{0.4cm}
+	
+	\textcolor{blue}{\textbf{a)}} Como $\det(A) = \det(B)$ y $B$ solo tiene $3$ posibilidades.
+	\vspace{0.2cm}
+	
+	Como $\delta < 0 \implies$ \textcolor{blue}{$B = \begin{bmatrix} \lambda & 0 \\ 0 & \mu \end{bmatrix}$} ,
+	\tikz[baseline=(M1.center)]{
+		\node[inner sep=1pt] (M1) {\textcolor{blue}{$B = \begin{bmatrix} \lambda & 1 \\ 0 & \lambda \end{bmatrix}$}};
+		\draw[red, thick] (M1.south west) -- (M1.north east);
+		\draw[red, thick] (M1.north west) -- (M1.south east);
+	} ,
+	\tikz[baseline=(M2.center)]{
+		\node[inner sep=1pt] (M2) {\textcolor{blue}{$B = \begin{bmatrix} a & -b \\ b & a \end{bmatrix}$}};
+		\draw[red, thick] (M2.south west) -- (M2.north east);
+		\draw[red, thick] (M2.north west) -- (M2.south east);
+	}.
+	\vspace{0.3cm}
+	
+	Luego $\lambda\mu < 0 \implies \lambda, \mu$ son de signos distintos. Entonces $A$ tiene un punto silla en el origen.
+\end{frame}
+
+% ==========================================
+% FRAME 2: Demostración (Parte b)
+% ==========================================
+\begin{frame}{Demostración del Teorema de Clasificación (Parte II)}
+	\textcolor{blue}{\textbf{b)}} Como $\Delta \ge 0 \implies \lambda, \mu$ son reales y como $\delta > 0 \implies \lambda\mu > 0$
+	\vspace{0.3cm}
+	
+	$\implies$ Tienen el mismo signo. $\implies$ Tiene un nodo en el origen.
+	\vspace{0.4cm}
+	
+	Además como: $\tau = \lambda_1 + \lambda_2 \implies 
+	\begin{cases} 
+		\tau > 0 \implies \lambda_1, \lambda_2 > 0 \implies \text{Nodo inestable} \\ 
+		\tau < 0 \implies \lambda_1, \lambda_2 < 0 \implies \text{Nodo estable} 
+	\end{cases}$
+	\vspace{0.6cm}
+	
+	Claramente $\tau \neq 0$: pues ó $\lambda_1$ y $\lambda_2$ serían de distintos signos ó $\lambda_1 = \lambda_2 = 0 \implies \delta = 0 \; (\rightarrow\leftarrow)$
+\end{frame}
+
+\begin{frame}{Demostración: Análisis de Raíces Complejas ($\Delta < 0$)}
+	\small % Tamaño reducido
+	Si $\Delta < 0$, tenemos autovalores complejos conjugados $\lambda = \alpha \pm i\beta$, donde la parte real es $\alpha = \tau/2$ y la parte imaginaria es $\beta = \sqrt{-\Delta}/2$. La forma canónica es $J = \begin{pmatrix} \alpha & -\beta \\ \beta & \alpha \end{pmatrix}$. 
+	
+	\vspace{0.2cm}
+	La matriz fundamental para este bloque asume la forma:
+	\[
+	e^{Jt} = e^{\alpha t} \begin{pmatrix} \cos(\beta t) & -\sin(\beta t) \\ \sin(\beta t) & \cos(\beta t) \end{pmatrix}
+	\]
+	\begin{itemize}
+		\item El operador se compone de una \textbf{rotación estricta} a velocidad angular $\beta$ y una \textbf{homotecia radial} gobernada por el factor $e^{\alpha t}$.
+		\item \textbf{Caso $\tau \neq 0$ ($\alpha \neq 0$):} La homotecia altera el radio continuamente. El resultado geométrico es una espiral logarítmica $\implies$ \textbf{Foco}. Atrae si $\tau < 0$, repele si $\tau > 0$.
+		\item \textbf{Caso $\tau = 0$ ($\alpha = 0$):} El factor exponencial es $1$. La dinámica es una rotación pura que conserva las distancias orbitales en el espacio transformado, originando trayectorias cerradas $\implies$ \textbf{Centro}.
+	\end{itemize}
+\end{frame}
+
+\section{Problemas resueltos}
+\subsection{Ejercicio 1}
+% --- Diapositiva del Primer problema ---
+\begin{frame}{Ejercicios Propuestos}
+	\textbf{PROBLEM SET 5}
+	\vspace{0.3cm}
+	
+	1. Use the theorem in this section to determine if the linear system $\dot{x} = Ax$ has a saddle, node, focus or center at the origin and determine the stability of each node or focus:
+	
+	\vspace{0.4cm}
+	\begin{columns}
+		\begin{column}{0.33\textwidth}
+			(a) $A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$ \\[0.4cm]
+			(b) $A = \begin{bmatrix} 3 & 1 \\ 1 & 3 \end{bmatrix}$
+		\end{column}
+		
+		\begin{column}{0.33\textwidth}
+			(c) $A = \begin{bmatrix} 0 & -1 \\ 2 & 0 \end{bmatrix}$ \\[0.4cm]
+			(d) $A = \begin{bmatrix} 1 & -1 \\ 2 & 3 \end{bmatrix}$
+		\end{column}
+		
+		\begin{column}{0.33\textwidth}
+			(e) $A = \begin{bmatrix} \lambda & -2 \\ 1 & \lambda \end{bmatrix}$ \\[0.4cm]
+			(f) $A = \begin{bmatrix} \lambda & 2 \\ 1 & \lambda \end{bmatrix}$
+		\end{column}
+	\end{columns}
+\end{frame}
+
+% --- Diapositiva Soluciones (a) y (b) ---
+\begin{frame}{Soluciones: Casos (a) y (b)}
+	\begin{block}{(a) $A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$}
+		\begin{itemize}
+			\item $\det(A) = (1)(4) - (2)(3) = -2$
+			\item $\operatorname{tr}(A) = 1 + 4 = 5$
+		\end{itemize}
+		Como $\det(A) < 0$, el origen es un \textbf{Saddle (Punto de silla)}.
+	\end{block}
+	
+	\vfill
+	
+	\begin{block}{(b) $A = \begin{bmatrix} 3 & 1 \\ 1 & 3 \end{bmatrix}$}
+		\begin{itemize}
+			\item $\det(A) = 9 - 1 = 8 > 0$
+			\item $\operatorname{tr}(A) = 3 + 3 = 6 > 0$
+			\item $\Delta = (\operatorname{tr}(A))^2 - 4\det(A) = 36 - 32 = 4 > 0$
+		\end{itemize}
+		Como $\det > 0$, $\Delta > 0$ y $\operatorname{tr} > 0$, el origen es un \textbf{Unstable Node (Nodo inestable)}.
+	\end{block}
+\end{frame}
+
+% --- Diapositiva Soluciones (c) y (d) ---
+\begin{frame}{Soluciones: Casos (c) y (d)}
+	\begin{block}{(c) $A = \begin{bmatrix} 0 & -1 \\ 2 & 0 \end{bmatrix}$}
+		\begin{itemize}
+			\item $\det(A) = 0 - (-2) = 2 > 0$
+			\item $\operatorname{tr}(A) = 0 + 0 = 0$
+		\end{itemize}
+		Como $\det(A) > 0$ y $\operatorname{tr}(A) = 0$, el origen es un \textbf{Center (Centro)}.
+	\end{block}
+	
+	\vfill
+	
+	\begin{block}{(d) $A = \begin{bmatrix} 1 & -1 \\ 2 & 3 \end{bmatrix}$}
+		\begin{itemize}
+			\item $\det(A) = 3 - (-2) = 5 > 0$
+			\item $\operatorname{tr}(A) = 1 + 3 = 4 > 0$
+			\item $\Delta = 16 - 20 = -4 < 0$
+		\end{itemize}
+		Como $\det > 0$, $\Delta < 0$ y $\operatorname{tr} > 0$, el origen es un \textbf{Unstable Focus (Foco inestable)}.
+	\end{block}
+\end{frame}
+
+% --- Diapositiva Solución (e) ---
+\begin{frame}{Soluciones: Caso (e)}
+	\begin{block}{(e) $A = \begin{bmatrix} \lambda & -2 \\ 1 & \lambda \end{bmatrix}$}
+		\begin{itemize}
+			\item $\det(A) = \lambda^2 - (-2) = \lambda^2 + 2 > 0$
+			\item $\operatorname{tr}(A) = 2\lambda$
+		\end{itemize}
+		Evaluamos el discriminante:
+		$$\Delta = (2\lambda)^2 - 4(\lambda^2 + 2) = 4\lambda^2 - 4\lambda^2 - 8 = -8 < 0$$
+		Al ser $\det(A) > 0$ y $\Delta < 0$, siempre será un foco o centro. Analizamos según $\lambda$:
+		\begin{itemize}
+			\item Si $\lambda > 0 \implies \operatorname{tr}(A) > 0$: \textbf{Unstable focus}
+			\item Si $\lambda < 0 \implies \operatorname{tr}(A) < 0$: \textbf{Stable focus}
+			\item Si $\lambda = 0 \implies \operatorname{tr}(A) = 0$: \textbf{Center}
+		\end{itemize}
+	\end{block}
+\end{frame}
+
+% --- Diapositiva Solución (f) ---
+\begin{frame}{Soluciones: Caso (f)}
+	\begin{block}{(f) $A = \begin{bmatrix} \lambda & 2 \\ 1 & \lambda \end{bmatrix}$}
+		\begin{itemize}
+			\item $\det(A) = \lambda^2 - 2$
+			\item $\operatorname{tr}(A) = 2\lambda$
+		\end{itemize}
+		Evaluamos el discriminante:
+		$$\Delta = (2\lambda)^2 - 4(\lambda^2 - 2) = 4\lambda^2 - 4\lambda^2 + 8 = 8 > 0$$
+		Analizamos los casos según el determinante:
+		\begin{itemize}
+			\item Si $\det(A) < 0 \iff \lambda^2 < 2$: \textbf{Saddle (Punto de silla)}
+			\item Si $\det(A) > 0 \iff \lambda^2 > 2$: Será un nodo ($\Delta>0$).
+			\begin{itemize}
+				\item Si $\lambda < 0 \implies \operatorname{tr}(A) < 0$: \textbf{Stable node}
+				\item Si $\lambda > 0 \implies \operatorname{tr}(A) > 0$: \textbf{Unstable node}
+			\end{itemize}
+		\end{itemize}
+	\end{block}
+\end{frame}
+
+\subsection{Ejercicio 2}
+\begin{frame}{Ejercicio 2: Sistemas Lineales (Parte I)}
+	\begin{ejercicio}
+		Resolver $\dot{\mathbf{x}} = A\mathbf{x}$ y dibujar el retrato de fase.
+	\end{ejercicio}
+	
+	\vspace{-0.2cm}
+	\begin{columns}
+		\begin{column}{0.65\textwidth}
+			\begin{block}{(a) $A = \begin{bmatrix} 3 & 0 \\ 0 & 3 \end{bmatrix}$}
+				\small % Fuente reducida
+				\textbf{Solución:} $\dot{x}_1=3x_1, \; \dot{x}_2=3x_2$. \\
+				$x_1(t) = c_1 e^{3t}, \quad x_2(t) = c_2 e^{3t}$.\\
+				\textbf{Curvas:} $x_2 = k x_1$.\\
+				\textbf{Clasificación:} Nodo estrella inestable. 
+			\end{block}
+		\end{column}
+		\begin{column}{0.35\textwidth}
+			\centering
+			\begin{tikzpicture}[scale=0.45] % Escala reducida
+				\draw[gray, ->] (-2,0) -- (2,0) node[right] {$x_1$}; 
+				\draw[gray, ->] (0,-2) -- (0,2) node[above] {$x_2$}; % CORREGIDO 'top' por 'above'
+				\foreach \a in {0,45,90,135,180,225,270,315}
+				\draw[blue, thick, ->] (0,0) -- (\a:1.6);
+			\end{tikzpicture}
+		\end{column}
+	\end{columns}
+	
+	\vfill % Espaciado flexible
+	
+	\begin{columns}
+		\begin{column}{0.65\textwidth}
+			\begin{block}{(b) $A = \begin{bmatrix} 3 & 0 \\ 0 & 1 \end{bmatrix}$}
+				\small % Fuente reducida
+				\textbf{Solución:} $\dot{x}_1=3x_1, \; \dot{x}_2=x_2$. \\
+				$x_1(t) = c_1 e^{3t}, \quad x_2(t) = c_2 e^{t}$.\\
+				\textbf{Curvas:} $x_1 = k x_2^3$.\\
+				\textbf{Clasificación:} Nodo inestable.
+			\end{block}
+		\end{column}
+		\begin{column}{0.35\textwidth}
+			\centering
+			\begin{tikzpicture}[scale=0.45] % Escala reducida
+				\draw[gray, ->] (-2,0) -- (2,0); 
+				\draw[gray, ->] (0,-2) -- (0,2);
+				\draw[blue, thick, ->, domain=0:1.1, samples=40] plot ({\x*\x*\x}, \x);
+				\draw[blue, thick, ->, domain=0:1.1, samples=40] plot ({-\x*\x*\x}, \x);
+				\draw[blue, thick, ->, domain=0:1.1, samples=40] plot ({\x*\x*\x}, {-\x});
+				\draw[blue, thick, ->, domain=0:1.1, samples=40] plot ({-\x*\x*\x}, {-\x});
+				\draw[red, thick, ->] (0,0) -- (0,1.6);
+				\draw[red, thick, ->] (0,0) -- (0,-1.6);
+			\end{tikzpicture}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{Ejercicio 2: Sistemas Lineales (Parte II)}
+	\begin{columns}
+		\begin{column}{0.65\textwidth}
+			\begin{block}{(c) $A = \begin{bmatrix} 1 & 0 \\ 0 & 3 \end{bmatrix}$}
+				\small
+				\textbf{Solución:} $\dot{x}_1=x_1, \; \dot{x}_2=3x_2$. \\
+				$x_1(t) = c_1 e^{t}, \quad x_2(t) = c_2 e^{3t}$.\\
+				\textbf{Curvas:} $x_2 = k x_1^3$.\\
+				\textbf{Clasificación:} Nodo inestable.
+			\end{block}
+		\end{column}
+		\begin{column}{0.35\textwidth}
+			\centering
+			\begin{tikzpicture}[scale=0.45] % Escala reducida
+				\draw[gray, ->] (-2,0) -- (2,0); 
+				\draw[gray, ->] (0,-2) -- (0,2);
+				\draw[blue, thick, ->, domain=0:1.1, samples=40] plot (\x, {\x*\x*\x});
+				\draw[blue, thick, ->, domain=0:1.1, samples=40] plot ({-\x}, {\x*\x*\x});
+				\draw[blue, thick, ->, domain=0:1.1, samples=40] plot (\x, {-\x*\x*\x});
+				\draw[blue, thick, ->, domain=0:1.1, samples=40] plot ({-\x}, {-\x*\x*\x});
+				\draw[red, thick, ->] (0,0) -- (1.6,0);
+				\draw[red, thick, ->] (0,0) -- (-1.6,0);
+			\end{tikzpicture}
+		\end{column}
+	\end{columns}
+	
+	\vfill
+	
+	\begin{columns}
+		\begin{column}{0.65\textwidth}
+			\begin{block}{(d) $A = \begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}$}
+				\small
+				\textbf{Solución:} $\dot{x}_2 = x_2 \implies x_2(t) = c_2 e^{t}$.\\
+				$\dot{x}_1 = x_1 + c_2 e^t \implies x_1(t) = (c_1 + c_2 t)e^t$.\\
+				\textbf{Clasificación:} Nodo impropio inestable.
+			\end{block}
+		\end{column}
+		\begin{column}{0.35\textwidth}
+			\centering
+			\begin{tikzpicture}[scale=0.45] % Escala reducida
+				\draw[gray, ->] (-2,0) -- (2,0); 
+				\draw[gray, ->] (0,-2) -- (0,2);
+				\draw[blue, thick, ->] (0,0) .. controls (1.5,0.2) and (1.5,1.5) .. (1.6,1.6);
+				\draw[blue, thick, ->] (0,0) .. controls (-1.5,-0.2) and (-1.5,-1.5) .. (-1.6,-1.6);
+				\draw[blue, thick, ->] (0,0) .. controls (1.5,-0.2) and (1.5,-1.5) .. (1.6,-1.6);
+				\draw[blue, thick, ->] (0,0) .. controls (-1.5,0.2) and (-1.5,1.5) .. (-1.6,1.6);
+				\draw[red, thick, ->] (0,0) -- (1.6,0);
+				\draw[red, thick, ->] (0,0) -- (-1.6,0);
+			\end{tikzpicture}
+		\end{column}
+	\end{columns}
+\end{frame}

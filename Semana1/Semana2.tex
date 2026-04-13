@@ -1,0 +1,317 @@
+\begin{frame}
+	\titlepage
+\end{frame}
+
+\begin{frame}{Contenido}
+	\tableofcontents
+\end{frame}
+
+\section{Bifurcación}
+\begin{frame}{El Sistema Lineal y sus Valores Propios}
+	Consideremos un sistema dinámico lineal plano $\dot{x} = Ax$, donde $A$ es una matriz de $2 \times 2$. 
+	\vspace{0.5cm}
+	
+	El comportamiento de las trayectorias está gobernado por el polinomio característico de $A$:
+	$$ \lambda^2 - \tau\lambda + \delta = 0 $$
+	Donde:
+	\begin{itemize}
+		\item $\tau = \text{Traza}(A)$
+		\item $\delta = \text{Determinante}(A)$
+	\end{itemize}
+	\vspace{0.5cm}
+	
+	Los valores propios se obtienen mediante:
+	$$ \lambda_{1,2} = \frac{\tau \pm \sqrt{\tau^2 - 4\delta}}{2} $$
+\end{frame}
+
+\begin{frame}{Equivalencia Topológica vs. Equivalencia Algebraica}
+	En el diagrama clásico, la parábola $\tau^2 - 4\delta = 0$ separa las raíces reales (Nodos) de las raíces complejas (Focos o Espirales).
+	
+	\vspace{0.5cm}
+	\begin{block}{La Perspectiva Topológica}
+		Dos sistemas son topológicamente equivalentes si existe un homeomorfismo que mapea las trayectorias de uno en el otro, preservando la dirección del tiempo.
+	\end{block}
+	
+	\vspace{0.5cm}
+	Bajo esta lente, \textbf{no distinguimos entre nodos y focos}, solo nos importa si atraen o repelen:
+	\begin{itemize}
+		\item Nodo Estable $\cong$ Foco Estable $\rightarrow$ \textbf{Sink} (Sumidero)
+		\item Nodo Inestable $\cong$ Foco Inestable $\rightarrow$ \textbf{Source} (Fuente)
+	\end{itemize}
+\end{frame}
+
+\begin{frame}{El Diagrama de Bifurcación Simplificado}
+	Al eliminar la parábola, el plano $(\tau, \delta)$ se divide en regiones estructuralmente estables más amplias:
+	
+	\vspace{0.3cm}
+	\begin{itemize}
+		\item \textbf{Sinks ($\tau < 0, \delta > 0$):} Atractores puntuales. Todas las trayectorias convergen al origen.
+		\item \textbf{Sources ($\tau > 0, \delta > 0$):} Repulsores puntuales. Todas las trayectorias escapan al infinito.
+		\item \textbf{Saddles ($\delta < 0$):} Puntos Silla. Valores propios reales de signos opuestos. Generan una variedad estable y una inestable.
+	\end{itemize}
+	
+	\vspace{0.3cm}
+	\textbf{Fronteras de Bifurcación:}
+	Los ejes coordinados representan sistemas estructuralmente inestables (Centros en el eje vertical positivo, y líneas de puntos críticos degenerados en el eje horizontal).
+\end{frame}
+
+\begin{frame}{Conclusión}
+	\begin{center}
+		\Large La topología nos enseña a mirar más allá de las oscilaciones transitorias (la parte imaginaria) y enfocarnos estrictamente en el destino asintótico del flujo (el signo de la parte real).
+	\end{center}
+	
+	\vspace{1cm}
+	\begin{flushright}
+		\textit{¡Gracias por su atención!}
+	\end{flushright}
+\end{frame}
+
+\section{1.7 Autovalores Múltiples}
+
+% ==========================================
+% FRAME 1: Introducción y Autovectores Generalizados
+% ==========================================
+\begin{frame}{1.7 Autovalores Múltiples}
+	Si el polinomio minimal de una matriz $n \times n$ $A$ tiene el mismo grado que su polinomio característico, entonces es posible encontrar una base de $\mathbb{R}^n$ tal que la matriz que define la transformación lineal $\mathbf{x} \mapsto A\mathbf{x}$ relativa a esta nueva base está en forma canónica de Jordan.
+	
+	\vspace{0.2cm}
+	Sin embargo, si $A$ tiene autovalores repetidos, puede no haber $n$ autovectores linealmente independientes para $A$. En este caso es necesario considerar \textit{autovectores generalizados} de $A$.
+	
+	\vspace{0.3cm}
+	\begin{definicion}
+		Si $\lambda$ es un autovalor de $A$ de multiplicidad $k \le n$, entonces para $j = 1, \dots, k$, cualquier solución no nula $\mathbf{v}$ de
+		\[
+		(A - \lambda I)^j \mathbf{v} = \mathbf{0}
+		\]
+		se llama un \textbf{autovector generalizado} de $A$.
+	\end{definicion}
+\end{frame}
+
+% ==========================================
+% FRAME 2: Teorema de la Base de Jordan
+% ==========================================
+\begin{frame}{Teorema de la Forma Canónica de Jordan}
+	\begin{teorema}
+		Sea $A$ una matriz real $n \times n$ con autovalores reales $\lambda_1, \dots, \lambda_k$ y autovalores complejos $\lambda_{k+1} \pm i\mu_{k+1}, \dots, \lambda_m \pm i\mu_m$. Entonces existe una base de $\mathbb{R}^n$ consistente de autovectores generalizados de $A$, $\mathbf{v}_1, \dots, \mathbf{v}_n$ tal que la matriz
+		\[
+		P = [\mathbf{v}_1 \dots \mathbf{v}_n]
+		\]
+		es invertible y $P^{-1} A P$ tiene la forma canónica de Jordan real...
+	\end{teorema}
+\end{frame}
+
+% ==========================================
+% FRAME 3: Estructura de los Bloques de Jordan
+% ==========================================
+\begin{frame}{Estructura de los Bloques de Jordan}
+	...
+	\[
+	P^{-1} A P = \begin{bmatrix} 
+		J_1 & & \\ 
+		& \ddots & \\ 
+		& & J_r 
+	\end{bmatrix}
+	\]
+	donde $r \le n$ y los $J_1, \dots, J_r$ son bloques de Jordan.
+	
+	\vspace{0.3cm}
+	Cada bloque de Jordan $J$ correspondiente a un autovalor real $\lambda$ es una matriz $l \times l$ de la forma
+	\[
+	J = \begin{bmatrix} 
+		\lambda & 1 & 0 & \dots & 0 \\ 
+		0 & \lambda & 1 & \dots & 0 \\ 
+		\vdots & & \ddots & \ddots & \vdots \\ 
+		0 & 0 & 0 & \dots & \lambda 
+	\end{bmatrix}
+	\]
+	o $J$ es una matriz $1 \times 1$, $J = [\lambda]$.
+\end{frame}
+
+% ==========================================
+% FRAME 4: Sistema de Ecuaciones de la Base
+% ==========================================
+\begin{frame}{Sistema de Ecuaciones de la Base}
+	Para cada bloque de Jordan $J$ de orden $l > 1$ correspondiente a un autovalor real $\lambda$, las columnas de la matriz $P$, $\mathbf{v}_1, \dots, \mathbf{v}_l$, satisfacen el sistema de ecuaciones
+	\begin{align*}
+		A \mathbf{v}_1 &= \lambda \mathbf{v}_1 \\
+		A \mathbf{v}_2 &= \mathbf{v}_1 + \lambda \mathbf{v}_2 \\
+		&\hspace{0.2cm}\vdots \\
+		A \mathbf{v}_l &= \mathbf{v}_{l-1} + \lambda \mathbf{v}_l
+	\end{align*}
+	o
+	\begin{align*}
+		(A - \lambda I) \mathbf{v}_1 &= \mathbf{0} \\
+		(A - \lambda I) \mathbf{v}_2 &= \mathbf{v}_1 \\
+		&\hspace{0.2cm}\vdots \\
+		(A - \lambda I) \mathbf{v}_l &= \mathbf{v}_{l-1}
+	\end{align*}
+	
+	\begin{nota}
+		Note que en este caso, la primera columna $\mathbf{v}_1$ es un autovector de $A$ y las columnas restantes $\mathbf{v}_2, \dots, \mathbf{v}_l$ son autovectores generalizados de $A$.
+	\end{nota}
+\end{frame}
+
+% ==========================================
+% FRAME 5: Ejemplo 1 (Planteamiento y Autovector)
+% ==========================================
+\begin{frame}{Ejemplo 1: Matriz $2 \times 2$ no diagonalizable}
+	\begin{ejemplo}
+		Para encontrar una matriz fundamental para $\dot{\mathbf{x}} = A\mathbf{x}$ con $A = \begin{bmatrix} 3 & 1 \\ -1 & 1 \end{bmatrix}$
+	\end{ejemplo}
+	
+	\vspace{0.2cm}
+	primero resolvemos la ecuación característica
+	\[
+	\det(A - \lambda I) = \det\begin{bmatrix} 3-\lambda & 1 \\ -1 & 1-\lambda \end{bmatrix} = \lambda^2 - 4\lambda + 4 = (\lambda - 2)^2 = 0
+	\]
+	para determinar que $\lambda = 2$ es un autovalor de $A$ de multiplicidad dos. 
+	
+	\vspace{0.3cm}
+	A continuación resolvemos el sistema lineal
+	\[
+	(A - 2I)\mathbf{v}_1 = \begin{bmatrix} 1 & 1 \\ -1 & -1 \end{bmatrix} \begin{bmatrix} a \\ b \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \end{bmatrix}
+	\]
+	o $a + b = 0$. Haciendo $a = 1$ y $b = -1$, obtenemos el autovector $\mathbf{v}_1 = \begin{bmatrix} 1 \\ -1 \end{bmatrix}$. Solo hay un autovector linealmente independiente para la matriz $A$ y por tanto, la matriz no es diagonalizable.
+\end{frame}
+
+% ==========================================
+% FRAME 6: Ejemplo 1 (Autovector generalizado y Solución)
+% ==========================================
+\begin{frame}{Ejemplo 1: Autovector generalizado y Solución}
+	Resolvemos el sistema de ecuaciones para un autovector generalizado $\mathbf{v}_2$:
+	\[
+	(A - 2I)\mathbf{v}_2 = \begin{bmatrix} 1 & 1 \\ -1 & -1 \end{bmatrix} \begin{bmatrix} c \\ d \end{bmatrix} = \begin{bmatrix} 1 \\ -1 \end{bmatrix} = \mathbf{v}_1
+	\]
+	o $c + d = 1$. Hacemos $c = 0$, $d = 1$, y definimos la matriz $P = [\mathbf{v}_1 \mathbf{v}_2]$.
+	
+	\vspace{0.2cm}
+	Entonces, invirtiendo la matriz obtenemos
+	\[
+	P = \begin{bmatrix} 1 & 0 \\ -1 & 1 \end{bmatrix} \quad \text{y} \quad P^{-1} = \begin{bmatrix} 1 & 0 \\ 1 & 1 \end{bmatrix}
+	\]
+	
+	\vspace{0.2cm}
+	La matriz fundamental $\Phi(t) = P e^{Jt} P^{-1}$ está dada por
+	\begin{align*}
+		\Phi(t) &= \begin{bmatrix} 1 & 0 \\ -1 & 1 \end{bmatrix} \begin{bmatrix} e^{2t} & t e^{2t} \\ 0 & e^{2t} \end{bmatrix} \begin{bmatrix} 1 & 0 \\ 1 & 1 \end{bmatrix} \\
+		&= e^{2t} \begin{bmatrix} 1 & 0 \\ -1 & 1 \end{bmatrix} \begin{bmatrix} 1 & t \\ 0 & 1 \end{bmatrix} \begin{bmatrix} 1 & 0 \\ 1 & 1 \end{bmatrix} \\
+		&= e^{2t} \begin{bmatrix} 1 & t \\ -1 & 1-t \end{bmatrix} \begin{bmatrix} 1 & 0 \\ 1 & 1 \end{bmatrix} = e^{2t} \begin{bmatrix} 1+t & t \\ -t & 1-t \end{bmatrix}
+	\end{align*}
+\end{frame}
+
+% ==========================================
+% FRAME 1: Ejemplo 2 (Planteamiento y Autovectores)
+% ==========================================
+\begin{frame}{Ejemplo 2: Matriz $4 \times 4$ (Parte I)}
+	\begin{ejemplo}
+		Encontrar una matriz fundamental $e^{At}$ para $\dot{\mathbf{x}} = A\mathbf{x}$ con 
+		\[
+		A = \begin{bmatrix} 0 & -2 & -1 & -1 \\ 1 & 2 & 1 & 1 \\ 0 & 1 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix}
+		\]
+	\end{ejemplo}
+	
+	\textbf{Solución:} \\
+	El polinomio característico es $\det(A-\lambda I) = (\lambda-1)^4 = 0$. 
+	Así, $\lambda = 1$ es un autovalor de multiplicidad cuatro.
+	
+	\vspace{0.2cm}
+	Para encontrar los autovectores, resolvemos $(A-I)\mathbf{v} = \mathbf{0}$:
+	\[ 
+	\begin{bmatrix} -1 & -2 & -1 & -1 \\ 1 & 1 & 1 & 1 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 0 \end{bmatrix} \begin{bmatrix} x \\ y \\ z \\ w \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \\ 0 \\ 0 \end{bmatrix} 
+	\]
+	De la tercera fila $y=0$, y de la segunda $x+z+w=0$. Obtenemos solo dos autovectores linealmente independientes:
+	\[ 
+	\mathbf{v}_1 = \begin{bmatrix} -1 \\ 0 \\ 1 \\ 0 \end{bmatrix}, \qquad \mathbf{v}_4 = \begin{bmatrix} -1 \\ 0 \\ 0 \\ 1 \end{bmatrix} 
+	\]
+	Como la multiplicidad geométrica es $2 < 4$, la matriz no es diagonalizable.
+\end{frame}
+
+% ==========================================
+% FRAME 2: Ejemplo 2 (Autovectores Generalizados)
+% ==========================================
+\begin{frame}{Ejemplo 2: Autovectores Generalizados (Parte II)}
+	Necesitamos autovectores generalizados $\mathbf{v}_2$ y $\mathbf{v}_3$ que formen una cadena con $\mathbf{v}_1$. Resolvemos $(A-I)\mathbf{v}_2 = \mathbf{v}_1$:
+	\[ 
+	\begin{bmatrix} -1 & -2 & -1 & -1 \\ 1 & 1 & 1 & 1 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 0 \end{bmatrix} \begin{bmatrix} x \\ y \\ z \\ w \end{bmatrix} = \begin{bmatrix} -1 \\ 0 \\ 1 \\ 0 \end{bmatrix} 
+	\]
+	De la tercera fila, $y=1$. De la segunda fila, $x+1+z+w=0 \implies x+z+w=-1$. 
+	Eligiendo $z=0$ y $w=0$, resulta $x=-1$. Así, $\mathbf{v}_2 = \begin{bmatrix} -1 \\ 1 \\ 0 \\ 0 \end{bmatrix}$.
+	
+	\vspace{0.4cm}
+	A continuación, resolvemos $(A-I)\mathbf{v}_3 = \mathbf{v}_2$:
+	\[ 
+	\begin{bmatrix} -1 & -2 & -1 & -1 \\ 1 & 1 & 1 & 1 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 0 \end{bmatrix} \begin{bmatrix} x \\ y \\ z \\ w \end{bmatrix} = \begin{bmatrix} -1 \\ 1 \\ 0 \\ 0 \end{bmatrix} 
+	\]
+	De la tercera fila, $y=0$. De la segunda fila, $x+0+z+w=1$. 
+	Eligiendo nuevamente $z=0$ y $w=0$, obtenemos $x=1$. Por tanto, $\mathbf{v}_3 = \begin{bmatrix} 1 \\ 0 \\ 0 \\ 0 \end{bmatrix}$.
+\end{frame}
+
+% ==========================================
+% FRAME 3: Ejemplo 2 (Matrices P y J)
+% ==========================================
+\begin{frame}{Ejemplo 2: Matrices de Paso y de Jordan (Parte III)}
+	Definimos la matriz de cambio de base $P = [\mathbf{v}_1 \mid \mathbf{v}_2 \mid \mathbf{v}_3 \mid \mathbf{v}_4]$:
+	\[ 
+	P = \begin{bmatrix} -1 & -1 & 1 & -1 \\ 0 & 1 & 0 & 0 \\ 1 & 0 & 0 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix} \implies P^{-1} = \begin{bmatrix} 0 & 0 & 1 & 0 \\ 0 & 1 & 0 & 0 \\ 1 & 1 & 1 & 1 \\ 0 & 0 & 0 & 1 \end{bmatrix} 
+	\]
+	
+	\vspace{0.4cm}
+	La forma canónica de Jordan es $J = P^{-1} A P$:
+	\[ 
+	J = \begin{bmatrix} 1 & 1 & 0 & 0 \\ 0 & 1 & 1 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix} 
+	\]
+	\vspace{0.2cm}
+	\begin{nota}
+		Observe que $\mathbf{v}_1, \mathbf{v}_2, \mathbf{v}_3$ conforman un \textbf{bloque de Jordan $3 \times 3$} asociado a $\lambda=1$, mientras que el autovector independiente $\mathbf{v}_4$ forma un \textbf{bloque $1 \times 1$}.
+	\end{nota}
+\end{frame}
+
+% ==========================================
+% FRAME 4: Ejemplo 2 (Matriz Exponencial)
+% ==========================================
+\begin{frame}{Ejemplo 2: Matriz Fundamental Final (Parte IV)}
+	Separando el bloque $3 \times 3$, la exponencial de la matriz de Jordan es:
+	\[ 
+	e^{Jt} = \begin{bmatrix} 
+		e^t & t e^t & \frac{t^2}{2}e^t & 0 \\ 
+		0 & e^t & t e^t & 0 \\ 
+		0 & 0 & e^t & 0 \\ 
+		0 & 0 & 0 & e^t 
+	\end{bmatrix} = e^t \begin{bmatrix} 
+		1 & t & t^2/2 & 0 \\ 
+		0 & 1 & t & 0 \\ 
+		0 & 0 & 1 & 0 \\ 
+		0 & 0 & 0 & 1 
+	\end{bmatrix} 
+	\]
+	
+	\vspace{0.4cm}
+	Finalmente, la matriz fundamental $e^{At} = P e^{Jt} P^{-1}$ queda expresada como el producto:
+	\[ 
+	e^{At} = e^t \begin{bmatrix} -1 & -1 & 1 & -1 \\ 0 & 1 & 0 & 0 \\ 1 & 0 & 0 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix} \begin{bmatrix} 1 & t & t^2/2 & 0 \\ 0 & 1 & t & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix} \begin{bmatrix} 0 & 0 & 1 & 0 \\ 0 & 1 & 0 & 0 \\ 1 & 1 & 1 & 1 \\ 0 & 0 & 0 & 1 \end{bmatrix} 
+	\]
+\end{frame}
+
+% ==========================================
+% FRAME 5: Ejemplo 2 (Solución Explícita)
+% ==========================================
+\begin{frame}{Ejemplo 2: Solución Explícita Final (Parte V)}
+	Multiplicando finalmente las tres matrices $e^{At} = P e^{Jt} P^{-1}$, obtenemos la matriz fundamental explícita:
+	
+	\vspace{0.2cm}
+	\[ 
+	e^{At} = e^t \begin{bmatrix} 
+		1 - t - \frac{t^2}{2} & -2t - \frac{t^2}{2} & -t - \frac{t^2}{2} & -t - \frac{t^2}{2} \\[0.3cm]
+		t & 1 + t & t & t \\[0.3cm]
+		\frac{t^2}{2} & t + \frac{t^2}{2} & 1 + \frac{t^2}{2} & \frac{t^2}{2} \\[0.3cm]
+		0 & 0 & 0 & 1 
+	\end{bmatrix} 
+	\]
+	
+	\vspace{0.4cm}
+	La solución general explícita $\mathbf{x}(t) = e^{At}\mathbf{c}$ también puede expresarse como combinación lineal de las columnas de $P e^{Jt}$ (autovectores generalizados propagados):
+	\small
+	\[
+	\mathbf{x}(t) = e^t \left( c_1 \begin{bmatrix} -1 \\ 0 \\ 1 \\ 0 \end{bmatrix} + c_2 \begin{bmatrix} -t-1 \\ 1 \\ t \\ 0 \end{bmatrix} + c_3 \begin{bmatrix} 1-t-\frac{t^2}{2} \\ t \\ \frac{t^2}{2} \\ 0 \end{bmatrix} + c_4 \begin{bmatrix} -1 \\ 0 \\ 0 \\ 1 \end{bmatrix} \right)
+	\]
+\end{frame}

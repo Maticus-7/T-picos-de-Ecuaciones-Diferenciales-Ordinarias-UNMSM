@@ -8,11 +8,11 @@
 
 \section{Bifurcación}
 \begin{frame}{El Sistema Lineal y sus Valores Propios}
-	Consideremos un sistema dinámico lineal plano $\dot{x} = Ax$, donde $A$ es una matriz de $2 \times 2$. 
+	Consideremos un sistema dinámico lineal plano $\dot{\mathbf{x}} = A\mathbf{x}$, donde $A$ es una matriz de $2 \times 2$. 
 	\vspace{0.5cm}
 	
 	El comportamiento de las trayectorias está gobernado por el polinomio característico de $A$:
-	$$ \lambda^2 - \tau\lambda + \delta = 0 $$
+	\[ \lambda^2 - \tau\lambda + \delta = 0 \]
 	Donde:
 	\begin{itemize}
 		\item $\tau = \text{Traza}(A)$
@@ -21,7 +21,7 @@
 	\vspace{0.5cm}
 	
 	Los valores propios se obtienen mediante:
-	$$ \lambda_{1,2} = \frac{\tau \pm \sqrt{\tau^2 - 4\delta}}{2} $$
+	\[ \lambda_{1,2} = \frac{\tau \pm \sqrt{\tau^2 - 4\delta}}{2} \]
 \end{frame}
 
 \begin{frame}{Equivalencia Topológica vs. Equivalencia Algebraica}
@@ -131,6 +131,7 @@
 % FRAME 4: Sistema de Ecuaciones de la Base
 % ==========================================
 \begin{frame}{Sistema de Ecuaciones de la Base}
+	\small
 	Para cada bloque de Jordan $J$ de orden $l > 1$ correspondiente a un autovalor real $\lambda$, las columnas de la matriz $P$, $\mathbf{v}_1, \dots, \mathbf{v}_l$, satisfacen el sistema de ecuaciones
 	\begin{align*}
 		A \mathbf{v}_1 &= \lambda \mathbf{v}_1 \\
@@ -151,6 +152,364 @@
 	\end{nota}
 \end{frame}
 
+
+\section{Perko's}
+\begin{frame}
+	\centering
+	{\Huge Perko's}
+\end{frame}
+
+\begin{frame}{1.7 Valores Propios Múltiples}	
+	El teorema fundamental para sistemas lineales en la Sección 1.4 nos dice que la solución del sistema lineal
+	\begin{equation*}
+		\dot{\mathbf{x}}=A \mathbf{x} \tag{1}
+	\end{equation*}
+	junto con la condición inicial $\mathbf{x}(0)=\mathbf{x}_0$ está dada por
+	\[
+	\mathbf{x}(t)=e^{A t} \mathbf{x}_0 .
+	\]
+	
+	Hemos visto cómo encontrar la matriz de $n \times n$, $e^{A t}$, cuando $A$ tiene valores propios distintos. Ahora completamos el panorama mostrando cómo encontrar $e^{A t}$, es decir, cómo resolver el sistema lineal (1), cuando $A$ tiene valores propios múltiples.
+	
+	\begin{definicion}
+		Sea $\lambda$ un valor propio de la matriz $A$ de $n \times n$ de multiplicidad $m \leq n$. Entonces, para $k=1, \ldots, m$, cualquier solución no nula $\mathbf{v}$ de
+		\[
+		(A-\lambda I)^k \mathbf{v}=\mathbf{0}
+		\]
+		se denomina vector propio generalizado de $A$.
+	\end{definicion}
+\end{frame}
+
+\begin{frame}
+	\textbf{Definición 2.} Se dice que una matriz $N$ de $n \times n$ es nilpotente de orden $k$ si $N^{k-1} \neq 0$ y $N^k=0$.
+	
+	\vspace{0.4cm}
+	El siguiente teorema se demuestra, por ejemplo, en el Apéndice III de Hirsch y Smale [H/S].
+	
+	\vspace{0.4cm}
+	\textbf{Teorema 1.} Sea $A$ una matriz real de $n \times n$ con valores propios reales $\lambda_1, \ldots, \lambda_n$ repetidos de acuerdo con su multiplicidad. Entonces existe una base de vectores propios generalizados para $\mathbf{R}^n$. Y si $\left\{\mathbf{v}_1, \ldots, \mathbf{v}_n\right\}$ es cualquier base de vectores propios generalizados para $\mathbf{R}^n$, la matriz $P=\left[\mathbf{v}_1 \cdots \mathbf{v}_n\right]$ es invertible,
+	\[
+	A=S+N
+	\]
+	donde
+	\[
+	P^{-1} S P=\operatorname{diag}\left[\lambda_j\right],
+	\]
+	la matriz $N=A-S$ es nilpotente de orden $k \leq n$, y $S$ y $N$ conmutan, es decir, $S N=N S$.
+	
+	\vspace{0.4cm}
+	Este teorema junto con las proposiciones en la Sección 1.3 y el teorema fundamental en la Sección 1.4 conducen al siguiente resultado:
+\end{frame}
+
+\begin{frame}
+	\textbf{Corolario 1.} Bajo las hipótesis del teorema anterior, el sistema lineal (1), junto con la condición inicial $\mathbf{x}(0)=\mathbf{x}_0$, tiene la solución
+	\[
+	\mathbf{x}(t)=P \operatorname{diag}\left[e^{\lambda_j t}\right] P^{-1}\left[I+N t+\cdots+\frac{N^{k-1} t^{k-1}}{(k-1)!}\right] \mathbf{x}_0
+	\]
+	
+	Si $\lambda$ es un valor propio de multiplicidad $n$ de una matriz $A$ de $n \times n$, entonces los resultados anteriores son particularmente fáciles de aplicar ya que en este caso
+	\[
+	S=\operatorname{diag}[\lambda]
+	\]
+	con respecto a la base usual para $\mathbf{R}^n$ y
+	\[
+	N=A-S .
+	\]
+	
+	La solución al problema de valor inicial (1) junto con $\mathbf{x}(0)=\mathbf{x}_0$ está dada por lo tanto por
+	\[
+	\mathbf{x}(t)=e^{\lambda t}\left[I+N t+\cdots+\frac{N^k t^k}{k!}\right] \mathbf{x}_0
+	\]
+	
+	Consideremos dos ejemplos donde la matriz $A$ de $n \times n$ tiene un valor propio de multiplicidad $n$. ¡En estos ejemplos, no necesitamos calcular una base de vectores propios generalizados para resolver el problema de valor inicial!
+\end{frame}
+
+\section{Benazic's}
+\begin{frame}
+	\centering
+	{\Huge Benazic's}
+\end{frame}
+
+
+\begin{frame}{Forma Canónica de Jordan}
+	\textbf{Forma Canónica de Jordan para matrices reales:}
+	
+	\vspace{0.3cm}
+	Si $A \in \mathbb{R}^{n \times n}$, entonces existe una matriz $P \in GL(\mathbb{R}^n)$ tal que
+	\[
+	P A P^{-1} = J_A = \operatorname{diag}[J_1, J_2, \cdots, J_m],
+	\]
+	donde cada $J_i$ es una matriz cuadrada de la forma:
+	
+	\vspace{0.4cm}
+	\begin{enumerate}
+		\item $J_i = \lambda_i I + N_{n_i}$, si $\lambda_i$ es un autovalor real de $A$.
+		
+		\vspace{0.3cm}
+		\item $J_j = J_{2n_j}(a_j, b_j) + N_{2n_j}^2$, si $a_j + ib_j$ es un autovalor complejo de $A$.
+	\end{enumerate}
+\end{frame}
+
+\begin{frame}{Formas canónicas de matrices con autovalores de multiplicidad uno}
+	\small
+	\begin{teorema}
+		Sean $\lambda_1, \ldots, \lambda_n \in \mathbb{K}$ los autovalores distintos de la matriz $A \in \mathbb{K}^{n \times n}$ todos de multiplicidad algebraica uno. Si denotamos
+		\[
+		W_1 = \operatorname{Nu}((A - \lambda_1 I)), \ldots, W_n = \operatorname{Nu}((A - \lambda_n I))
+		\]
+		entonces
+		
+		\begin{enumerate}
+			\item $\dim W_1 = \cdots = \dim W_n = 1$.
+			\item $\mathbb{K}^n = W_1 \oplus \cdots \oplus W_n$.
+		\end{enumerate}
+	\end{teorema} 
+	
+	\vspace{0.4cm}
+	Como en nuestro curso, sólo trabajaremos con matrices reales, para aplicar el resultado anterior, vamos a distinguir tres posibilidades:
+	\vspace{0.2cm}
+	
+	\begin{enumerate}
+		\item Todos los autovalores de $A \in \mathbb{R}^{n \times n}$ son reales y de multiplicidad uno.
+		\item Todos los autovalores de $A \in \mathbb{R}^{n \times n}$ son complejos y de multiplicidad uno.
+		\item $A \in \mathbb{R}^{n \times n}$ tiene autovalores reales y complejos, todos de multiplicidad uno.
+	\end{enumerate}
+\end{frame}
+
+\begin{frame}{Formas canónicas de matrices con autovalores repetidos}
+	\small
+	\textbf{Teorema de Descomposición Primaria:} Sean $\lambda_1, \ldots, \lambda_k \in \mathbb{K}$ los autovalores distintos de la matriz $A \in \mathbb{K}^{n \times n}$ con multiplicidad algebraica $d_1, \ldots, d_k$ respectivamente. Si denotamos
+	\[
+	W_1 = \operatorname{Nu}((A - \lambda_1 I)^{d_1}), \ldots, W_k = \operatorname{Nu}((A - \lambda_k I)^{d_k})
+	\]
+	entonces
+	
+	\vspace{0.3cm}
+	\begin{enumerate}
+		\item $\left.(T_A - \lambda_j I)\right|_{W_j} \in \mathcal{L}(W_j)$, es nilpotente $\forall j = 1, \ldots, k$.
+		
+		\vspace{0.2cm}
+		\item $\dim W_1 = d_1, \ldots, \dim W_k = d_k$.
+		
+		\vspace{0.2cm}
+		\item $\mathbb{K}^n = W_1 \oplus \cdots \oplus W_k$.
+	\end{enumerate}
+\end{frame}
+
+\begin{frame}{Subespacios Cíclicos}
+	\begin{definition}
+		Sea $V$ un $\mathbb{K}$-espacio vectorial de dimensión finita y $N \in \mathcal{L}(V)$ nilpotente. Si $u \in V$ es tal que $N^m(u) = 0$ y $u, N(u), \ldots, N^{m-1}(u)$ son linealmente independientes entonces el subespacio de $V$ generado por $u, N(u), \ldots, N^{m-1}(u)$ y denotado por $Z_m(u)$ es llamado \textit{subespacio cíclico} de $V$ asociado a $N$ y de dimensión $m$.
+	\end{definition}
+\end{frame}
+
+\begin{frame}{Formas Canónicas de Transformaciones Nilpotentes}
+	\small
+	\begin{teorema}
+		Si $V$ un $\mathbb{K}$-espacio vectorial de dimensión $d$ y $N \in \mathcal{L}(V)$ es nilpotente de orden $k$ ($k \leq d$) entonces existen vectores linealmente independientes $u_1, \ldots, u_r \in V$ tales que
+		
+		\vspace{0.2cm}
+		\begin{enumerate}
+			\item $Z_{k_1}(u_1), \ldots, Z_{k_r}(u_r)$, son subespacios cíclicos asociados a $N$.
+			
+			\vspace{0.1cm}
+			\item $k = k_1 \geq k_2 \geq \cdots \geq k_r \geq 1$ y $k_1 + \cdots + k_r = d$.
+			
+			\vspace{0.1cm}
+			\item Si $p \in \{1, 2, \ldots, r\}$ es tal que $k_{p+1} = \cdots = k_r = 1$ entonces $u_{p+1}, \ldots, u_r \in \operatorname{Nu}(N)$.
+			
+			\vspace{0.1cm}
+			\item $V = Z_{k_1}(u_1) \oplus \cdots \oplus Z_{k_r}(u_r)$.
+		\end{enumerate}
+		
+		\vspace{0.2cm}
+		Más aún, el conjunto
+		\[
+		\mathcal{B} = \{N^{k_1-1}(u_1), N^{k_1-2}(u_1), \ldots, u_1, \ldots, N^{k_r-1}(u_r), N^{k_r-2}(u_r), \ldots, u_r\}
+		\]
+		es una base (ordenada) de $V$ en la cual $N$ se representa por la matriz
+		\[
+		\operatorname{diag}[N_{k_1}, N_{k_2}, \ldots, N_{k_r}]
+		\]
+	\end{teorema}
+\end{frame}
+
+
+
+\section{examples}
+% ==========================================
+% FRAME 1: Ejemplo 1
+% ==========================================
+\begin{frame}{Ejemplo 1: Sistema $2 \times 2$}
+	\begin{ejemplo}
+		Resolver el problema de valor inicial para (1) con
+		\[
+		A = \begin{bmatrix} 3 & 1 \\ -1 & 1 \end{bmatrix}
+		\]
+	\end{ejemplo}
+	
+	\vspace{0.2cm}
+	Es fácil determinar que $A$ tiene un valor propio $\lambda=2$ de multiplicidad 2; es decir, $\lambda_1=\lambda_2=2$. Así,
+	\[
+	S = \begin{bmatrix} 2 & 0 \\ 0 & 2 \end{bmatrix}
+	\]
+	y
+	\[
+	N = A - S = \begin{bmatrix} 1 & 1 \\ -1 & -1 \end{bmatrix}.
+	\]
+	
+	\vspace{0.2cm}
+	Es fácil calcular que $N^2=0$ y la solución del problema de valor inicial para (1) está dada por lo tanto por
+	\begin{align*}
+		\mathbf{x}(t) &= e^{At} \mathbf{x}_0 = e^{2t}[I + Nt] \mathbf{x}_0
+		&= e^{2t} \begin{bmatrix} 1+t & t \\ -t & 1-t \end{bmatrix} \mathbf{x}_0.
+	\end{align*}
+\end{frame}
+
+% ==========================================
+% FRAME 2: Ejemplo 2 (Parte I)
+% ==========================================
+\begin{frame}{Ejemplo 2: Sistema $4 \times 4$ (Parte I)}
+	\small
+	\begin{ejemplo}
+		Resolver el problema de valor inicial para (1) con
+		\[
+		A = \begin{bmatrix} 
+			0 & -2 & -1 & -1 \\ 
+			1 & 2 & 1 & 1 \\ 
+			0 & 1 & 1 & 0 \\ 
+			0 & 0 & 0 & 1 
+		\end{bmatrix}.
+		\]
+	\end{ejemplo}
+	
+	\vspace{0.2cm}
+	En este caso, la matriz $A$ tiene un valor propio $\lambda=1$ de multiplicidad 4. Así, $S=I_4$,
+	\[
+	N = A - S = \begin{bmatrix} 
+		-1 & -2 & -1 & -1 \\ 
+		1 & 1 & 1 & 1 \\ 
+		0 & 1 & 0 & 0 \\ 
+		0 & 0 & 0 & 0 
+	\end{bmatrix}
+	\]
+\end{frame}
+
+% ==========================================
+% FRAME 3: Ejemplo 2 (Parte II)
+% ==========================================
+\begin{frame}{Ejemplo 2: Sistema $4 \times 4$ (Parte II)}
+	\small
+	Y es fácil calcular
+	\[
+	N^2 = \begin{bmatrix} 
+		-1 & -1 & -1 & -1 \\ 
+		0 & 0 & 0 & 0 \\ 
+		1 & 1 & 1 & 1 \\ 
+		0 & 0 & 0 & 0 
+	\end{bmatrix}
+	\]
+	y $N^3=0$; es decir, $N$ es nilpotente de orden 3. 
+	
+	\vspace{0.3cm}
+	La solución del problema de valor inicial para (1) está dada por lo tanto por
+	\begin{align*}
+		\mathbf{x}(t) &= e^t \left[I + Nt + N^2 \frac{t^2}{2}\right] \mathbf{x}_0 \\
+		&= e^t \begin{bmatrix} 
+			1 - t - \frac{t^2}{2} & -2t - \frac{t^2}{2} & -t - \frac{t^2}{2} & -t - \frac{t^2}{2} \\[0.2cm] 
+			t & 1+t & t & t \\[0.2cm] 
+			\frac{t^2}{2} & t + \frac{t^2}{2} & 1 + \frac{t^2}{2} & \frac{t^2}{2} \\[0.2cm] 
+			0 & 0 & 0 & 1 
+		\end{bmatrix} \mathbf{x}_0 .
+	\end{align*}
+\end{frame}
+
+\subsection{example3,Perko}
+% ==========================================
+% FRAME 1: Ejemplo 3 (Planteamiento y Autovectores)
+% ==========================================
+\begin{frame}{Ejemplo 3(Perko): Sistema $3 \times 3$ (Parte I)}
+	\small
+	\begin{ejemplo}
+		Resolver el problema de valor inicial para (1) cuando
+		\[
+		A = \begin{bmatrix} 
+			1 & 0 & 0 \\ 
+			-1 & 2 & 0 \\ 
+			1 & 1 & 2 
+		\end{bmatrix}
+		\]
+	\end{ejemplo}
+	
+	\vspace{0.2cm}
+	Es fácil ver que $A$ tiene los autovalores $\lambda_1=1, \lambda_2=\lambda_3=2$. Y no es difícil encontrar los autovectores correspondientes:
+	\[
+	\mathbf{v}_1 = \begin{bmatrix} 1 \\ 1 \\ -2 \end{bmatrix} \quad \text{y} \quad \mathbf{v}_2 = \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix} .
+	\]
+	
+	\vspace{0.2cm}
+	Múltiplos no nulos de estos autovectores son los únicos autovectores de $A$ correspondientes a $\lambda_1=1$ y $\lambda_2=\lambda_3=2$ respectivamente. 
+\end{frame}
+
+% ==========================================
+% FRAME 2: Ejemplo 3 (Autovector Generalizado y P)
+% ==========================================
+\begin{frame}{Ejemplo 3(Perko): Autovector Generalizado (Parte II)}
+	\small
+	Por lo tanto, debemos encontrar un autovector generalizado correspondiente a $\lambda=2$ e independiente de $\mathbf{v}_2$ resolviendo
+	\[
+	(A-2I)^2 \mathbf{v} = \begin{bmatrix} 
+		1 & 0 & 0 \\ 
+		1 & 0 & 0 \\ 
+		-2 & 0 & 0 
+	\end{bmatrix} \mathbf{v} = \mathbf{0}
+	\]
+	
+	\vspace{0.2cm}
+	Vemos que podemos elegir $\mathbf{v}_3=(0,1,0)^T$. Así, construimos la matriz de paso $P$ y su inversa:
+	\[
+	P = \begin{bmatrix} 
+		1 & 0 & 0 \\ 
+		1 & 0 & 1 \\ 
+		-2 & 1 & 0 
+	\end{bmatrix} \quad \text{y} \quad 
+	P^{-1} = \begin{bmatrix} 
+		1 & 0 & 0 \\ 
+		2 & 0 & 1 \\ 
+		-1 & 1 & 0 
+	\end{bmatrix} .
+	\]
+\end{frame}
+
+% ==========================================
+% FRAME 3: Ejemplo 3 (Matrices S, N y Solución)
+% ==========================================
+\begin{frame}{Ejemplo 3(Perko): Solución Final (Parte III)}
+	\small
+	Luego calculamos la parte semi-simple $S$ y la parte nilpotente $N$:
+	\[
+	S = P \begin{bmatrix} 1 & 0 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 2 \end{bmatrix} P^{-1} = \begin{bmatrix} 1 & 0 & 0 \\ -1 & 2 & 0 \\ 2 & 0 & 2 \end{bmatrix}
+	\]
+	\[
+	N = A - S = \begin{bmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \\ -1 & 1 & 0 \end{bmatrix}
+	\]
+	
+	\vspace{0.2cm}
+	Notamos que $N^2=0$. La solución está dada entonces por $\mathbf{x}(t) = e^{St}e^{Nt}\mathbf{x}_0$:
+	\begin{align*}
+		\mathbf{x}(t) &= P \begin{bmatrix} e^t & 0 & 0 \\ 0 & e^{2t} & 0 \\ 0 & 0 & e^{2t} \end{bmatrix} P^{-1} [I + Nt] \mathbf{x}_0 \\
+		&= \begin{bmatrix} 
+			e^t & 0 & 0 \\ 
+			e^t - e^{2t} & e^{2t} & 0 \\ 
+			-2e^t + (2-t)e^{2t} & t e^{2t} & e^{2t} 
+		\end{bmatrix} \mathbf{x}_0
+	\end{align*}
+\end{frame}
+
+\subsection{example3 ,benazic}
+
+\begin{comment}
+	
+\section{EXAMPLES IA}
 % ==========================================
 % FRAME 5: Ejemplo 1 (Planteamiento y Autovector)
 % ==========================================
@@ -173,6 +532,9 @@
 	\]
 	o $a + b = 0$. Haciendo $a = 1$ y $b = -1$, obtenemos el autovector $\mathbf{v}_1 = \begin{bmatrix} 1 \\ -1 \end{bmatrix}$. Solo hay un autovector linealmente independiente para la matriz $A$ y por tanto, la matriz no es diagonalizable.
 \end{frame}
+
+
+
 
 % ==========================================
 % FRAME 6: Ejemplo 1 (Autovector generalizado y Solución)
@@ -203,6 +565,7 @@
 % FRAME 1: Ejemplo 2 (Planteamiento y Autovectores)
 % ==========================================
 \begin{frame}{Ejemplo 2: Matriz $4 \times 4$ (Parte I)}
+	\small
 	\begin{ejemplo}
 		Encontrar una matriz fundamental $e^{At}$ para $\dot{\mathbf{x}} = A\mathbf{x}$ con 
 		\[
@@ -230,6 +593,7 @@
 % FRAME 2: Ejemplo 2 (Autovectores Generalizados)
 % ==========================================
 \begin{frame}{Ejemplo 2: Autovectores Generalizados (Parte II)}
+	\small
 	Necesitamos autovectores generalizados $\mathbf{v}_2$ y $\mathbf{v}_3$ que formen una cadena con $\mathbf{v}_1$. Resolvemos $(A-I)\mathbf{v}_2 = \mathbf{v}_1$:
 	\[ 
 	\begin{bmatrix} -1 & -2 & -1 & -1 \\ 1 & 1 & 1 & 1 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 0 \end{bmatrix} \begin{bmatrix} x \\ y \\ z \\ w \end{bmatrix} = \begin{bmatrix} -1 \\ 0 \\ 1 \\ 0 \end{bmatrix} 
@@ -315,3 +679,4 @@
 	\mathbf{x}(t) = e^t \left( c_1 \begin{bmatrix} -1 \\ 0 \\ 1 \\ 0 \end{bmatrix} + c_2 \begin{bmatrix} -t-1 \\ 1 \\ t \\ 0 \end{bmatrix} + c_3 \begin{bmatrix} 1-t-\frac{t^2}{2} \\ t \\ \frac{t^2}{2} \\ 0 \end{bmatrix} + c_4 \begin{bmatrix} -1 \\ 0 \\ 0 \\ 1 \end{bmatrix} \right)
 	\]
 \end{frame}
+\end{comment}

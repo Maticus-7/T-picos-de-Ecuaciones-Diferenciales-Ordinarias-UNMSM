@@ -1,0 +1,562 @@
+\begin{frame}
+	\titlepage
+\end{frame}
+
+\begin{frame}{Contenido}
+	\tableofcontents
+\end{frame}
+
+\section{Ejemplos pendientes de la anterior semana}
+
+\subsection{Example3,Perko}
+% ==========================================
+% FRAME 1: Ejemplo 3 (Planteamiento y Autovectores)
+% ==========================================
+\begin{frame}{Ejemplo 3(Perko): Sistema $3 \times 3$ (Parte I)}
+	\small
+	\begin{ejemplo}
+		Resolver el problema de valor inicial para (1) cuando
+		\[
+		A = \begin{bmatrix} 
+			1 & 0 & 0 \\ 
+			-1 & 2 & 0 \\ 
+			1 & 1 & 2 
+		\end{bmatrix}
+		\]
+	\end{ejemplo}
+	
+	\vspace{0.2cm}
+	Es fácil ver que $A$ tiene los autovalores $\lambda_1=1, \lambda_2=\lambda_3=2$. Y no es difícil encontrar los autovectores correspondientes:
+	\[
+	\mathbf{v}_1 = \begin{bmatrix} 1 \\ 1 \\ -2 \end{bmatrix} \quad \text{y} \quad \mathbf{v}_2 = \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix} .
+	\]
+	
+	\vspace{0.2cm}
+	Múltiplos no nulos de estos autovectores son los únicos autovectores de $A$ correspondientes a $\lambda_1=1$ y $\lambda_2=\lambda_3=2$ respectivamente. 
+\end{frame}
+
+% ==========================================
+% FRAME 2: Ejemplo 3 (Autovector Generalizado y P)
+% ==========================================
+\begin{frame}{Ejemplo 3(Perko): Autovector Generalizado (Parte II)}
+	\small
+	Por lo tanto, debemos encontrar un autovector generalizado correspondiente a $\lambda=2$ e independiente de $\mathbf{v}_2$ resolviendo
+	\[
+	(A-2I)^2 \mathbf{v} = \begin{bmatrix} 
+		1 & 0 & 0 \\ 
+		1 & 0 & 0 \\ 
+		-2 & 0 & 0 
+	\end{bmatrix} \mathbf{v} = \mathbf{0}
+	\]
+	
+	\vspace{0.2cm}
+	Vemos que podemos elegir $\mathbf{v}_3=(0,1,0)^T$. Así, construimos la matriz de paso $P$ y su inversa:
+	\[
+	P = \begin{bmatrix} 
+		1 & 0 & 0 \\ 
+		1 & 0 & 1 \\ 
+		-2 & 1 & 0 
+	\end{bmatrix} \quad \text{y} \quad 
+	P^{-1} = \begin{bmatrix} 
+		1 & 0 & 0 \\ 
+		2 & 0 & 1 \\ 
+		-1 & 1 & 0 
+	\end{bmatrix} .
+	\]
+\end{frame}
+
+% ==========================================
+% FRAME 3: Ejemplo 3 (Matrices S, N y Solución)
+% ==========================================
+\begin{frame}{Ejemplo 3(Perko): Solución Final (Parte III)}
+	\small
+	Luego calculamos la parte semi-simple $S$ y la parte nilpotente $N$:
+	\[
+	S = P \begin{bmatrix} 1 & 0 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 2 \end{bmatrix} P^{-1} = \begin{bmatrix} 1 & 0 & 0 \\ -1 & 2 & 0 \\ 2 & 0 & 2 \end{bmatrix}
+	\]
+	\[
+	N = A - S = \begin{bmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \\ -1 & 1 & 0 \end{bmatrix}
+	\]
+	
+	\vspace{0.2cm}
+	Notamos que $N^2=0$. La solución está dada entonces por $\mathbf{x}(t) = e^{St}e^{Nt}\mathbf{x}_0$:
+	\begin{align*}
+		\mathbf{x}(t) &= P \begin{bmatrix} e^t & 0 & 0 \\ 0 & e^{2t} & 0 \\ 0 & 0 & e^{2t} \end{bmatrix} P^{-1} [I + Nt] \mathbf{x}_0 \\
+		&= \begin{bmatrix} 
+			e^t & 0 & 0 \\ 
+			e^t - e^{2t} & e^{2t} & 0 \\ 
+			-2e^t + (2-t)e^{2t} & t e^{2t} & e^{2t} 
+		\end{bmatrix} \mathbf{x}_0
+	\end{align*}
+\end{frame}
+
+\subsection{Example3 ,benazic}
+
+% ==========================================
+% FRAME 1: Polinomio y Descomposición Primaria
+% ==========================================
+\begin{frame}{Ejemplo 3 (Benazic): Descomposición Primaria (Parte I)}
+	\small
+	\begin{ejemplo}
+		Resolver el problema de valor inicial para $\dot{\mathbf{x}} = A\mathbf{x}$ con
+		\[
+		A = \begin{bmatrix} 
+			1 & 0 & 0 \\ 
+			-1 & 2 & 0 \\ 
+			1 & 1 & 2 
+		\end{bmatrix}
+		\]
+	\end{ejemplo}
+	
+	\vspace{0.2cm}
+	El polinomio característico es:
+	\[
+	p(\lambda) = \det(A - \lambda I) = (1-\lambda)(2-\lambda)^2 \implies \text{Raíces: } \lambda_1 = 1, \; \lambda_2 = 2 \text{ (mult. 2)}
+	\]
+	
+	Por el \textbf{Teorema de la Descomposición Primaria}, el espacio vectorial se descompone como $V = \mathbb{R}^3 = W_1 \oplus W_2$, donde:
+	\[
+	W_1 = \ker(A - I), \qquad W_2 = \ker(A - 2I)^2
+	\]
+	
+	\vspace{0.2cm}
+	\textbf{Para $W_1$:}
+	\[
+	(A - I)\mathbf{v} = \begin{bmatrix} 0 & 0 & 0 \\ -1 & 1 & 0 \\ 1 & 1 & 1 \end{bmatrix} \begin{bmatrix} x \\ y \\ z \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix} \implies 
+	\begin{cases} -x+y=0 \implies x=y \\ x+y+z=0 \implies z = -2x \end{cases}
+	\]
+	Por lo tanto, la base para $W_1$ es $B_1 = \{\mathbf{v}_1\}$ con $\mathbf{v}_1 = \begin{bmatrix} 1 & 1 & -2 \end{bmatrix}^T$.
+\end{frame}
+
+% ==========================================
+% FRAME 2: Hallando W2
+% ==========================================
+\begin{frame}{Ejemplo 3 (Benazic): Base para $W_2$ (Parte II)}
+	\small
+	\textbf{Para $W_2$:}
+	Calculamos $(A - 2I)^2$:
+	\begin{align*}
+		(A - 2I)^2 &= \begin{bmatrix} -1 & 0 & 0 \\ -1 & 0 & 0 \\ 1 & 1 & 0 \end{bmatrix} \begin{bmatrix} -1 & 0 & 0 \\ -1 & 0 & 0 \\ 1 & 1 & 0 \end{bmatrix} \\
+		&= \begin{bmatrix} 1 & 0 & 0 \\ 1 & 0 & 0 \\ -2 & 0 & 0 \end{bmatrix}
+	\end{align*}
+	
+	\vspace{0.3cm}
+	Hallamos $\ker(A - 2I)^2$:
+	\[
+	\begin{bmatrix} 1 & 0 & 0 \\ 1 & 0 & 0 \\ -2 & 0 & 0 \end{bmatrix} \begin{bmatrix} x \\ y \\ z \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix} \implies x = 0, \text{ con } y, z \text{ libres.}
+	\]
+	
+	\vspace{0.3cm}
+	Por lo tanto, una base para $W_2$ está dada por $B_2 = \{\mathbf{v}_2, \mathbf{v}_3\}$ donde:
+	\[
+	\mathbf{v}_2 = \begin{bmatrix} 0 \\ 1 \\ 0 \end{bmatrix}, \qquad \mathbf{v}_3 = \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix}
+	\]
+\end{frame}
+
+% ==========================================
+% FRAME 3: Transformaciones Restringidas
+% ==========================================
+\begin{frame}{Ejemplo 3 (Benazic): Transformaciones Nilpotentes (Parte III)}
+	\small
+	Sea la transformación lineal $T: \mathbb{R}^3 \to \mathbb{R}^3$, dada por $T(\mathbf{x}) = A\mathbf{x}$. 
+	Restringimos a los subespacios:
+	
+	\vspace{0.2cm}
+	\textbf{1. Restricción a $W_1$ ($T_1 = T|_{W_1}$):}
+	Como $\mathbf{v}_1$ es autovector asociado a $\lambda=1$, la matriz de la transformación es $[T_1]_{B_1} = [1]$.
+	
+	\vspace{0.2cm}
+	\textbf{2. Restricción a $W_2$ ($T_2 = T|_{W_2}$):}
+	Evaluamos la base $B_2$:
+	\begin{align*}
+		T_2(\mathbf{v}_2) &= A\mathbf{v}_2 = \begin{bmatrix} 0 \\ 2 \\ 1 \end{bmatrix} = 2\mathbf{v}_2 + 1\mathbf{v}_3 \\
+		T_2(\mathbf{v}_3) &= A\mathbf{v}_3 = \begin{bmatrix} 0 \\ 0 \\ 2 \end{bmatrix} = 0\mathbf{v}_2 + 2\mathbf{v}_3
+	\end{align*}
+	
+	\vspace{0.2cm}
+	La matriz asociada es:
+	\[
+	[T_2]_{B_2} = \begin{bmatrix} 2 & 0 \\ 1 & 2 \end{bmatrix} = \begin{bmatrix} 2 & 0 \\ 0 & 2 \end{bmatrix} + \begin{bmatrix} 0 & 0 \\ 1 & 0 \end{bmatrix} = 2I + N
+	\]
+	Donde $N = \begin{bmatrix} 0 & 0 \\ 1 & 0 \end{bmatrix}$ es nilpotente ($N^2=0$). Entonces:
+	\[
+	e^{t[T_2]} = e^{2t}(I + tN) = e^{2t} \begin{bmatrix} 1 & 0 \\ t & 1 \end{bmatrix}
+	\]
+\end{frame}
+
+% ==========================================
+% FRAME 4: Solución Final
+% ==========================================
+\begin{frame}{Ejemplo 3 (Benazic): Solución Final (Parte IV)}
+	\small
+	La matriz de cambio de base $P$, formada por los vectores de $B_1$ y $B_2$, y su inversa son:
+	\[
+	P = [\mathbf{v}_1 \mid \mathbf{v}_2 \mid \mathbf{v}_3] = \begin{bmatrix} 1 & 0 & 0 \\ 1 & 1 & 0 \\ -2 & 0 & 1 \end{bmatrix} \implies
+	P^{-1} = \begin{bmatrix} 1 & 0 & 0 \\ -1 & 1 & 0 \\ 2 & 0 & 1 \end{bmatrix}
+	\]
+	
+	\vspace{0.3cm}
+	Finalmente, la matriz fundamental $\Phi(t) = P \begin{bmatrix} e^{t[T_1]} & 0 \\ 0 & e^{t[T_2]} \end{bmatrix} P^{-1}$:
+	\begin{align*}
+		e^{tA} &= \begin{bmatrix} 1 & 0 & 0 \\ 1 & 1 & 0 \\ -2 & 0 & 1 \end{bmatrix} \begin{bmatrix} e^t & 0 & 0 \\ 0 & e^{2t} & 0 \\ 0 & te^{2t} & e^{2t} \end{bmatrix} \begin{bmatrix} 1 & 0 & 0 \\ -1 & 1 & 0 \\ 2 & 0 & 1 \end{bmatrix} \\
+		&= \begin{bmatrix} e^t & 0 & 0 \\ e^t & e^{2t} & 0 \\ -2e^t & te^{2t} & e^{2t} \end{bmatrix} \begin{bmatrix} 1 & 0 & 0 \\ -1 & 1 & 0 \\ 2 & 0 & 1 \end{bmatrix}
+	\end{align*}
+	
+	\vspace{0.2cm}
+	Multiplicando, obtenemos la solución al problema de valor inicial $\mathbf{x}(t) = e^{tA}\mathbf{x}_0$:
+	\[
+	\mathbf{x}(t) = \begin{bmatrix} 
+		e^t & 0 & 0 \\ 
+		e^t - e^{2t} & e^{2t} & 0 \\ 
+		-2e^t + (2-t)e^{2t} & te^{2t} & e^{2t} 
+	\end{bmatrix} \mathbf{x}_0
+	\]
+\end{frame}
+
+
+\section{Sistemas Dinámicos y Campos Vectoriales}
+\subsection{Sistemas Dinámicos y Campos Vectoriales}
+
+% ==========================================
+% FRAME 1: Introducción intuitiva
+% ==========================================
+\begin{frame}{Sistemas Dinámicos: Concepto Intuitivo}
+	\small
+	La \textbf{Teoría Fundamental} es central para el estudio de las ecuaciones diferenciales ordinarias, pues formaliza cómo un sistema evoluciona en el tiempo.
+	
+	\vspace{0.3cm}
+	Un \textbf{sistema dinámico} es una forma de describir el paso del tiempo de todos los puntos de un espacio dado $\delta$. Matemáticamente, $\delta$ (el espacio de estados) puede ser un espacio euclidiano o un subconjunto abierto del mismo.
+	
+	\begin{ejemplo}
+		En el problema gravitacional de fuerza central plana (problema de Kepler), el espacio de estados $\delta$ es el conjunto de posiciones y velocidades posibles:
+		\[
+		\delta = (\mathbb{R}^2 - \{0\}) \times \mathbb{R}^2 = \{(x, v) \in \mathbb{R}^2 \times \mathbb{R}^2 \mid x \neq 0\}
+		\]
+	\end{ejemplo}
+	
+	\vspace{0.2cm}
+	Un sistema dinámico nos dice dónde estará un estado inicial $x_0$ después de 1 unidad de tiempo ($x_1$), 2 unidades ($x_2$), etc., formando una curva o \textbf{trayectoria} $x(t)$ para todo $t \in \mathbb{R}$.
+\end{frame}
+
+% ==========================================
+% FRAME 2: Definición Formal
+% ==========================================
+\begin{frame}{Definición Formal de Sistema Dinámico}
+	\small
+	Asumimos que el mapa $(t, x) \to x_t$ es continuamente diferenciable ($C^1$). Escribiendo este mapa como $\phi_t(x)$, esperamos que $\phi_0$ sea la identidad y que $\phi_t$ tenga una inversa $\phi_{-t}$.
+	
+	\vspace{0.3cm}
+	\begin{block}{Definición: Sistema Dinámico}
+		Un sistema dinámico es un mapa $C^1$, $\phi: \mathbb{R} \times \delta \to \delta$, donde $\delta$ es un conjunto abierto de un espacio euclidiano. Escribiendo $\phi(t, x) = \phi_t(x)$, el mapa $\phi_t: \delta \to \delta$ satisface:
+		\begin{enumerate}
+			\item[(a)] $\phi_0: \delta \to \delta$ es la identidad ($\phi_0(x) = x$).
+			\item[(b)] La composición $\phi_t \circ \phi_s = \phi_{t+s}$, para todo $t, s \in \mathbb{R}$.
+		\end{enumerate}
+	\end{block}
+	
+	\vspace{0.2cm}
+	\begin{nota}
+		Esta definición implica que el mapa $\phi_t: \delta \to \delta$ es $C^1$ para cada $t$ y tiene una inversa $C^1$ dada por $\phi_{-t}$ (tomando $s = -t$ en la propiedad (b)).
+	\end{nota}
+\end{frame}
+
+% ==========================================
+% FRAME 3: El Ejemplo Lineal
+% ==========================================
+\begin{frame}{Ejemplo de Sistema Dinámico Lineal}
+	\small
+	Podemos definir un sistema dinámico preciso utilizando el operador exponencial de una matriz que ya hemos estudiado.
+	
+	\vspace{0.3cm}
+	\begin{ejemplo}
+		Sea $A$ un operador en un espacio vectorial $E$. Tomemos $E = \delta$ y definamos el mapa $\phi: \mathbb{R} \times \delta \to \delta$ como:
+		\[
+		\phi(t, x) = e^{tA}x
+		\]
+		Así, $\phi_t: \delta \to \delta$ puede representarse por el operador $e^{tA}$.
+	\end{ejemplo}
+	
+	\vspace{0.2cm}
+	Verificamos fácilmente las propiedades:
+	\begin{itemize}
+		\item $\phi_0(x) = e^{0A}x = I x = x$ (es la identidad).
+		\item $\phi_t(\phi_s(x)) = e^{tA}(e^{sA}x) = e^{(t+s)A}x = \phi_{t+s}(x)$.
+	\end{itemize}
+	Por lo tanto, hemos definido un sistema dinámico en $E$.
+\end{frame}
+
+% ==========================================
+% FRAME 4: Relación con los Campos Vectoriales
+% ==========================================
+\begin{frame}{Campos Vectoriales y Ecuaciones Diferenciales}
+	\small
+	El ejemplo anterior está estrechamente relacionado con la ecuación diferencial $\dot{x} = Ax$. En general, \textbf{todo sistema dinámico da origen a una ecuación diferencial} (o campo vectorial) en $\delta$.
+	
+	\vspace{0.2cm}
+	Dado un sistema dinámico $\phi_t$, definimos el campo vectorial $f: \delta \to E$ como la velocidad inicial de la trayectoria:
+	\begin{equation}
+		f(x) = \left. \frac{d}{dt} \phi_t(x) \right|_{t=0} \tag{1}
+	\end{equation}
+	
+	Para un $x \in \delta$, $f(x)$ es el \textit{vector tangente} a la curva $t \mapsto \phi_t(x)$ en $t=0$. Si denotamos $x(t) = \phi_t(x)$, podemos reescribir (1) de forma clásica:
+	\begin{equation}
+		x' = f(x) \tag{1'}
+	\end{equation}
+	
+	Así, $\phi_t(x)$ es simplemente la curva solución de (1') que satisface la condición inicial $x(0) = x$.
+\end{frame}
+
+% ==========================================
+% FRAME 5: Ecuaciones Autónomas y el Proceso Inverso
+% ==========================================
+\begin{frame}{El Teorema Fundamental (Proceso Inverso)}
+	\small
+	\begin{block}{Ecuaciones Autónomas vs No Autónomas}
+		La ecuación (1') $x' = f(x)$ se llama \textbf{ecuación autónoma}, lo que significa que el campo vectorial $f$ no depende explícitamente del tiempo. 
+		
+		Si consideramos $f: I \times W \to E$, obtenemos una \textbf{ecuación no autónoma}:
+		\begin{equation}
+			x' = f(t, x) \tag{2}
+		\end{equation}
+	\end{block}
+	
+	\vspace{0.3cm}
+	\textbf{El propósito de la Teoría Fundamental:}
+	Hemos visto que un sistema dinámico genera una ecuación diferencial. \textit{El proceso inverso es la base de la teoría fundamental:} dada una ecuación diferencial $x' = f(x)$, asociarle un objeto que sería un sistema dinámico si sus soluciones estuvieran definidas para todo $t \in \mathbb{R}$ (Teoremas de Existencia y Unicidad).
+\end{frame}
+
+\subsection{El Teorema Fundamental}
+
+% ==========================================
+% FRAME 1: Definición de Solución
+% ==========================================
+\begin{frame}{El Teorema Fundamental: Conceptos Previos}
+	\small
+	A lo largo de esta sección, $E$ denotará un espacio vectorial normado; $W \subset E$, un conjunto abierto en $E$; y $f: W \to E$ un mapa continuo.
+	
+	\vspace{0.2cm}
+	\begin{definicion}
+		Por una \textbf{solución} de la ecuación diferencial
+		\begin{equation}
+			x' = f(x) \tag{1}
+		\end{equation}
+		entendemos una función diferenciable $u: J \to W$, definida en algún intervalo $J \subset \mathbb{R}$, tal que para todo $t \in J$:
+		\[
+		u'(t) = f(u(t))
+		\]
+	\end{definicion}
+	
+	\vspace{0.2cm}
+	Aquí $J$ puede ser un intervalo abierto $(a, b)$, cerrado $[a, b]$, semiabierto $(a, b]$, etc. Además, $a$ o $b$ podrían ser $\infty$, pero intervalos como $(a, \infty]$ no están permitidos.
+\end{frame}
+
+% ==========================================
+% FRAME 2: Interpretación Geométrica (FIG. A)
+% ==========================================
+\begin{frame}{Interpretación Geométrica y Condición Inicial}
+	\small
+	Geométricamente, $u$ es una curva en $E$ cuyo vector tangente $u'(t)$ es igual a $f(u(t))$. El mapa $f: W \to E$ es un \textbf{campo vectorial} en $W$. 
+	
+	\vspace{0.1cm}
+	Una solución $u$ es la trayectoria de una partícula que se mueve en $E$ de modo que su velocidad es dada por el campo vectorial en dicha posición (ej. polvo en el viento o un electrón en un campo magnético).
+	
+	\vspace{0.2cm}
+	\begin{columns}[c]
+		\begin{column}{0.5\textwidth}
+			\centering
+			\textbf{Figura A: Geometría de la solución} \\
+			\vspace{0.2cm}
+			\begin{tikzpicture}[scale=0.8]
+				% Curva u(t)
+				\draw[blue, thick] (0,0) .. controls (1.5,1) and (3,-0.5) .. (5,1.5) node[right] {$u(t)$};
+				% Punto x = u(t_0)
+				\filldraw[black] (2.13, 0.2) circle (2pt) node[below] {$x_0 = u(t_0)$};
+				% Vector Tangente f(x)
+				\draw[red, thick, ->] (2.13, 0.2) -- (3.5, 0.9) node[above right] {$u'(t_0) = f(x_0)$};
+			\end{tikzpicture}
+		\end{column}
+		\begin{column}{0.5\textwidth}
+			\begin{block}{Condición Inicial}
+				Una condición inicial para una solución $u: J \to W$ es de la forma:
+				\[ u(t_0) = x_0 \]
+				donde $t_0 \in J$, $x_0 \in W$. Por simplicidad, usualmente tomamos $t_0 = 0$.
+			\end{block}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+% ==========================================
+% FRAME 3: No Unicidad (FIG. B)
+% ==========================================
+\begin{frame}{El Problema de la No Unicidad}
+	\small
+	Una ecuación diferencial podría tener \textit{varias soluciones} para una misma condición inicial. Consideremos la ecuación en $\mathbb{R}$:
+	\[ x' = 3x^{2/3} \]
+	Aquí $W = \mathbb{R} = E$ y $f(x) = 3x^{2/3}$. La función constante $u_0(t) = 0$ es claramente una solución con condición inicial $x(0)=0$. ¡Pero también lo es la función $x(t) = t^3$!
+	
+	\vspace{0.2cm}
+	\begin{columns}[c]
+		\begin{column}{0.4\textwidth}
+			\centering
+			\textbf{Figura B: Bifurcación} \\
+			\vspace{0.2cm}
+			\begin{tikzpicture}[scale=0.7]
+				% Ejes
+				\draw[gray, ->] (-2.5,0) -- (2.5,0) node[right] {$t$};
+				\draw[gray, ->] (0,-2.5) -- (0,2.5) node[above] {$x$};
+				
+				% Solución trivial
+				\draw[red, very thick] (-2.5,0) -- (2.5,0) node[below left] {$u_0(t)=0$};
+				
+				% Solución cúbica
+				\draw[blue, thick, domain=-1.3:1.3, samples=50] plot (\x, {\x*\x*\x}) node[right] {$x(t)=t^3$};
+				
+				% Punto de condición inicial
+				\filldraw[black] (0,0) circle (2pt) node[below right] {$(0,0)$};
+			\end{tikzpicture}
+		\end{column}
+		\begin{column}{0.6\textwidth}
+			Como se ve en la gráfica, las curvas se cruzan en el origen, violando la unicidad. 
+			
+			\vspace{0.2cm}
+			Para asegurar soluciones únicas, debemos imponer condiciones adicionales sobre $f$. El hecho de que $f$ sea \textbf{continuamente diferenciable ($C^1$)} resulta ser suficiente. El fenómeno de no unicidad es excepcional en la práctica.
+		\end{column}
+	\end{columns}
+\end{frame}
+
+% ==========================================
+% FRAME 4: Teorema Fundamental Local
+% ==========================================
+\begin{frame}{El Teorema Fundamental Local}
+	\small
+	Además de la unicidad, está la cuestión de la \textbf{existencia}. Aunque no daremos un ejemplo de una ecuación sin solución (pues la continuidad de $f$ garantiza al menos una solución), nos enfocaremos en las hipótesis que garantizan \textit{ambas} propiedades.
+	
+	\vspace{0.2cm}
+	Se denomina teorema "local" porque trata de la naturaleza del campo vectorial $f: W \to E$ cerca de un punto específico $x_0 \in W$.
+	
+	\vspace{0.3cm}
+	\begin{teorema}[Teorema Fundamental Local]
+		Sea $W \subset E$ un subconjunto abierto de un espacio vectorial normado, $f: W \to E$ un mapa $C^1$ (continuamente diferenciable), y $x_0 \in W$. Entonces existe algún $a > 0$ y una \textbf{única solución}
+		\[ x: (-a, a) \to W \]
+		de la ecuación diferencial $x' = f(x)$ que satisface la condición inicial
+		\[ x(0) = x_0. \]
+	\end{teorema}
+	
+	\vspace{0.3cm}
+	\textit{* La demostración de este Teorema 1 será presentada a continuación por mi compañero.}
+\end{frame}
+
+\subsection{Comentarios del Teorema de Existencia y Unicidad}
+
+% ==========================================
+% FRAME 1: Condición Inicial y Unicidad
+% ==========================================
+\begin{frame}{Comentarios del Teorema de Existencia y Unicidad}
+	\small
+	Es necesario especificar la condición inicial $x(0) = x_0$ en el teorema para obtener unicidad.
+	
+	\vspace{0.2cm}
+	Si tenemos la ecuación $x' = f(x)$, $x \in W \subset E$, y $x(t)$ es una solución, entonces también lo es la función definida por $x_c(t) = x(t + c)$ para toda constante $c$.
+	
+	\begin{itemize}
+		\item El dominio de $x_c$ se desplaza correspondientemente: $t \in \text{dom}(x_c)$ si y solo si $t + c \in \text{dom}(x)$.
+	\end{itemize}
+	
+	\vspace{0.2cm}
+	La curva trazada por la nueva solución es el \textbf{mismo subconjunto} de $E$ que la curva original. Su condición inicial, sin embargo, es diferente:
+	\[ x_c(0) = x(c) \]
+	
+	Por lo tanto, la unicidad para las curvas de solución no parametrizadas se mantiene para un campo vectorial general $C^1$. (Ver Fig. C).
+\end{frame}
+
+% ==========================================
+% FRAME 2: Figura C
+% ==========================================
+\begin{frame}{Invariancia Temporal de las Trayectorias}
+	\begin{columns}[c]
+		\begin{column}{0.4\textwidth}
+			\centering
+			\textbf{Figura C} \\
+			\vspace{0.2cm}
+			\begin{tikzpicture}[scale=0.8]
+				% Dominio y curvas
+				\draw[thick, blue] (0,0) .. controls (1,1.5) and (3,1.5) .. (4,0.5);
+				
+				% Puntos x(0) y x_c(0)
+				\filldraw[black] (0.5, 0.7) circle (2pt) node[below] {$x(0)$};
+				\filldraw[black] (2.5, 1.3) circle (2pt) node[below] {$x_c(0)=x(c)$};
+				
+				% Eje t (tiempo) ilustrativo
+				\draw[->, gray, thick] (0.5, -1) -- (2.5, -1) node[midway, below] {desplazamiento $c$};
+			\end{tikzpicture}
+		\end{column}
+		\begin{column}{0.6\textwidth}
+			\small
+			La figura C ilustra que un desplazamiento en el tiempo $c$ cambia la condición inicial de la parametrización, pero la trayectoria geométrica trazada en el espacio de fase es exactamente la misma.
+		\end{column}
+	\end{columns}
+\end{frame}
+
+% ==========================================
+% FRAME 3: Cruce de Trayectorias
+% ==========================================
+\begin{frame}{Imposibilidad de Intersección de Trayectorias}
+	\small
+	Las curvas representadas por \textbf{dos trayectorias de solución diferentes nunca pueden cruzarse}. 
+	
+	\vspace{0.2cm}
+	Supongamos que las imágenes de dos soluciones se cruzan, digamos $u_1(t_1) = u_2(t_2) = p$.
+	
+	\begin{itemize}
+		\item Definamos una nueva solución $u_3$ por $u_3(t) = u_1(t + t_1 - t_2)$.
+		\item Entonces, $u_3(t_2) = u_1(t_1) = p$.
+	\end{itemize}
+	
+	Tanto $u_2$ como $u_3$ son soluciones de la ecuación diferencial, y satisfacen la misma condición inicial:
+	\[ u_2(t_2) = p, \quad u_3(t_2) = p \]
+	
+	Por la unicidad de las soluciones, $u_2(t) = u_3(t)$ para todo $t$. Así, las imágenes de $u_2$ y $u_3$ coinciden en todas partes. Dado que la imagen de $u_3$ es la de $u_1$, hemos demostrado que \textbf{las dos curvas dadas coinciden en todas partes}.
+\end{frame}
+
+% ==========================================
+% FRAME 4: Figuras D y E
+% ==========================================
+\begin{frame}{Intersección de Trayectorias}
+	\begin{columns}[c]
+		\begin{column}{0.5\textwidth}
+			\centering
+			\textbf{Figura D: Imposible} \\
+			\vspace{0.2cm}
+			\begin{tikzpicture}[scale=0.8]
+				% Curva 1
+				\draw[thick, blue, ->] (0,0) .. controls (1,1) and (2,2) .. (3,3) node[right] {$u_1(t)$};
+				% Curva 2
+				\draw[thick, red, ->] (0,3) .. controls (1,2) and (2,1) .. (3,0) node[right] {$u_2(t)$};
+				% Punto de intersección
+				\filldraw[black] (1.5, 1.5) circle (2pt) node[above] {$p$};
+			\end{tikzpicture}
+			
+			\vspace{0.2cm}
+			\small Dos trayectorias distintas no pueden cruzarse en un campo vectorial autónomo $C^1$.
+		\end{column}
+		\begin{column}{0.5\textwidth}
+			\centering
+			\textbf{Figura E: Coincidencia} \\
+			\vspace{0.2cm}
+			\begin{tikzpicture}[scale=0.8]
+				% Curva única
+				\draw[thick, blue, ->] (0.5,0.5) .. controls (1.5,1.5) and (2.5,1.5) .. (3.5,2.5);
+				
+				% Punto t_1
+				\filldraw[black] (1.2, 1.1) circle (2pt) node[below right] {$u_1(t_1)$};
+				% Punto t_2
+				\filldraw[black] (2.8, 1.7) circle (2pt) node[above left] {$u_2(t_2)$};
+			\end{tikzpicture}
+			
+			\vspace{0.2cm}
+			\small Si comparten un punto en el espacio de fase, deben describir la misma curva geométrica.
+		\end{column}
+	\end{columns}
+\end{frame}
+
+

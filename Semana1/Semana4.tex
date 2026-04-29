@@ -1,0 +1,112 @@
+\begin{frame}
+	\titlepage
+\end{frame}
+
+\begin{frame}{Contenido}
+	\tableofcontents
+\end{frame}
+
+\section{Continuidad de Soluciones con Condiciones Iniciales}
+
+% --- DIAPOSITIVA 1: Introducción y Teorema ---
+\begin{frame}{Continuidad de Soluciones con Condiciones Iniciales}
+	Para que el Teorema 1 de la Sección 2 tenga algún interés en un sentido físico (o incluso matemáticamente) necesita ser complementado por la propiedad de que la solución $x(t)$ dependa continuamente de la condición inicial $x(0)$. El siguiente teorema da un enunciado preciso de esta propiedad.
+	
+	\vspace{0.3cm}
+	\begin{theorem}
+		Sea $W \subset E$ abierto y supongamos que $f: W \to E$ tiene constante de Lipschitz $K$. Sean $y(t)$, $z(t)$ soluciones de
+		\begin{equation}\tag{1}
+			x' = f(x)
+		\end{equation}
+		en el intervalo cerrado $[t_0, t_1]$. Entonces, para todo $t \in [t_0, t_1]$:
+		\[
+		|y(t) - z(t)| \le |y(t_0) - z(t_0)|\exp(K(t - t_0)).
+		\]
+	\end{theorem}
+\end{frame}
+
+% --- DIAPOSITIVA 2: Lema (Desigualdad de Gronwall) ---
+\begin{frame}{Lema de Gronwall}
+	La demostración depende de una desigualdad útil (de Gronwall) que demostramos primero.
+	
+	\vspace{0.3cm}
+	\begin{lemma}
+		Sea $u: [0, \alpha] \to \mathbb{R}$ continua y no negativa. Supongamos que $C \ge 0$, $K \ge 0$ son tales que
+		\[
+		u(t) \le C + \int_0^t Ku(s) \, ds
+		\]
+		para todo $t \in [0, \alpha]$. Entonces
+		\[
+		u(t) \le Ce^{Kt}
+		\]
+		para todo $t \in [0, \alpha]$.
+	\end{lemma}
+\end{frame}
+
+% --- DIAPOSITIVA 3: Demostración del Lema (Parte 1) ---
+\begin{frame}{Demostración del Lema (1/2)}
+	\begin{proof}
+		Primero, supongamos que $C > 0$, sea
+		\[
+		U(t) = C + \int_0^t Ku(s) \, ds > 0;
+		\]
+		entonces
+		\[
+		u(t) \le U(t).
+		\]
+		Derivando $U$ encontramos
+		\[
+		U'(t) = Ku(t);
+		\]
+		por lo tanto
+		\[
+		\frac{U'(t)}{U(t)} = \frac{Ku(t)}{U(t)} \le K.
+		\]
+	\end{proof}
+\end{frame}
+
+% --- DIAPOSITIVA 4: Demostración del Lema (Parte 2) ---
+\begin{frame}{Demostración del Lema (2/2)}
+	\begin{proof}
+		Por lo tanto,
+		\[
+		\frac{d}{dt} (\log U(t)) \le K
+		\]
+		así que
+		\[
+		\log U(t) \le \log U(0) + Kt
+		\]
+		por integración. Dado que $U(0) = C$, tenemos tomando exponenciales
+		\[
+		U(t) \le Ce^{Kt},
+		\]
+		y así
+		\[
+		u(t) \le Ce^{Kt}.
+		\]
+		Si $C = 0$, entonces aplicamos el argumento anterior para una sucesión de $c_i$ positivos que tienden a $0$ cuando $i \to \infty$. Esto demuestra el lema.
+	\end{proof}
+\end{frame}
+
+% --- DIAPOSITIVA 5: Demostración del Teorema ---
+\begin{frame}{Demostración del Teorema}
+	\begin{proof}
+		Pasamos a la demostración del teorema. Definimos
+		\[
+		v(t) = |y(t) - z(t)|.
+		\]
+		Puesto que
+		\[
+		y(t) - z(t) = y(t_0) - z(t_0) + \int_{t_0}^t [f(y(s)) - f(z(s))] \, ds,
+		\]
+		tenemos
+		\[
+		v(t) \le v(t_0) + \int_{t_0}^t Kv(s) \, ds.
+		\]
+		Ahora aplicamos el lema a la función $u(t) = v(t_0 + t)$ para obtener
+		\[
+		v(t) \le v(t_0) \exp(K(t - t_0)),
+		\]
+		que es justamente la conclusión del teorema.
+	\end{proof}
+\end{frame}

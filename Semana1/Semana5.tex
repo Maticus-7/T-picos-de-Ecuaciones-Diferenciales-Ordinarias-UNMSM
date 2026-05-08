@@ -1,0 +1,123 @@
+\begin{frame}
+	\titlepage
+\end{frame}
+
+\begin{frame}{Contenido}
+	\tableofcontents
+\end{frame}
+
+\section{Soluciones Globales}
+
+% ==========================================
+% FRAME 1: Introducción y Teorema
+% ==========================================
+\begin{frame}{Soluciones Globales}
+	\small
+	Damos aquí un teorema más fuerte sobre la continuidad de las soluciones en términos de las condiciones iniciales.
+	
+	\vspace{0.2cm}
+	En teoremas anteriores supusimos que ambas soluciones estaban definidas en el mismo intervalo. En el siguiente teorema no es necesario suponer esto; muestra que las soluciones que comienzan en puntos cercanos estarán definidas en el mismo intervalo cerrado y permanecerán cerca unas de otras.
+	
+	\vspace{0.2cm}
+	\begin{teorema}
+		Sea $f(x)$ de clase $C^1$. Sea $y(t)$ una solución de $x' = f(x)$ definida en el intervalo cerrado $[t_0, t_1]$, con $y(t_0) = y_0$. Existe una vecindad $U \subset E$ de $y_0$ y una constante $K$ tal que si $z_0 \in U$, entonces existe una única solución $z(t)$ también definida en $[t_0, t_1]$ con $z(t_0) = z_0$; y $z$ satisface
+		\[
+		|y(t) - z(t)| \le K |y_0 - z_0| \exp(K(t - t_0))
+		\]
+		para todo $t \in [t_0, t_1]$.
+	\end{teorema}
+\end{frame}
+
+% ==========================================
+% FRAME 2: Lema Previo y Demostración (Parte I)
+% ==========================================
+\begin{frame}{Lema Previo para la Demostración}
+	\small
+	Para la demostración usaremos el siguiente lema.
+	
+	\begin{lema}
+		Si $f: W \to E$ es localmente Lipschitz y $A \subset W$ es un conjunto compacto (cerrado y acotado), entonces la restricción $f|_A$ es Lipschitz.
+	\end{lema}
+	
+	\vspace{0.2cm}
+	\textbf{Demostración del Lema:} \\
+	Supongamos lo contrario. Entonces para cada $K > 0$, sin importar cuán grande sea, podemos encontrar $x$ e $y$ en $A$ con
+	\[ |f(x) - f(y)| > K|x - y| \]
+	
+	En particular, podemos encontrar $x_n, y_n$ tales que
+	\begin{equation}
+		|f(x_n) - f(y_n)| \ge n|x_n - y_n| \quad \text{para } n = 1, 2, \dots \tag{1}
+	\end{equation}
+	
+	Dado que $A$ es compacto, podemos elegir subsucesiones convergentes de $x_n$ e $y_n$.
+\end{frame}
+
+% ==========================================
+% FRAME 3: Demostración del Lema (Parte II)
+% ==========================================
+\begin{frame}{Demostración del Lema (Continuación)}
+	\small
+	Renombrando, podemos suponer $x_n \to x^*$ e $y_n \to y^*$ con $x^*$ e $y^*$ en $A$. Observamos que $x^* = y^*$, ya que tenemos, para todo $n$,
+	\[
+	|x^* - y^*| = \lim_{n \to \infty} |x_n - y_n| \le n^{-1} |f(x_n) - f(y_n)| \le n^{-1} 2M
+	\]
+	donde $M$ es el valor máximo de $f$ en $A$. 
+	
+	\vspace{0.3cm}
+	Existe una vecindad $W_*$ de $x^*$ para la cual $f|_{W_*}$ tiene una constante de Lipschitz $K$ en $x$. Existe un $n_0$ tal que $x_n \in W_*$ si $n \ge n_0$. Por lo tanto, para $n \ge n_0$:
+	\[
+	|f(x_n) - f(y_n)| \le K|x_n - y_n|
+	\]
+	lo cual contradice (1) para $n > K$. Esto prueba el lema. $\blacksquare$
+\end{frame}
+
+% ==========================================
+% FRAME 4: Demostración del Teorema (Parte I)
+% ==========================================
+\begin{frame}{Demostración del Teorema de Soluciones Globales}
+	\small
+	\textbf{Demostración del Teorema:} \\
+	Por la compacidad de $[t_0, t_1]$, existe $\epsilon > 0$ tal que $x \in W$ si $|x - y(t)| \le \epsilon$. El conjunto de todos esos puntos es un subconjunto compacto $A$ de $W$. El mapa $C^1$ $f$ es localmente Lipschitz. Por el lema, se sigue que $f|_A$ tiene una constante de Lipschitz $k$.
+	
+	\vspace{0.3cm}
+	Sea $\delta > 0$ tan pequeño que $\delta \le \epsilon$ y $\delta \exp(k|t_1 - t_0|) \le \epsilon$. Afirmamos que si $|z_0 - y_0| < \delta$, entonces existe una única solución que pasa por $z_0$ definida en todo $[t_0, t_1]$.
+	
+	\vspace{0.3cm}
+	En primer lugar, $z_0 \in W$ ya que $|z_0 - y(t_0)| < \epsilon$, por lo que hay una solución $z(t)$ que pasa por $z_0$ en un intervalo maximal $[t_0, \beta)$. 
+\end{frame}
+
+% ==========================================
+% FRAME 5: Demostración del Teorema (Parte II)
+% ==========================================
+\begin{frame}{Demostración del Teorema (Continuación)}
+	\small
+	Probaremos que $\beta > t_1$. Supongamos que $\beta \le t_1$. Entonces, por la estimación exponencial vista previamente, para todo $t \in [t_0, \beta)$, tenemos:
+	\begin{align*}
+		|z(t) - y(t)| &\le |z_0 - y_0| \exp(k|t - t_0|) \\
+		&\le \delta \exp(k|t - t_0|) \\
+		&\le \epsilon
+	\end{align*}
+	
+	Por lo tanto, $z(t)$ se encuentra en el conjunto compacto $A$; por el teorema de extensión de soluciones, $[t_0, \beta)$ no podría ser un dominio de solución maximal.
+	
+	\vspace{0.3cm}
+	Por lo tanto, $z(t)$ está definida en $[t_0, t_1]$. La estimación exponencial y la unicidad se siguen de los teoremas locales previos. $\blacksquare$
+\end{frame}
+
+% ==========================================
+% FRAME 6: Interpretación del Teorema
+% ==========================================
+\begin{frame}{Interpretación: Dependencia Continua}
+	\small
+	Interpretamos el teorema de otra manera. Dada $f(x)$ como en el teorema y una solución $y(t)$ definida en $[t_0, t_1]$, vemos que para todo $z_0$ suficientemente cercano a $y_0 = y(t_0)$, existe una única solución en $[t_0, t_1]$ que comienza en $z_0$ en el tiempo cero.
+	
+	\vspace{0.3cm}
+	Denotemos esta solución por $t \mapsto u(t, z_0)$; así $u(0, z_0) = z_0$, y $u(t, y_0) = y(t)$.
+	
+	\vspace{0.3cm}
+	Entonces el teorema implica que:
+	\[
+	\lim_{z_0 \to y_0} u(t, z_0) = u(t, y_0)
+	\]
+	uniformemente en $[t_0, t_1]$. En otras palabras, la solución que pasa por $z_0$ \textbf{depende continuamente} de la condición inicial $z_0$.
+\end{frame}

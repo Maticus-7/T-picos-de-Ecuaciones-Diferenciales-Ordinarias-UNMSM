@@ -1,0 +1,526 @@
+% ================================================================
+%  Estabilidad y Funciones de Lyapunov — Presentación Beamer
+%  Compilar con pdfLaTeX en Overleaf
+% ================================================================
+\documentclass[10pt,aspectratio=169]{beamer}
+
+% ── Tema y colores ───────────────────────────────────────
+\usetheme{Madrid}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+
+% ── Traducción de entornos al español ─────────────────────
+\uselanguage{spanish}
+\languagepath{spanish}
+\deftranslation[to=spanish]{Theorem}{Teorema}
+\deftranslation[to=spanish]{Definition}{Definición}
+\deftranslation[to=spanish]{Example}{Ejemplo}
+\deftranslation[to=spanish]{Proof}{Demostración}
+\deftranslation[to=spanish]{Lemma}{Lema}
+\deftranslation[to=spanish]{Corollary}{Corolario}
+\deftranslation[to=spanish]{Remark}{Observación}
+
+% ── Paquetes ──────────────────────────────────────────────
+\usepackage{amsmath,amssymb}
+\usepackage{mathtools}
+\usepackage{tikz}
+
+% ── Entorno adicional (beamer no lo define por defecto) ──
+\newtheorem{remark}{Observación}
+
+% ── Notación abreviada ───────────────────────────────────
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dotV}{\dot{V}}
+\DeclareMathOperator{\grad}{grad}
+
+% ── Datos de portada ─────────────────────────────────────
+\title[Estabilidad y Lyapunov]%
+      {Estabilidad y Funciones de Lyapunov}
+\subtitle{Teoría Local de Sistemas No Lineales}
+\author{Matihus A. Molina Larios}
+\institute{Universidad Nacional Mayor de San Marcos}
+\date{\today}
+
+% ================================================================
+\begin{document}
+% ================================================================
+
+% ── Portada ──────────────────────────────────────────────
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% ── Índice ───────────────────────────────────────────────
+\begin{frame}{Contenido}
+  \tableofcontents
+\end{frame}
+
+% ============================================================
+\section{Definiciones de Estabilidad}
+% ============================================================
+
+\begin{frame}{Sistema autónomo}
+  Consideremos el sistema autónomo
+  \begin{equation}\label{eq:aut}
+    \dot{x} = f(x),
+  \end{equation}
+  donde $f \colon D \to \R^{n}$ es una función localmente Lipschitz
+  definida en un dominio $D \subset \R^{n}$.
+
+  \medskip
+  Un punto $x^{*}$ es un \textbf{punto de equilibrio} de~\eqref{eq:aut}
+  si $f(x^{*}) = 0$.
+
+  \medskip
+  Sin pérdida de generalidad, asumimos que $x^{*} = 0$.
+\end{frame}
+
+% ────────────────────────────────────────────────────────
+\begin{frame}{Estabilidad de puntos de equilibrio hiperbólicos}
+
+Sea \( x_0 \) un punto de equilibrio hiperbólico de \( \dot{x} = f(x) \), y sea 
+\( \{\lambda_1, \dots, \lambda_n\} \) el espectro de la matriz jacobiana \( Df(x_0) \).
+
+\medskip
+\structure{Criterio general:} 
+La estabilidad de \( x_0 \) queda completamente determinada por los signos de las partes reales \( \operatorname{Re}(\lambda_j) \).
+
+\medskip
+\structure{Clasificación formal:}
+\[
+\begin{array}{rcl}
+x_0 \text{ es asintóticamente estable} 
+& \Longleftrightarrow & \operatorname{Re}(\lambda_j) < 0,\quad \forall j=1,\ldots,n \\[0.5ex]
+& \Longleftrightarrow & x_0 \text{ es un sumidero (sink)}, \\[1.5ex]
+x_0 \text{ es inestable} 
+& \Longleftrightarrow & x_0 \text{ es una fuente (source) o un punto de silla (saddle)}.
+\end{array}
+\]
+
+\medskip
+\structure{Puntos no hiperbólicos:} 
+Si algún \( \operatorname{Re}(\lambda_j) = 0 \), el punto es no hiperbólico y el criterio anterior no es aplicable. Para estos casos, se presenta en esta sección el \emph{método directo de Liapunov}, el cual resulta muy útil para decidir la estabilidad.
+
+\end{frame}
+
+% ────────────────────────────────────────────────────────
+
+
+% ────────────────────────────────────────────────────────
+\begin{frame}{Definición de estabilidad}
+  \begin{columns}[T]
+    % Columna izquierda: definición
+    \begin{column}{0.48\textwidth}
+      \begin{definition}[Estabilidad]
+        El punto de equilibrio $x^* \in \mathbb{R}^n$ de~\eqref{eq:aut} es \emph{estable}
+        si, para todo $\varepsilon > 0$, existe $\delta = \delta(\varepsilon) > 0$ tal que 
+        \[
+          \|x-x^*\| < \delta
+          \;\Longrightarrow\;
+          \|\varphi_t(x)-x^*\| < \varepsilon,
+          \quad \forall\; t \geq 0.
+        \]
+        Es \emph{inestable} si no es estable.
+      \end{definition}
+    \end{column}
+
+    % Columna derecha: diagrama
+    \begin{column}{0.48\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=1.6]
+        % Ejes
+        \draw[->, thin, gray] (-1.8,0) -- (1.8,0);
+        \draw[->, thin, gray] (0,-1.8) -- (0,1.8);
+
+        % Circunferencia de radio epsilon (la mayor)
+        \draw[blue, thick] (0,0) circle (1.5);
+        \node[blue, above right] at (1.5,0) {$\varepsilon$};
+
+        % Circunferencia de radio delta (la menor)
+        \draw[red, thick] (0,0) circle (0.7);
+        \node[red, above right] at (0.7,0) {$\delta$};
+
+        % Punto centro x^*
+        \fill (0,0) circle (1.5pt);
+        \node[below] at (0,-0.15) {$x^*$};
+
+        % Flecha radio delta
+        \draw[red, dashed, ->] (0,0) -- (0.7,0);
+        % Flecha radio epsilon
+        \draw[blue, dashed, ->] (0,0) -- (1.5,0);
+
+        % Trayectoria del flujo (más larga y dentro de epsilon)
+        \draw[green!70!black, thick, ->] (0.5,0.2) 
+            .. controls (1.2,0.6) and (1.4,-0.4) .. (1.0,-1.0)
+            .. controls (0.5,-1.4) and (-0.5,-1.4) .. (-1.0,-0.8)
+            .. controls (-1.3,-0.2) and (-1.0,0.8) .. (-0.3,1.0);
+        \node[green!70!black, above] at (-0.3,1.2) {$\varphi_t(x)$};
+
+        % Punto inicial x
+        \fill (0.5,0.2) circle (1.5pt);
+        \node[below] at (0.5,0.1) {$x$};
+
+        % Etiquetas de las regiones
+        \node at (-0.5,-0.3) {$B_\delta(x^*)$};
+        \node at (-1.3,-0.8) {$B_\varepsilon(x^*)$};
+
+        % Etiqueta delta <= epsilon abajo
+        \node[below] at (0,-1.9) {$\delta \leq \varepsilon$};
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ────────────────────────────────────────────────────────
+\begin{frame}{Estabilidad asintótica}
+  \begin{columns}[T]
+    % Columna izquierda: definición
+    \begin{column}{0.48\textwidth}
+      \begin{definition}[Estabilidad asintótica]
+        El punto de equilibrio $x^*$ de~\eqref{eq:aut} es \emph{asintóticamente estable} si es estable y, además, existe $\delta_1 > 0$ tal que
+        \[
+          \|x-x^*\| < \delta_1
+          \;\Longrightarrow\;
+          \lim_{t \to \infty} \varphi_t(x) = x^*.
+        \]
+        Es decir, toda trayectoria que comienza en la bola $B_{\delta_1}(x^*)$ converge a $x^*$.
+      \end{definition}
+    \end{column}
+
+    % Columna derecha: diagrama
+    \begin{column}{0.48\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=1.6]
+        % Ejes
+        \draw[->, thin, gray] (-1.8,0) -- (1.8,0);
+        \draw[->, thin, gray] (0,-1.8) -- (0,1.8);
+
+        % Circunferencia de radio delta_1 (único círculo)
+        \draw[orange, dashed, thick] (0,0) circle (1.3);
+        \node[orange, above right] at (1.3,0) {$\delta_1$};
+
+        % Centro x^*
+        \fill (0,0) circle (1.5pt);
+        \node[below] at (0,-0.15) {$x^*$};
+
+        % Flecha para el radio delta_1
+        \draw[orange, dashed, ->] (0,0) -- (1.3,0);
+
+        % Trayectoria espiral que converge a x^*
+        \draw[green!70!black, thick, ->] (0.7,0.2) 
+            .. controls (1.1,0.5) and (1.2,-0.2) .. (0.9,-0.6)
+            .. controls (0.5,-0.9) and (0.1,-0.8) .. (-0.1,-0.5)
+            .. controls (-0.2,-0.2) and (-0.1,0.1) .. (0.0,0.0);
+        \node[green!70!black, above right] at (0.0,0.1) {$\varphi_t(x)$};
+
+        % Punto inicial x
+        \fill (0.7,0.2) circle (1.5pt);
+        \node[below right] at (0.7,0.0) {$x$};
+
+        % Etiqueta de la región B_{\delta_1}(x^*)
+        \node at (1.0,-1.6) {$B_{\delta_1}(x^*)$};
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ────────────────────────────────────────────────────────
+\begin{frame}{Derivada de Liapunov}
+  \begin{definition}[Derivada a lo largo del flujo]
+    Si $f \in C^1(D)$, $V \in C^1(D)$ y $\varphi_t$ es el flujo de la ecuación diferencial
+    \[
+      \dot{x} = f(x),
+    \]
+    entonces, para $x \in D$, la derivada de la función $V$ a lo largo de la solución $\varphi_t(x)$ está dada por
+    \[
+      \dot{V}(x) = \frac{d}{dt} V(\varphi_t(x)) \bigg|_{t=0} = DV(x) f(x).
+    \]
+  \end{definition}
+\end{frame}
+
+% ============================================================
+\section{Método directo de Lyapunov}
+% ============================================================
+% ────────────────────────────────────────────────────────
+
+\begin{frame}{Función de Liapunov y estabilidad}
+
+  La última igualdad se deduce de la regla de la cadena.
+
+  \medskip
+  \structure{Condición de decrecimiento:}
+  Si \( \dot{V}(x) \) es negativa en \( D \), entonces \( V(x) \) decrece a lo largo de la solución \( \varphi_t(x_0) \) que pasa por \( x_0 \in D \) en \( t = 0 \).
+
+  \medskip
+  \structure{Interpretación geométrica en \( \mathbb{R}^2 \):}
+  Si \( \dot{V}(x) \leq 0 \), con igualdad únicamente en \( x = 0 \), entonces, para \( C > 0 \) suficientemente pequeño, la familia de curvas de nivel
+  \[
+    V(x) = C
+  \]
+  constituye un conjunto de curvas cerradas que envuelven al origen. Además, las trayectorias del sistema (1) atraviesan dichas curvas desde su exterior hacia su interior a medida que \( t \) crece; en consecuencia, el origen de (1) es \emph{asintóticamente estable}.
+
+  \medskip
+  \structure{Definición:}
+  Una función \( V: \mathbb{R}^n \to \mathbb{R} \) que satisface las hipótesis del siguiente teorema recibe el nombre de \alert{función de Liapunov}.
+
+\end{frame}
+% ────────────────────────────────────────────────────────
+
+\begin{frame}{Teorema 1 --- Estabilidad de Lyapunov}
+  \begin{theorem}[Estabilidad de Lyapunov]\label{thm:stable}
+    Sea $x^* = 0$ un punto de equilibrio de~\eqref{eq:aut}.
+    Sea $V \colon D \to \R$ una función continuamente diferenciable
+    y definida positiva en un dominio $D \subset \R^{n}$ que contiene
+    a $0$. ($V(x^*) = 0$ y $V(x)>0$ si $x \neq x^*)$
+
+    \medskip
+    Si $\dot{V}(x) \leq 0$ para todo $x \in D$,
+    entonces $x = 0$ es \textbf{estable}.
+  \end{theorem}
+\end{frame}
+
+% ────────────────────────────────────────────────────────
+\begin{frame}{Demostración del Teorema 1}
+  \begin{proof}
+    Sea $\varepsilon > 0$ dado.
+    Elegimos $\alpha > 0$ tal que
+    $B_{\alpha} = \{x \in \R^{n} : \|x\| \leq \alpha\} \subset D$.
+
+    \medskip
+    Definimos
+    $m = \min_{\|x\|=\alpha} V(x) > 0$     (existe por continuidad y positividad de $V$ en el compacto
+    $\{x : \|x\| = \alpha\}$).
+
+    \medskip
+    Como $V(0) = 0$ y $V$ es continua, existe
+    $\delta \in (0,\alpha]$ tal que
+    \[
+      \|x\| < \delta
+      \;\Longrightarrow\;
+      V(x) < \frac{m}{2}.
+    \]
+    
+    \medskip
+    ¿ Porqué $\delta \leq \alpha$ ? ,supongamos que $\delta > \alpha$.\\
+    Entonces por el teorema del valor medio: $\exists x_0 / \|x_0\|=\alpha$, luego $\frac{m}{2}\geq V(x_0)\geq m, \quad$ contradicción.
+  \end{proof} 
+  
+
+\end{frame}
+
+% ────────────────────────────────────────────────────────
+\begin{frame}{Demostración del Teorema 1 (continuación)}
+  \begin{proof}[Demostración (cont.)]
+    Sea $\|x\| < \delta$.
+    Como $\dot{V}(x) \leq 0$, se tiene
+    $V(\varphi_t(x))\leq V(x)<\frac{m}{2}$     para todo $t \geq 0$.
+
+    \medskip
+    Si existiera $t_{1} \geq 0$ con $\|\varphi_{t_1}(x)\| \geq \alpha$,
+    por continuidad existiría $t^{*} \in [0,t_{1}]$ con
+    $\|\varphi_{t^*}(x)\| = \alpha$, y entonces
+    $V\bigl(\varphi_{^*}(x)) \geq m$, \textbf{contradicción}.
+
+    \medskip
+    Por lo tanto,
+    $\|\varphi_t(x)\| < \alpha \leq \varepsilon$ para todo $t \geq 0$.
+    
+    \qedhere
+  \end{proof}
+\end{frame}
+
+% ────────────────────────────────────────────────────────
+\begin{frame}{Teorema 2 --- Estabilidad asintótica}
+  \begin{theorem}[Estabilidad asintótica]\label{thm:asym}
+    Sea $x^* = 0$ un punto de equilibrio de~\eqref{eq:aut}.
+    Sea $V \colon D \to \R$ una función continuamente diferenciable
+    y definida positiva en un dominio $D \subset \R^{n}$ que contiene
+    a $0$. ($V(x^*) = 0$ y $V(x)>0$ si $x \neq x^*)$
+
+    \medskip
+    Si $\dot{V}(x) < 0$ para todo $x \in D \setminus \{0\}$,
+    entonces $x = 0$ es \textbf{asintóticamente estable}.
+  \end{theorem}
+\end{frame}
+
+% ────────────────────────────────────────────────────────
+\begin{frame}{Demostración del Teorema 2}
+  \begin{proof}
+    Por el Teorema~\ref{thm:stable}, $x^* = 0$ es estable.
+    Elegimos $\delta_{1} > 0$ como en dicha demostración.
+
+    \medskip
+    Sea $x \in B_{\delta_1}(0)$, luego $\varphi_t(x) \subset B_\epsilon(0) \quad, \forall t \geq 0$.
+    Sea $\{t_n\} \subset \mathbb{R}$ tal que $\lim_{t \to \infty }t_n = \infty$.\\
+    Luego, desde que la sucesión de puntos $\{\varphi_{t_n}(x)\}$ está en el compacto  $\overline{B_\epsilon(0)}$ ,entonces existe una sub-sucesión $\{t_j\}\subset \{t_n\}$ y un punto $y \in \overline{B_\epsilon(0)}$ tal que $\lim_{j \to \infty }\varphi_{t_j}(x) = y$.\\
+    Y como $\dot{V}(x) < 0$ para todo $x \in D \setminus \{0\}$, entonces $V(\varphi_t(x))$ es estrictamente decreciente con respecto al tiempo para cualquier $x \in D$, i.e:
+    \begin{equation}
+        \text{Si } t_1,t_2 \geq 0 \text{ y } t_1 > t_2 \Longrightarrow V(\varphi_{t_1}(x))<V(\varphi_{t_2}(x)) \quad,\forall x\in D
+    \end{equation}
+    Demostraremos que ese punto $y$ es el $x^* = 0$.\\
+    Justamente por (2) sabemos que: 
+    \begin{equation}
+        V(\varphi_s(y))<V(y) \quad \forall s>0
+    \end{equation}
+    \begin{equation}
+        V(\varphi_t(x))>V(y) \quad \forall t>0
+    \end{equation}
+    \
+  \end{proof}
+\end{frame}
+
+% ────────────────────────────────────────────────────────
+\begin{frame}{Demostración del Teorema 2 (continuación)}
+  \begin{proof}[Demostración (cont.)]
+    \textbf{Afirmación 1:}Para cualquier $s>0$ tenemos que existe $\eta >0$ tal que si $\|x\|<\eta$,implica que $V(\varphi_s(x))<V(y)$\\
+    \textbf{Prueba:}
+    Por la continuidad de $V:\mathbb{R}^n \to \mathbb{R}$ y de flujo fijado en $s>0$($\varphi_s:\mathbb{R}^n \to \mathbb{R}^n$) , entonces: $V \circ \varphi_S:\mathbb{R}^n \to \mathbb{R}$ es continua en y ,entonces: \\
+    para cualquier $\epsilon$ en ,particular $0<\epsilon<V(y)-V(\varphi_s(y))$, se cumple que $\exists \eta > 0 $ donde si $\|x\|<\eta$ implica que $V(\varphi_s(x)) < V(\varphi_s(y))+\epsilon<V(y)$ (por (3)).La prueba está finalizada.\\
+
+    Ahora, como $\varphi_{t_j}(x)$ converge a y .Entonces, existe algún $y_0 =\varphi_{n_0}(x)\in B_\eta(y)$ luego $\varphi_s(y_0)=\varphi_{s+n_0}(x)<V(y)$,pero eso es una contradicción por (4). 
+    
+    
+  \end{proof}
+\end{frame}
+
+% ────────────────────────────────────────────────────────
+\begin{frame}{Teorema 3 --- No Estabilidad}
+  \begin{theorem}[No Estabilidad]\label{thm:ne}
+	Sea $x^* = 0$ un punto de equilibrio de~\eqref{eq:aut}.
+	Sea $V \colon D \to \R$ una función continuamente diferenciable
+	y definida positiva en un dominio $D \subset \R^{n}$ que contiene
+	a $0$. ($V(x^*) = 0$ y $V(x)>0$ si $x \neq x^*)$
+	
+	\medskip
+	Si $\dot{V}(x) > 0$ para todo $x \in D \setminus \{0\}$,
+	entonces $x = 0$ no es \textbf{estable}.
+\end{theorem}
+\end{frame}
+
+% ────────────────────────────────────────────────────────
+\begin{frame}{Demostración del Teorema 3}
+  \begin{proof}
+  	Tomemos a $M=\max_{\|x\|=\epsilon}{V(x)}$ ,dondes $\epsilon$ es el mismo de \ref{thm:stable}. \\
+  	Desde que $\dot{V}(x) > 0$ para todo $x \in D \setminus \{0\}$, entonces $V(\varphi_t(x))$ es estrictamente creciente con respecto al tiempo para cualquier $x \in D$, i.e. para cualquier $\delta>0$ se cumple:
+  	\begin{equation}
+  		\text{Si } t_1,t_2 \geq 0 \text{ y } t_1 > t_2 \Longrightarrow V(\varphi_{t_1}(x))>V(\varphi_{t_2}(x)) \quad,\forall x\in B_\delta(0)-\{0\}
+  	\end{equation}
+  	\medskip
+  	Entonces se cumple esto:
+  	\begin{equation}
+  		V(\varphi_t(x))>V(x)>0 \quad ,t>0
+  	\end{equation}
+  	para cualquier $x\in B_\delta(0)-\{0\}$ fijo.\\
+
+  	
+  	
+  \end{proof}
+\end{frame}
+
+% ────────────────────────────────────────────────────────
+\begin{frame}{Demostración del Teorema 3 (continuación)}
+	\begin{proof}[Demostración (cont.)]
+		\textbf{Afirmación 1:} $\inf_{t\geq 0 }\dot{V}(\varphi_t(x)) \geq m > 0$ para alguna constante $m$.
+		\medskip
+		\textbf{Prueba de la Afirmación:} Sea $c = V(x) > 0$. Mientras la trayectoria no escape de la bola cerrada $\overline{B_\varepsilon(0)}$, el crecimiento estricto de $V$ garantiza que $\varphi_t(x)$ permanece confinada en el conjunto:
+		$$K = \{ y \in \overline{B_\varepsilon(0)} : V(y) \geq c \}$$
+		Como $V$ es continua y $\overline{B_\varepsilon(0)}$ es compacto, la preimagen inversa $K$ conforma un conjunto compacto. Además, $0 \notin K$ porque $V(0) = 0 < c$.
+		
+		Puesto que $\dot{V}$ es continua y estrictamente positiva en $D \setminus \{0\}$, el Teorema de Weierstrass asegura que la derivada alcanza un mínimo global sobre el compacto $K$. Es decir, existe $y^* \in K$ tal que:
+		$$\dot{V}(y) \geq \dot{V}(y^*) = m > 0 \quad \forall y \in K$$
+		Dado que $\varphi_t(x) \in K$ para todo $t \geq 0$, se concluye analíticamente que $\dot{V}(\varphi_t(x)) \geq m > 0$.
+	\end{proof}
+\end{frame}
+
+% ============================================================
+\begin{frame}{Demostración del Teorema 3 (continuación)}
+	\begin{proof}[Demostración (cont.)]
+		Luego:
+		\begin{equation}
+			V(\varphi_t(x))-V(x) \leq mt \quad , \forall t\geq 0
+		\end{equation}
+		Entonces como $M$ es un valor fijo, y $m$ no es 0.Entonces para algún $t$ lo suficientemente grande se cumple:
+		\begin{equation}
+			V(\varphi_t(x))>mt>M
+		\end{equation}
+		Pero esto hace que $\varphi_t(x)$ esté fuera de $\overline{B_\epsilon(0)}$.\\
+		Justamente eso hace al $0$ inestable.
+	\end{proof}
+\end{frame}
+
+% ============================================================
+\section{Ejemplos}
+% ============================================================
+
+\begin{frame}{Ejemplo 1}
+  \begin{example}\label{ex:1}
+    Considérese el sistema
+    \[
+      \dot{x}_{1} = -x_{1} - x_{2}^{3}, \qquad
+      \dot{x}_{2} = -x_{2} + x_{1}^{3}.
+    \]
+    Tomemos $V(x_{1},x_{2}) = \tfrac{1}{2}(x_{1}^{2}+x_{2}^{2})$.
+    Entonces
+    \begin{align*}
+      \dot{V}
+        &= x_{1}(-x_{1}-x_{2}^{3}) + x_{2}(-x_{2}+x_{1}^{3}) \\
+        &= -(x_{1}^{2}+x_{2}^{2})
+           + x_{1}x_{2}(x_{1}^{2}-x_{2}^{2}).
+    \end{align*}
+    Cerca del origen el término cuadrático domina, luego
+    $\dot{V} < 0$ para $(x_{1},x_{2})\neq(0,0)$ suficientemente pequeños.
+
+    \medskip
+    \textbf{Conclusión:} Por el Teorema~\ref{thm:asym},
+    el origen es \textbf{localmente asintóticamente estable}.
+  \end{example}
+\end{frame}
+
+% ────────────────────────────────────────────────────────
+\begin{frame}{Ejemplo 2}
+  \begin{example}\label{ex:2}
+    Oscilador armónico simple:
+    \[
+      \dot{x}_{1} = x_{2}, \qquad \dot{x}_{2} = -x_{1}.
+    \]
+    Con $V = \tfrac{1}{2}(x_{1}^{2}+x_{2}^{2})$:
+    \[
+      \dot{V} = x_{1}\,x_{2} + x_{2}\,(-x_{1}) = 0.
+    \]
+    $V$ es definida positiva y $\dot{V} \equiv 0 \leq 0$.
+
+    \medskip
+    \textbf{Conclusión:} Por el Teorema~\ref{thm:stable},
+    el origen es \textbf{estable}, pero \emph{no} asintóticamente
+    estable (las trayectorias son círculos
+    $x_{1}^{2}+x_{2}^{2}=\text{const}$).
+  \end{example}
+\end{frame}
+
+
+% ────────────────────────────────────────────────────────
+\begin{frame}{Resumen}
+  \begin{center}
+    \renewcommand{\arraystretch}{1.6}
+    \begin{tabular}{lcc}
+      \hline
+      \textbf{Condición sobre $\dot{V}$}
+        & \textbf{Resultado}
+        & \textbf{Teorema} \\
+      \hline
+      $\dot{V} \leq 0$         & Estable
+        & Teorema 1 \\
+      $\dot{V} < 0$ \; 
+        & Asintóticamente estable
+        & Teorema 2 \\
+      $\dot{V} > 0$ \; 
+        & No Estable
+        & Teorema 3 \\
+      \hline
+    \end{tabular}
+  \end{center}
+
+\end{frame}
+
+\end{document}

@@ -1,0 +1,515 @@
+\documentclass[12pt,a4paper]{article}
+
+% ── Paquetes ──────────────────────────────────────────────
+\usepackage[spanish]{babel}
+\usepackage{fontspec}              % Para XeLaTeX / LuaLaTeX
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{amsthm}                % Entornos teorema / proof
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{babel}             % ¡CLAVE! evita conflicto > con babel
+\usepackage[american]{circuitikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{geometry}
+\usepackage{enumitem}
+
+% ── Entorno Teorema ──────────────────────────────────────
+\newtheorem{teorema}{Teorema}
+\newtheorem{proposicion}{Proposición}
+\newtheorem{definicion}{Definición}
+\newtheorem{ejemplo}{Ejemplo}
+\newtheorem{afirmacion}{Afirmación}
+
+% ── Configuración de página ───────────────────────────────
+\geometry{margin=2.5cm}
+
+% ── Datos del título ──────────────────────────────────────
+\title{\vspace{-2cm}\textbf{Ecuaciones Diferenciales de Circuitos Eléctricos}}
+\author{
+	\textbf{Autores:}\\
+	Matihus A. Molina Larios (Código: 22140029)\\
+	Alex Joel Quispe Giraldo (Código: 20140072)\\[10pt]
+	\textbf{Curso:} Tópicos de EDO\\
+	\textbf{Profesora:} Soledad Ramírez Carrasco\\[15pt]
+	\normalsize Basado en el Capítulo 10 de:\\[2pt]
+	\normalsize \textit{Differential Equations, Dynamical Systems, and Linear Algebra}\\[2pt]
+	\normalsize Morris W. Hirsch y Stephen Smale\\
+	\normalsize University of California, Berkeley
+}
+\date{}
+
+% ── Documento ─────────────────────────────────────────────
+\begin{document}
+	
+	\maketitle
+	
+	\begin{abstract}
+		Este documento aplica la teoría de sistemas de ecuaciones diferenciales al análisis de circuitos eléctricos. A partir de las leyes de Kirchhoff, se demuestra cómo la interacción entre resistencias, inductancias y capacitancias genera de forma natural las ecuaciones diferenciales que dictan la evolución temporal del estado del circuito. Se analiza exhaustivamente un circuito RLC, se formaliza el concepto de espacio de estados y se reducen las ecuaciones gobernantes a un sistema dinámico bidimensional.
+	\end{abstract}
+	
+	% ===========================================================
+	\section*{§1. Un circuito RLC}
+	% ===========================================================
+	
+	A continuación se expone un circuito eléctrico representativo para derivar la ecuación diferencial que modela la variación de su estado en el tiempo. Este análisis sirve como base para el estudio formal del sistema en secciones posteriores, utilizando un enfoque generalizable a otros elementos de la teoría matemática de circuitos.
+	
+	El modelo de estudio es un circuito RLC en serie, simple pero fundamental, ilustrado en la Figura~\ref{fig:RLC_triangulo}. El objetivo es formalizar este esquema en términos rigurosos. El circuito consta de tres ramas: una resistencia denotada por $R$, un inductor denotado por $L$ y un capacitor denotado por $C$. Cada rama representa un dispositivo eléctrico particular con dos terminales. En el circuito, la rama $R$ conecta los terminales $\beta$ y $\alpha$, los cuales se unen con los demás componentes para formar los nodos del sistema $\alpha$, $\beta$ y $\gamma$.
+	
+	\begin{figure}[htbp]
+		\centering
+		\begin{circuitikz}[american, scale=1.15, transform shape]
+			% --- Coordenadas de los nodos ---
+			\coordinate (alpha) at (0,0);
+			\coordinate (beta)  at (5,4);
+			\coordinate (gamma) at (10,0);
+			
+			% --- Rama R: de beta a alpha ---
+			\draw[thick] (beta) -- ++(-0.8,-0.6)
+			to[R, l=$R$, i>^=$i_R$, v>=$v_R$] ++(-3.4,0) -- (alpha);
+			
+			% --- Rama L: de alpha a gamma ---
+			\draw[thick] (alpha) -- ++(0.8,0)
+			to[L, l=$L$, i>^=$i_L$, v>=$v_L$] ++(7.4,0) -- (gamma);
+			
+			% --- Rama C: de beta a gamma ---
+			\draw[thick] (beta) -- ++(0.8,-0.6)
+			to[C, l=$C$, i_>=$i_C$, v_>=$v_C$] ++(3.4,0) -- (gamma);
+			
+			% --- Etiquetas de nodos ---
+			\node[below left=4pt]  at (alpha) {$\alpha$};
+			\node[above=4pt]       at (beta)  {$\beta$};
+			\node[below right=4pt] at (gamma) {$\gamma$};
+		\end{circuitikz}
+		\caption{Circuito RLC compuesto por tres ramas y tres nodos.}
+		\label{fig:RLC_triangulo}
+	\end{figure}
+	
+	Los dispositivos eléctricos considerados en este análisis se clasifican en tres tipos: resistencias, inductores y capacitores, cuyas propiedades matemáticas se caracterizarán más adelante.
+	
+	A través de cada rama circula una corriente cuantificable mediante un número real. Específicamente, las corrientes del circuito se definen por los valores $i_R$, $i_L$ e $i_C$; donde $i_R$ mide el flujo a través de la resistencia. Las flechas en el diagrama indican el sentido de flujo asignado convencionalmente; si, por ejemplo, $i_R$ asume un valor positivo, la corriente fluye efectivamente desde $\beta$ hacia $\alpha$.
+	
+	El estado de las corrientes del circuito en un instante específico se representa mediante el vector $\bm{i} = (i_R, i_L, i_C) \in \mathbb{R}^3$. Sin embargo, la Ley de Corrientes de Kirchhoff (KCL) impone una severa restricción sobre los estados físicamente admisibles, estableciendo que la corriente neta en cualquier nodo debe ser nula. Para el circuito propuesto, esta condición se traduce en:
+	\[
+	\text{KCL:} \quad i_R = i_L = -i_C.
+	\]
+	
+	Esta equivalencia define un subespacio unidimensional $K_1$ en $\mathbb{R}^3$ que contiene todos los estados de corriente posibles. Cabe destacar que la orientación asignada a la rama del capacitor es arbitraria; la convención adoptada en este ejemplo busca alinear las ecuaciones resultantes con la literatura clásica sobre el tema.
+	
+	Para caracterizar de manera exhaustiva el estado del circuito, se debe incorporar la caída de voltaje en cada rama, denotadas por $v_R$, $v_L$ y $v_C$ para la resistencia, el inductor y el capacitor, respectivamente. El voltaje representa la diferencia de potencial entre dos nodos. Si la función $V$ evalúa el potencial en un nodo específico, la caída de voltaje en la resistencia se define como:
+	\[
+	V(\beta) - V(\alpha) = v_R.
+	\]
+	
+	La orientación de la flecha indica formalmente que $v_R = V(\beta) - V(\alpha)$ y no su opuesto.
+	
+	Un estado de voltaje sin restricciones correspondería a un vector $\bm{v} = (v_R, v_L, v_C) \in \mathbb{R}^3$. De forma análoga al caso de las corrientes, la Ley de Voltajes de Kirchhoff (KVL) impone una restricción estructural sobre $\bm{v}$:
+	\[
+	\text{KVL:} \quad v_R + v_L - v_C = 0.
+	\]
+	
+	Esta ecuación define un subespacio lineal bidimensional $K_2 \subset \mathbb{R}^3$. La validez de la KVL se hace evidente al expresar las caídas de tensión en función de los potenciales nodales:
+	\[
+	v_R + v_L - v_C
+	= \bigl(V(\beta) - V(\alpha)\bigr)
+	+ \bigl(V(\alpha) - V(\gamma)\bigr)
+	- \bigl(V(\beta) - V(\gamma)\bigr)
+	= 0.
+	\]
+	
+	En términos generales, la KVL garantiza que las caídas de voltaje a lo largo de cualquier lazo cerrado pueden derivarse directamente de una función de potencial $V$ evaluada en los nodos. En consecuencia, dentro del espacio producto $\mathbb{R}^3 \times \mathbb{R}^3 = S$, los estados $(\bm{i}, \bm{v})$ que cumplen simultáneamente con ambas leyes de Kirchhoff conforman un subespacio tridimensional $K = K_1 \times K_2 \subset \mathbb{R}^3 \times \mathbb{R}^3$.
+	
+	% ───────────────────────────────────────────────────────
+	\subsection*{Relaciones constitutivas de los elementos}
+	% ───────────────────────────────────────────────────────
+	
+	A continuación, se define formalmente el comportamiento matemático de los tres dispositivos eléctricos que integran el circuito.
+	
+	\textbf{Resistencia.}
+	Una resistencia impone una relación funcional entre $i_R$ y $v_R$. En este modelo, asumimos que dicha relación está gobernada por una función real $f$ de clase $C^1$, tal que:
+	\[
+	v_R = f(i_R).
+	\]
+	Si $R$ representa un componente lineal óhmico, la función $f$ es lineal y se reduce a la formulación clásica $v_R = R\,i_R$. La representación gráfica de $f$ en el plano $(i_R, v_R)$ se conoce como la \textbf{característica} de la resistencia.
+	
+	\textbf{Inductor.}
+	El inductor determina la siguiente dependencia temporal basada en la ley de Faraday:
+	\[
+	L \frac{di_L(t)}{dt} = v_L(t),
+	\]
+	donde la constante positiva $L$ representa la \textbf{inductancia} del dispositivo.
+	
+	\textbf{Capacitor.}
+	El capacitor rige su dinámica interna mediante la condición:
+	\[
+	C \frac{dv_C(t)}{dt} = i_C(t),
+	\]
+	donde la constante positiva $C$ denota la \textbf{capacitancia}.
+	
+	% ───────────────────────────────────────────────────────
+	\subsection*{El espacio de estados}
+	% ───────────────────────────────────────────────────────
+	
+	Un estado físico del circuito $(\bm{i}, \bm{v}) \in \mathbb{R}^3 \times \mathbb{R}^3 = \mathbb{R}^6$ es aquel que, además de pertenecer al subespacio $K$ (satisfaciendo KCL y KVL), obedece la condición $v_R = f(i_R)$. Estas restricciones conjugadas definen un subconjunto $\Sigma \subset K \subset \mathbb{R}^6$. Por lo tanto, el conjunto de estados físicos $\Sigma$ agrupa a todos los puntos $(i_R, i_L, i_C, v_R, v_L, v_C)$ que cumplen simultáneamente:
+	\begin{align}
+		i_R = i_L = -i_C &\quad \text{(KCL)}, \label{eq:KCL}\\[4pt]
+		v_R + v_L - v_C = 0 &\quad \text{(KVL)}, \label{eq:KVL}\\[4pt]
+		f(i_R) = v_R &\quad \text{(ley de Ohm generalizada)}. \label{eq:Ohm}
+	\end{align}
+	
+	El objeto central de estudio es la evolución temporal de un estado particular, la cual traza una curva parametrizada dentro del espacio de estados $\Sigma$:
+	\[
+	t \longmapsto
+	\bigl(\bm{i}(t), \bm{v}(t)\bigr)
+	= \bigl(i_R(t),\, i_L(t),\, i_C(t),\, v_R(t),\, v_L(t),\, v_C(t)\bigr).
+	\]
+	
+	% ───────────────────────────────────────────────────────
+	\subsection*{Reducción al espacio de estados bidimensional}
+	% ───────────────────────────────────────────────────────
+	
+	Como se ha demostrado, el estado del circuito se describe preliminarmente mediante seis coordenadas en $\mathbb{R}^3 \times \mathbb{R}^3$, sujetas a las tres restricciones fundamentales establecidas. Esto circunscribe el espacio de estados físicos al subconjunto $\Sigma$.
+	
+	Es posible reducir la dimensionalidad del problema al observar que las variables $i_L$ y $v_C$ determinan unívocamente a las otras cuatro coordenadas:
+	\begin{itemize}
+		\item $i_R = i_L$ e $i_C = -i_L$ en virtud de KCL~\eqref{eq:KCL}.
+		\item $v_R = f(i_R) = f(i_L)$ por la ley de Ohm generalizada~\eqref{eq:Ohm}.
+		\item $v_L = v_C - v_R = v_C - f(i_L)$ a partir de KVL~\eqref{eq:KVL}.
+	\end{itemize}
+	
+	Bajo esta premisa, es natural adoptar $\mathbb{R}^2$ como el espacio de estados efectivo, cuyas coordenadas están dadas por el par $(i_L, v_C)$. Formalmente, se define una proyección $\pi\colon \mathbb{R}^3 \times \mathbb{R}^3 \to \mathbb{R}^2$ que mapea $(\bm{i}, \bm{v})$ hacia $(i_L, v_C)$. Restringiendo esta proyección al dominio físico, obtenemos la aplicación $\pi_0 = \pi|_{\Sigma} \colon \Sigma \to \mathbb{R}^2$. Esta función es biyectiva y admite una inversa $\varphi\colon \mathbb{R}^2 \to \Sigma$ dada por:
+	\[
+	\varphi(i_L, v_C)
+	= \bigl(i_L,\; i_L,\; -i_L,\; f(i_L),\; v_C - f(i_L),\; v_C\bigr).
+	\]
+	
+	Es inmediato comprobar que la imagen $\varphi(i_L, v_C)$ preserva KCL, KVL y la ley de Ohm generalizada. Así, $\varphi$ constituye un mapeo válido desde $\mathbb{R}^2$ hacia $\Sigma$, confirmando que $\pi_0$ y $\varphi$ son difeomorfismos inversos el uno del otro.
+	
+	% ───────────────────────────────────────────────────────
+	\subsection*{Ecuaciones diferenciales del circuito}
+	% ───────────────────────────────────────────────────────
+	
+	Una vez establecido $\mathbb{R}^2$ como el espacio de estados reducido, el sistema de ecuaciones diferenciales que rige la dinámica temporal debe reescribirse en términos de las coordenadas canónicas $(i_L, v_C)$:
+	\begin{align}
+		L \frac{di_L}{dt} &= v_L = v_C - f(i_L), \label{eq:diL}\\[6pt]
+		C \frac{dv_C}{dt} &= i_C = -i_L. \label{eq:dvC}
+	\end{align}
+	
+	Para simplificar el análisis del modelo dinámico resultante, se normalizan los parámetros asumiendo $L = 1$ y $C = 1$. Efectuando el cambio de variables $x = i_L$ e $y = v_C$, el sistema se expresa finalmente en el plano cartesiano de fases $(x, y)$ como:
+	\begin{equation}\label{eq:sistema_final}
+		\begin{cases}
+			\dfrac{dx}{dt} = y - f(x), \\[10pt]
+			\dfrac{dy}{dt} = -x.
+		\end{cases}
+	\end{equation}
+	
+	Las implicaciones topológicas y el análisis de estabilidad cualitativa de este sistema se desarrollarán en la sección posterior.
+	
+	% ===========================================================
+	%  Sección §2. Análisis de las ecuaciones del circuito
+	%  (Continuación del documento principal)
+	% ===========================================================
+	
+	\section*{§2. Análisis de las ecuaciones del circuito}
+	
+	Aquí comenzamos el estudio del retrato de fase de la ecuación diferencial planar
+	derivada del circuito de la sección anterior. Recordemos el sistema obtenido:
+	\begin{equation}\label{eq:lienard}
+		\begin{cases}
+			\dfrac{dx}{dt} = y - f(x), \\[8pt]
+			\dfrac{dy}{dt} = -x.
+		\end{cases}
+	\end{equation}
+	
+	Esta es una forma de la \textbf{ecuación de Liénard}. Si
+	$f(x) = x^3 - x$, entonces~\eqref{eq:lienard} es una forma de la ecuación de
+	Van der Pol.
+	
+	\subsection*{Relación con la ecuación de Van der Pol}
+	
+	Recordemos que la ecuación de Van der Pol clásica tiene la forma
+	\[
+	\frac{d^2u}{dt^2} + (1 - u^2)\,\frac{du}{dt} + u = 0.
+	\]
+	
+	Veamos cómo se obtiene esta forma a partir del sistema~\eqref{eq:lienard}
+	cuando $f(x) = x^3 - x$. De la primera ecuación se tiene
+	\[
+	y = \frac{dx}{dt} + f(x) = \frac{dx}{dt} + x^3 - x.
+	\]
+	
+	Derivando respecto a $t$:
+	\[
+	\frac{dy}{dt} = \frac{d^2x}{dt^2} + 3x^2\,\frac{dx}{dt} - \frac{dx}{dt}.
+	\]
+	
+	Por la segunda ecuación de~\eqref{eq:lienard}, sabemos que
+	$dy/dt = -x$. Sustituyendo:
+	\[
+	\frac{d^2x}{dt^2} + 3x^2\,\frac{dx}{dt} - \frac{dx}{dt} = -x,
+	\]
+	es decir,
+	\[
+	\frac{d^2x}{dt^2} + (3x^2 - 1)\,\frac{dx}{dt} + x = 0.
+	\]
+	
+	Realizemos el cambio de variable $x = \sqrt{3}\,u$. Entonces:
+	\[
+	\frac{dx}{dt} = \sqrt{3}\,\frac{du}{dt},
+	\qquad
+	\frac{d^2x}{dt^2} = \sqrt{3}\,\frac{d^2u}{dt^2}.
+	\]
+	
+	Sustituyendo en la ecuación anterior:
+	\[
+	\sqrt{3}\,\frac{d^2u}{dt^2}
+	+ (3 \cdot 3u^2 - 1)\,\sqrt{3}\,\frac{du}{dt}
+	+ \sqrt{3}\,u = 0.
+	\]
+	
+	Dividiendo entre $\sqrt{3}$:
+	\[
+	\frac{d^2u}{dt^2} + (9u^2 - 1)\,\frac{du}{dt} + u = 0.
+	\]
+	
+	Finalmente, tomando $u \mapsto -u$, se obtiene
+	\[
+	\boxed{\frac{d^2u}{dt^2} + (1 - u^2)\,\frac{du}{dt} + u = 0,}
+	\]
+	que es precisamente la ecuación de Van der Pol.
+	
+	\subsection*{Caso lineal: $f(x) = Kx$ con $K > 0$}
+	
+	Consideremos primero el caso más sencillo de una $f$ lineal (la resistencia
+	ordinaria de la Sección~1). Si $f(x) = Kx$ con $K > 0$, el
+	sistema~\eqref{eq:lienard} se escribe como
+	\[
+	\frac{d}{dt}\begin{pmatrix} x \\ y \end{pmatrix}
+	= \underbrace{\begin{pmatrix} -K & 1 \\ -1 & 0 \end{pmatrix}}_{A}
+	\begin{pmatrix} x \\ y \end{pmatrix}.
+	\]
+	
+	Los autovalores de $A$ vienen dados por
+	\[
+	\lambda = \frac{1}{2}\left[-K \pm \sqrt{K^2 - 4}\right].
+	\]
+	
+	Dado que $\operatorname{Re}(\lambda) = -K/2 < 0$, el estado cero
+	$(0,0)$ es un equilibrio \textbf{asintóticamente estable}; de hecho, un
+	\textbf{sumidero}. Todo estado tiende a cero; físicamente, esto representa el
+	efecto disipativo de la resistencia.
+	
+	Además, se puede observar que $(0,0)$ será un \textbf{sumidero espiral}
+	precisamente cuando $K < 2$ (autovalores complejos), mientras que para
+	$K \geq 2$ el sumidero es un nodo real.
+	
+	\subsection*{Puntos de equilibrio para $f \in C^1$ general}
+	
+	A continuación, consideraremos los puntos de equilibrio de~\eqref{eq:lienard}
+	para una función $f$ de clase $C^1$. Un punto de equilibrio $z^* = (x^*, y^*)$ satisface
+	\[
+	y^* - f(x^*) = 0, \qquad -x^* = 0.
+	\]
+	
+	De la segunda ecuación se obtiene $x^* = 0$, y sustituyendo en la primera:
+	$y^* = f(0)$. Así, existe un \textbf{único} punto de equilibrio:
+	\[
+	\boxed{z^* = \bigl(0,\, f(0)\bigr).}
+	\]
+	
+	La matriz jacobiana de~\eqref{eq:lienard} en $z^*$ es
+	\[
+	Df(z^*) = \begin{pmatrix} -f'(0) & 1 \\ -1 & 0 \end{pmatrix},
+	\]
+	cuyos valores propios vienen dados por
+	\[
+	\lambda = \frac{1}{2}\left[-f'(0) \pm \sqrt{\bigl(f'(0)\bigr)^2 - 4}\right].
+	\]
+	
+	Concluimos que el equilibrio $z^*$ satisface:
+	\begin{itemize}[label=\textbullet]
+		\item $z^*$ es un \textbf{sumidero} si $f'(0) > 0$ 	      (pues $\operatorname{Re}(\lambda) = -f'(0)/2 < 0$).
+		\item $z^*$ es una \textbf{fuente} si $f'(0) < 0$ 	      (pues $\operatorname{Re}(\lambda) = -f'(0)/2 > 0$).
+	\end{itemize}
+	
+	\begin{ejemplo}
+		Para la ecuación de Van der Pol, donde $f(x) = x^3 - x$, se tiene
+		$f'(0) = -1 < 0$. Por lo tanto, el único equilibrio
+		$z^* = (0, 0)$ es una \textbf{fuente}.
+	\end{ejemplo}
+	
+	\subsection*{Función de energía y una proposición clave}
+	
+	Para analizar~\eqref{eq:lienard} más a fondo, definimos la función
+	$W\colon \mathbb{R}^2 \to \mathbb{R}$ dada por
+	\[
+	W(x, y) = \frac{1}{2}(x^2 + y^2).
+	\]
+	
+	Esta función representa la \textbf{energía} almacenada en el inductor y el
+	capacitor del circuito. La siguiente proposición es fundamental:
+	
+	\begin{proposicion}\label{prop:W}
+		Sea $z(t) = \bigl(x(t), y(t)\bigr)$ una curva solución de la ecuación de
+		Liénard~\eqref{eq:lienard} definida en un intervalo $J \subset \mathbb{R}$.
+		Entonces:
+		\[
+		\frac{d}{dt}W\bigl(z(t)\bigr) = -x(t)\,f\bigl(x(t)\bigr),
+		\qquad \forall\, t \in J.
+		\]
+	\end{proposicion}
+	
+	\begin{proof}
+		Aplicando la regla de la cadena a la composición $W \circ z$:
+		\[
+		\frac{d}{dt}W\bigl(z(t)\bigr)
+		= DW\bigl(z(t)\bigr) \cdot z'(t)
+		= \begin{pmatrix} x(t) & y(t) \end{pmatrix}
+		\begin{pmatrix} x'(t) \\ y'(t) \end{pmatrix}
+		= x(t)\,x'(t) + y(t)\,y'(t).
+		\]
+		
+		Como $z(t)$ es una curva solución de~\eqref{eq:lienard}, sustituimos
+		$x'(t) = y(t) - f(x(t))$ y $y'(t) = -x(t)$:
+		\[
+		\frac{d}{dt}W\bigl(z(t)\bigr)
+		= x(t)\bigl(y(t) - f(x(t))\bigr) + y(t)\bigl(-x(t)\bigr)
+		= -x(t)\,f\bigl(x(t)\bigr).
+		\]
+	\end{proof}
+	
+	Omitiendo la dependencia de $t$, la proposición establece simplemente que
+	\[
+	\dot{W}(x, y) = -x\,f(x).
+	\]
+	
+	\textbf{Interpretación física.}
+	El enunciado de la proposición admite una interpretación directa para el
+	circuito eléctrico que dio origen a~\eqref{eq:lienard}: la energía del sistema
+	disminuye a lo largo de las curvas solución en función de la potencia disipada
+	en la resistencia.
+	
+	% ===========================================================
+	\section*{§3. El retrato de fase: una ventana a la dinámica}
+	% ===========================================================
+	
+	El verdadero poder del análisis cualitativo radica en su capacidad para traducir ecuaciones en geometría. Las conclusiones obtenidas algebraicamente en la sección anterior cobran vida al observar el \textbf{campo vectorial} asociado al sistema de Liénard. A continuación, presentamos dos retratos de fase que ilustran la diferencia fundamental entre un circuito disipativo lineal y un circuito no lineal.
+	
+	\begin{figure}[htbp]
+		\centering
+		\begin{tikzpicture}
+			\begin{axis}[
+				width=9cm, height=9cm,
+				xmin=-3, xmax=3,
+				ymin=-3, ymax=3,
+				axis lines=middle,
+				xlabel={$x$}, ylabel={$y$},
+				grid=major,
+				grid style={gray!20},
+				title={\textbf{Caso lineal} ($f(x) = 0.5x$)},
+				title style={at={(0.5,1.05)}},
+				view={0}{90},
+				tick label style={font=\footnotesize}
+				]
+				% Campo vectorial: dx/dt = y - 0.5x, dy/dt = -x
+				\addplot3[
+				blue!70!black,
+				-stealth,
+				quiver={
+					u={y - 0.5*x},
+					v={-x},
+					scale arrows=0.18
+				},
+				samples=17,
+				domain=-2.8:2.8,
+				y domain=-2.8:2.8
+				] {0};
+				
+				% Punto de equilibrio
+				\addplot[only marks, mark=*, mark size=3pt, red] coordinates {(0,0)};
+				\node[above right, red, font=\small] at (axis cs:0.1,0.1) {Sumidero};
+			\end{axis}
+		\end{tikzpicture}
+		\hfill
+		\begin{tikzpicture}
+			\begin{axis}[
+				width=9cm, height=9cm,
+				xmin=-3.5, xmax=3.5,
+				ymin=-3.5, ymax=3.5,
+				axis lines=middle,
+				xlabel={$x$}, ylabel={$y$},
+				grid=major,
+				grid style={gray!20},
+				title={\textbf{Van der Pol} ($f(x) = x^3 - x$)},
+				title style={at={(0.5,1.05)}},
+				view={0}{90},
+				tick label style={font=\footnotesize}
+				]
+				% Campo vectorial: dx/dt = y - (x^3 - x), dy/dt = -x
+				\addplot3[
+				red!70!black,
+				-stealth,
+				quiver={
+					u={y - (x^3 - x)},
+					v={-x},
+					scale arrows=0.15
+				},
+				samples=19,
+				domain=-3.2:3.2,
+				y domain=-3.2:3.2
+				] {0};
+				
+				% Punto de equilibrio
+				\addplot[only marks, mark=*, mark size=3pt, blue] coordinates {(0,0)};
+				\node[above right, blue, font=\small] at (axis cs:0.1,0.1) {Fuente};
+			\end{axis}
+		\end{tikzpicture}
+		\caption{Retratos de fase del sistema. A la izquierda, el campo vectorial del caso lineal muestra cómo todas las flechas apuntan hacia el origen (efecto disipativo). A la derecha, el campo de Van der Pol revela que las flechas apuntan hacia afuera cerca del origen, pero se curvan hacia adentro en los extremos, evidenciando la presencia de un ciclo límite estable.}
+		\label{fig:retratos_fase}
+	\end{figure}
+	
+	En la Figura~\ref{fig:retratos_fase} se observa claramente la topología del flujo. Para la resistencia lineal (izquierda), el origen actúa como un sumidero espiral: sin importar el estado inicial, la trayectoria es arrastrada inexorablemente hacia el reposo. La energía se disipa y el circuito se apaga.
+	
+	Para la ecuación de Van der Pol (derecha), la geometría cambia drásticamente. El origen se ha convertido en una fuente; las trayectorias cercanas intentan escapar. Sin embargo, la no linealidad del término $x^3$ actúa como un freno para amplitudes grandes, obligando a las flechas a doblarse hacia adentro. Este equilibrio entre la inyección de energía cerca del origen y la disipación lejos de él crea un anillo cerrado invisible en el diagrama: el \textbf{ciclo límite}.
+	
+	\medskip
+	\begin{center}
+		\textit{De esta manera, lo que comenzó como un arreglo de cables, nodos y componentes físicos en la Sección~1, culmina como una danza geométrica en el espacio de fases. Las ecuaciones diferenciales no solo predicen que un circuito funciona, sino que revelan la forma exacta en que la energía fluye y se transforma a través del tiempo.}
+	\end{center}
+	
+	
+	% ===========================================================
+\section*{§4. Consideraciones finales}
+% ===========================================================
+
+\medskip
+
+El estudio exhaustivo del circuito RLC presentado en este trabajo constituye una manifestación paradigmática de cómo la teoría de sistemas dinámicos permite traducir leyes físicas empíricas en estructuras geométricas y analíticas de gran pureza matemática. 
+
+\textbf{La geometría del espacio de estados.}
+A primera vista, el circuito parece regirse por seis variables sujetas a restricciones algebraicas y diferenciales. Sin embargo, la aplicación rigorista de las leyes de Kirchhoff y la definición de la aplicación $\varphi$ revelaron que la verdadera «dimensión» del sistema es dos. El espacio de estados físicos $\Sigma$, que a priori yace en un espacio euclídeo sextidimensional, es difeomorfo a $\mathbb{R}^2$. Esta reducción dimensional no es un mero artificio algebraico, sino el reconocimiento de que la topología intrínseca del circuito dicta la cantidad de grados de libertad dinámicos reales.
+
+\textbf{Energía como función de Lyapunov.}
+Quizás el resultado más elegante de este análisis es el puente natural que se establece entre la termodinámica y la teoría de estabilidad de Liapunov. La función energía del circuito, $W(x,y) = \frac{1}{2}(x^2 + y^2)$, surge espontáneamente del modelo físico y resulta ser, al mismo tiempo, la herramienta analítica exacta requerida para clasificar el equilibrio.
+
+\textbf{Disipación versus oscilación.}
+El contraste entre una resistencia pasiva lineal y la no linealidad de Van der Pol ($f(x) = x^3 - x$) ilustra un fenómeno fundamental en la teoría de ecuaciones diferenciales. En el caso pasivo, el origen es un sumidero global. Sin embargo, en la ecuación de Van der Pol, el origen se convierte en una \textbf{fuente} (pues $f'(0) = -1 < 0$). Esta inversión local de la estabilidad, combinada con la disipación para amplitudes grandes, es la firma topológica que garantiza la existencia de un \textbf{ciclo límite} estable: una oscilación sostenida y autónoma. 
+
+\medskip
+\begin{center}
+	\textit{En definitiva, el comportamiento de un circuito eléctrico no es más que la proyección en el tiempo de las propiedades geométricas de su campo vectorial asociado. Comprender la electricidad a través de las ecuaciones diferenciales es comprender cómo la energía se pliega, se disipa y, en ocasiones, danza eternamente en el espacio de fases.}
+\end{center}
+	
+	\vspace{1.5cm}
+	\begin{center}
+		\rule{0.5\textwidth}{0.4pt}\\[6pt]
+		{\small \textbf{Referencia principal}\\
+			M. W. Hirsch, S. Smale y R. L. Devaney,\\
+			\textit{Differential Equations, Dynamical Systems, and an Introduction to Chaos},\\
+			Academic Press, 3.ª ed., 2013. Capítulo 10.}
+	\end{center}
+	
+	
+\end{document}
